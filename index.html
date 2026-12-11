@@ -1,478 +1,750 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" class="no-js">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Embudu Village · Same island since 1979 (concept)</title>
+  <meta name="description" content="A concept website for Embudu Village, a barefoot island resort in South Malé Atoll, Maldives, open since 1979, with a house reef 10 to 20 m from the beach.">
+  <!-- @chrome:head -->
+<script>(function(d,w){var r=w.matchMedia&&w.matchMedia('(prefers-reduced-motion: reduce)').matches;d.classList.remove('no-js');d.classList.add('js',r?'reduced':'motion');w.EV=w.EV||{_q:[],ready:function(f){this._q.push(f)}};setTimeout(function(){if(!(w.EV&&w.EV.ok)){d.classList.remove('js','motion');d.classList.add('no-js','reduced','ev-fallback')}},6000)})(document.documentElement,window);</script>
 <meta name="robots" content="noindex, nofollow">
-<title>Embudu Village, South Malé Atoll | Concept by Dheemi Studio</title>
-<meta name="description" content="Concept website for Embudu Village: a barefoot island resort in South Malé Atoll with a famous house reef, 20 minutes by speedboat from Velana.">
-<meta property="og:image" content="https://embuduvillage.eme-devops.com/2024/01/embudu-village-social-share-feat.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#F3ECE1">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://embuduvillage.eme-devops.com">
-<link rel="stylesheet" href="styles.css">
-<script>document.documentElement.className += " js";</script>
+<link rel="preload" href="fonts/erode-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/general-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="vendor/lenis.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/booking.css">
+<!-- /@chrome:head -->
+  <link rel="preload" as="image" href="https://embuduvillage.eme-devops.com/sites/2/2025/07/EMB-Aerial-View-Beach-1.jpg" media="(min-width: 700px)" fetchpriority="high">
+  <link rel="preload" as="image" href="https://embuduvillage.eme-devops.com/2023/11/embudu-desk-mob-banner-3.jpg" media="(max-width: 699px)" fetchpriority="high">
+  <link rel="stylesheet" href="css/home.css">
 </head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-<div class="ribbon" role="note">Concept mockup by Dheemi Studio. Not the official website of Embudu Village.</div>
-
-<header class="site-header" id="header">
-  <a class="wordmark" href="index.html" aria-label="Embudu Village, home"><b>Embudu Village</b><small>South Malé Atoll · Maldives</small></a>
-  <nav class="quick" aria-label="Quick links">
-    <a href="#stay">Stay</a>
-    <a href="#reef">House reef</a>
-    <a href="#dining">Dining</a>
-    <a href="#celebrations">Celebrations</a>
-    <a href="#contact">Contact</a>
-  </nav>
-  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">
-    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5h12M2 11h12" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>Menu
-  </button>
-  <a class="btn" href="book.html">Book</a>
-</header>
-
-<div class="menu" id="menu" hidden role="dialog" aria-modal="true" aria-label="Site menu">
-  <div class="menu-top">
-    <span class="wordmark"><b>Embudu Village</b><small>Everything on the island</small></span>
-    <button class="menu-btn menu-close" type="button">Close</button>
+<body data-page="home">
+  <!-- @chrome:header -->
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" data-header>
+  <a class="wordmark site-header__wordmark" href="index.html">Embudu Village</a>
+  <div class="site-header__actions">
+    <button class="sound" type="button" aria-pressed="false" aria-label="Hear the reef" data-sound="assets/audio/reef-loop.m4a" data-js-only><span class="sound__mark" aria-hidden="true"></span><span class="sound__label" aria-hidden="true">Hear the reef</span></button>
+    <button class="pill pill--shell site-header__menu" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="menu" data-menu-open data-js-only>Menu</button>
+    <a class="pill pill--shell site-header__menu" href="#menu" data-nojs-only>Menu</a>
   </div>
-  <nav aria-label="Main">
-    <ul class="menu-grid">
-      <li><a href="index.html#top">Home</a></li>
-      <li><a href="index.html#stay">Accommodation</a>
-        <ul><li><a href="index.html#superior-beach-bungalow">Superior Beach Bungalow</a></li><li><a href="index.html#water-villa">Water Villa</a></li></ul></li>
-      <li><a href="index.html#dining">Dining Delights</a>
-        <ul><li><a href="index.html#main-restaurant">Main Restaurant</a></li><li><a href="index.html#bar-coffeeshop">Bar &amp; Coffeeshop</a></li><li><a href="index.html#private-dining">Private Dining</a></li><li><a href="index.html#all-inclusive">All Inclusive</a></li></ul></li>
-      <li><a href="index.html#offers">Special Offers</a></li>
-      <li><a href="index.html#experiences">Experiences</a>
-        <ul><li><a href="index.html#snorkelling">Snorkelling</a></li><li><a href="index.html#diving">Diving</a></li><li><a href="index.html#water-sports">Water Sports</a></li><li><a href="index.html#excursions">Excursions</a></li><li><a href="index.html#spa">Spa</a></li></ul></li>
-      <li><a href="index.html#facilities">Facilities</a></li>
-      <li><a href="index.html#celebrations">Celebrations</a>
-        <ul><li><a href="index.html#milestones-in-paradise">Milestones in Paradise</a></li><li><a href="index.html#whispers-of-forever">Whispers of Forever</a></li><li><a href="index.html#eternal-love-renewed">Eternal Love Renewed</a></li></ul></li>
-      <li><a href="index.html#location">Location</a></li>
-      <li><a href="index.html#awards">Awards</a></li>
-      <li><a href="gallery.html">Gallery</a></li>
-      <li><a href="index.html#contact">Contact Us</a></li>
-      <li><a href="book.html">Book a stay</a>
-        <ul><li><a href="info.html#blog">Blog</a></li><li><a href="info.html#media">Media Downloads</a></li></ul></li>
-    </ul>
-  </nav>
-</div>
-
-<main id="main">
-
-  <!-- Hero -->
-  <section class="hero" id="top" aria-labelledby="hero-title">
-    <img class="hero-img" src="https://embuduvillage.eme-devops.com/2023/11/embudu-desk-mob-banner-4.jpg" alt="Embudu Village island in South Malé Atoll" width="1920" height="1080" fetchpriority="high" data-parallax>
-    <div class="hero-copy" data-stagger>
-      <span class="kicker">Since 1979 · South Malé Atoll</span>
-      <h1 id="hero-title">Embudu<br>Village</h1>
-      <p>Barefoot island. Remarkable house reef. Twenty minutes from Velana by speedboat.</p>
-      <div class="ctas"><a class="btn light" href="book.html">Check dates</a><a class="btn ghost" href="#reef">See the reef</a></div>
+</header>
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-labelledby="menu-title" data-menu>
+  <div class="menu__scrim" data-close></div>
+  <div class="menu__sheet">
+    <div class="menu__top">
+      <a class="wordmark" href="index.html">Embudu Village</a>
+      <h2 class="visually-hidden" id="menu-title">Menu</h2>
+      <button class="pill pill--ghost" type="button" data-close data-autofocus data-js-only>Close</button>
+      <a class="pill pill--ghost" href="#main" data-nojs-only>Close</a>
     </div>
-  </section>
-
-  <!-- Intro -->
-  <section class="section" aria-labelledby="intro-title">
-    <div class="wrap intro">
-      <div data-reveal>
-        <span class="kicker">Laidback Maldives</span>
-        <h2 id="intro-title" class="big">Kaimoo's first resort. Still sand underfoot, still easy-going.</h2>
-        <p class="lede">A traditional island close to Malé, where the patio opens onto the beach and the reef starts a short swim out.</p>
-      </div>
-      <img class="ph" data-mask loading="lazy" src="https://embuduvillage.eme-devops.com/2023/11/hm-benifits-laidback-maldives-feat.jpg" alt="Laid-back island life at Embudu Village" width="800" height="1000">
-    </div>
-  </section>
-
-  <!-- Accommodation: waterline split -->
-  <section id="stay" aria-labelledby="stay-title">
-    <div class="wrap"><span class="kicker">Accommodation</span><h2 id="stay-title" class="h2" data-reveal>Sand or sea</h2></div>
-    <div class="waterline" data-waterline>
-      <div class="wl-stage">
-        <img class="wl-img wl-top" loading="lazy" src="https://embuduvillage.eme-devops.com/2023/11/sp-inn-gal-desk-thumb-1.jpg" alt="Superior Beach Bungalow at Embudu Village" width="1600" height="1000">
-        <img class="wl-img wl-bottom" loading="lazy" src="https://embuduvillage.eme-devops.com/2023/11/wb-inn-gall-desk-feat-1.jpg" alt="Water Villa at Embudu Village" width="1600" height="1000">
-        <svg class="wl-line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 L100 60"/></svg>
-        <div class="wl-label top"><h3>On the sand</h3><p>Superior Beach Bungalow · 42 sqm</p></div>
-        <div class="wl-label bottom"><h3>Over the water</h3><p>Water Villa · 47 sqm</p></div>
-      </div>
-    </div>
-
-    <div class="wrap section rooms">
-      <article class="room" id="superior-beach-bungalow" aria-labelledby="sbb-title">
-        <div class="room-photos">
-          <img class="ph" data-mask loading="lazy" src="https://embuduvillage.eme-devops.com/2023/11/sp-inn-gal-desk-thumb-2.jpg" alt="Inside a Superior Beach Bungalow" width="800" height="1000">
-          <img class="ph" data-mask loading="lazy" src="https://embuduvillage.eme-devops.com/2023/11/sp-inn-gal-desk-thumb-3.jpg" alt="Superior Beach Bungalow patio and beach" width="800" height="1000">
+    <div class="menu__body">
+      <nav class="menu__nav" aria-label="Main">
+        <ul class="menu__list">
+          <li class="menu__item" data-key="home" data-stagger><a class="menu__link" href="index.html">Home</a></li>
+          <li class="menu__item" data-key="stay" data-stagger><a class="menu__link" href="stay.html">Accommodation</a>
+            <ul class="menu__sub">
+              <li><a href="stay.html#bungalow">Superior Beach Bungalow</a></li>
+              <li><a href="stay.html#water-villa">Water Villa</a></li>
+            </ul>
+          </li>
+          <li class="menu__item" data-key="dining" data-stagger><a class="menu__link" href="island.html#dining">Dining Delights</a>
+            <ul class="menu__sub">
+              <li><a href="island.html#main-restaurant">Main Restaurant</a></li>
+              <li><a href="island.html#bar-coffee">Bar and Coffee Shop</a></li>
+              <li><a href="island.html#private-dining">Private Dining</a></li>
+              <li><a href="island.html#all-inclusive">All Inclusive</a></li>
+            </ul>
+          </li>
+          <li class="menu__item" data-key="offers" data-stagger><a class="menu__link" href="plan.html#offers">Special Offers</a></li>
+          <li class="menu__item" data-key="experiences" data-stagger><a class="menu__link" href="island.html#experiences">Experiences</a>
+            <ul class="menu__sub">
+              <li><a href="island.html#snorkelling">Snorkelling</a></li>
+              <li><a href="island.html#diving">Diving</a></li>
+              <li><a href="island.html#water-sports">Water Sports</a></li>
+              <li><a href="island.html#excursions">Excursions</a></li>
+              <li><a href="island.html#spa">Spa</a></li>
+            </ul>
+          </li>
+          <li class="menu__item" data-key="facilities" data-stagger><a class="menu__link" href="island.html#facilities">Facilities</a>
+            <ul class="menu__sub">
+              <li><a href="island.html#hiri">HIRI Boutique</a></li>
+            </ul>
+          </li>
+          <li class="menu__item" data-key="celebrations" data-stagger><a class="menu__link" href="island.html#celebrations">Celebrations</a>
+            <ul class="menu__sub">
+              <li><a href="island.html#milestones">Milestones in Paradise</a></li>
+              <li><a href="island.html#whispers">Whispers of Forever</a></li>
+              <li><a href="island.html#renewal">Eternal Love Renewed</a></li>
+            </ul>
+          </li>
+          <li class="menu__item" data-key="location" data-stagger><a class="menu__link" href="plan.html#location">Location</a></li>
+          <li class="menu__item" data-key="awards" data-stagger><a class="menu__link" href="island.html#awards">Awards</a></li>
+          <li class="menu__item" data-key="gallery" data-stagger><a class="menu__link" href="island.html#gallery">Gallery</a></li>
+          <li class="menu__item" data-key="contact" data-stagger><a class="menu__link" href="plan.html#contact">Contact Us</a></li>
+        </ul>
+      </nav>
+      <div class="menu__aside">
+        <div class="menu__photo media" aria-hidden="true" data-stagger>
+          <img data-key="home" src="https://embuduvillage.eme-devops.com/2021/03/embadu-all-gall-large-2.jpg" alt="" width="1200" height="900" loading="lazy" decoding="async" style="object-position:48% 38%">
+          <img data-key="stay" src="https://embuduvillage.eme-devops.com/2023/11/embudu-desk-mob-banner-4.jpg" alt="" width="800" height="1250" loading="lazy" decoding="async" style="object-position:62% 76%" hidden>
+          <img data-key="dining" src="https://embuduvillage.eme-devops.com/2023/11/hm-dining-delights-feat.jpg" alt="" width="800" height="1000" loading="lazy" decoding="async" style="object-position:45% 52%" hidden>
+          <img data-key="offers" src="https://embuduvillage.eme-devops.com/2023/11/embudu-desk-mob-banner-2.jpg" alt="" width="800" height="1250" loading="lazy" decoding="async" style="object-position:68% 47%" hidden>
+          <img data-key="experiences" src="https://embuduvillage.eme-devops.com/2023/11/hm-benifits-under-water-feat.jpg" alt="" width="800" height="1000" loading="lazy" decoding="async" style="object-position:45% 38%" hidden>
+          <img data-key="facilities" src="https://embuduvillage.eme-devops.com/2025/10/edited-800x600-1.jpg" alt="" width="800" height="600" loading="lazy" decoding="async" style="object-position:55% 45%" hidden>
+          <img data-key="celebrations" src="https://embuduvillage.eme-devops.com/2021/03/embadu-all-gall-large-4.jpg" alt="" width="1200" height="900" loading="lazy" decoding="async" style="object-position:50% 35%" hidden>
+          <img data-key="location" src="https://embuduvillage.eme-devops.com/2024/01/embadu-village-800x1250-1.jpg" alt="" width="800" height="1250" loading="lazy" decoding="async" style="object-position:62% 40%" hidden>
+          <img data-key="awards" src="https://embuduvillage.eme-devops.com/2023/11/hm-benifits-reconnect-nature-feat.jpg" alt="" width="800" height="1000" loading="lazy" decoding="async" style="object-position:50% 60%" hidden>
+          <img data-key="gallery" src="https://embuduvillage.eme-devops.com/2021/03/embadu-all-gall-large-1.jpg" alt="" width="1200" height="900" loading="lazy" decoding="async" style="object-position:34% 58%" hidden>
+          <img data-key="contact" src="https://embuduvillage.eme-devops.com/2023/11/embudu-desk-mob-banner-5.jpg" alt="" width="800" height="1250" loading="lazy" decoding="async" style="object-position:68% 50%" hidden>
         </div>
-        <div data-reveal>
-          <span class="kicker">Seaside serenity</span>
-          <h3 id="sbb-title" class="h3">Superior Beach Bungalow</h3>
-          <div class="room-facts"><span><b>42</b> sqm</span><span>Up to <b>3</b> guests or 2 adults + 1 child</span><span>Double bed</span></div>
-          <p>A private patio that opens straight onto the beach.</p>
-          <p class="quote">"The room was functionally equipped and clean."<cite>Antje, Germany</cite></p>
-          <p class="amen">Air conditioning · In-room safe · Hair dryer · Iron · Wi-Fi throughout</p>
-          <a class="btn" href="book.html?room=bungalow">Book this bungalow</a>
-        </div>
-      </article>
-
-      <article class="room flip" id="water-villa" aria-labelledby="wv-title">
-        <div class="room-photos">
-          <img class="ph" data-mask loading="lazy" src="https://embuduvillage.eme-devops.com/2023/11/wb-inn-gall-desk-feat-2.jpg" alt="Water Villa interior" width="800" height="1000">
-          <img class="ph" data-mask loading="lazy" src="https://embuduvillage.eme-devops.com/2023/11/wb-inn-gall-desk-feat-3.jpg" alt="Water Villa over the lagoon" width="800" height="1000">
-        </div>
-        <div data-reveal>
-          <span class="kicker">Spirit of the Indian Ocean</span>
-          <h3 id="wv-title" class="h3">Water Villa</h3>
-          <div class="room-facts"><span><b>47</b> sqm</span><span>Up to <b>3</b> guests or 2 adults + 1 child</span><span>Double bed</span></div>
-          <p>A floor-level sea window for watching fish. Ocean views and sunsets.</p>
-          <p class="quote">"The view from our room was splendid, and relaxing."<cite>Ammar, Qatar</cite></p>
-          <p class="amen">Air conditioning · In-room safe · Hair dryer · Iron · Wi-Fi throughout</p>
-          <a class="btn" href="book.html?room=villa">Book this villa</a>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <!-- House reef: horizontal swim-out -->
-  <section class="swim" id="reef" aria-labelledby="reef-title" data-swim>
-    <div class="wrap swim-head">
-      <span class="kicker" id="experiences-reef">Experiences · House reef</span>
-      <h2 id="reef-title" class="h2" data-reveal>Swim out from the sand</h2>
-      <p class="lede" data-reveal>Scroll to swim. The reef is right off the beach.</p>
-    </div>
-    <div class="swim-stage">
-      <div class="swim-gauge" aria-hidden="true"><span>Shore</span><span class="bar"><i></i></span><span>Reef</span><output>0 m</output></div>
-      <ol class="swim-track" tabindex="0" aria-label="From the beach to the reef">
-        <li class="swim-panel" id="snorkelling" data-read="0 m">
-          <img class="ph" loading="lazy" src="https://embuduvillage.eme-devops.com/sites/2/2025/07/EMB-Aerial-View-Beach-feature.jpg" alt="Aerial view of the beach at Embudu Village" width="1200" height="900">
-          <div><p class="depth">0 m<small>From the sand</small></p><h3>Start on the south side</h3><p>Sheltered and calm. Good for first-timers.</p></div>
-        </li>
-        <li class="swim-panel" data-read="1–2 m deep">
-          <img class="ph" loading="lazy" src="https://embuduvillage.eme-devops.com/2023/12/large_0003_snorkelling-feat-1.jpg" alt="Snorkelling over the reef flats" width="1200" height="900">
-          <div><p class="depth">1–2 m<small>Reef flats, deep</small></p><h3>The reef flats</h3><p>Clownfish, giant clams, finger coral.</p></div>
-        </li>
-        <li class="swim-panel" data-read="10–20 m out">
-          <img class="ph" loading="lazy" src="https://embuduvillage.eme-devops.com/sites/2/2026/08/EMB-Under-Water-Corals-Image-1.jpg" alt="Corals on the Embudu house reef" width="1200" height="900">
-          <div><p class="depth">10–20 m<small>From the shore</small></p><h3>The house reef</h3><p>Table and mushroom coral, blacktip reef sharks, hawksbill turtles, eagle rays.</p></div>
-        </li>
-        <li class="swim-panel" id="diving" data-read="40 sites">
-          <img class="ph" loading="lazy" src="https://embuduvillage.eme-devops.com/2023/12/large_0003_diving-1.jpg" alt="Diving with Diverland near Embudu Village" width="1200" height="900">
-          <div><p class="depth">40<small>Dive sites, South Malé Atoll</small></p><h3>Diving with Diverland</h3><p>PADI 5-star dive centre on the island. Courses, Nitrox, daily dives.</p></div>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- Dining: barefoot trail through a day -->
-  <section class="trail" id="dining" aria-labelledby="dining-title" data-trail>
-    <div class="wrap section" style="padding-bottom:0">
-      <span class="kicker">Dining Delights</span>
-      <h2 id="dining-title" class="h2" data-reveal>A day, barefoot</h2>
-      <p class="lede" data-reveal>From breakfast to a seafood BBQ under the stars.</p>
-    </div>
-    <div class="trail-body" data-trail-body>
-    <div class="wrap" style="position:relative">
-      <svg class="trail-svg" viewBox="0 0 40 1000" preserveAspectRatio="none" aria-hidden="true">
-        <path class="dots" d="M20 0 C 34 80, 6 160, 20 250 S 34 420, 20 500 S 6 660, 20 750 S 34 920, 20 1000"/>
-        <path class="walked" pathLength="1" style="stroke-dasharray:1;stroke-dashoffset:1" d="M20 0 C 34 80, 6 160, 20 250 S 34 420, 20 500 S 6 660, 20 750 S 34 920, 20 1000"/>
-      </svg>
-      <ol class="trail-list">
-        <li class="stop" id="main-restaurant" data-reveal>
-          <time datetime="07:00">07:00</time>
-          <h3>Breakfast, Main Restaurant</h3>
-          <p>International buffet until 09:15.</p>
-          <img class="ph" loading="lazy" src="https://embuduvillage.eme-devops.com/2023/11/restaurantr-inn-large-feat-1.jpg" alt="Main Restaurant at Embudu Village" width="1200" height="800">
-        </li>
-        <li class="stop" id="bar-coffeeshop" data-reveal>
-          <time datetime="09:00">09:00</time>
-          <h3>The bar opens</h3>
-          <p>Bar &amp; Coffeeshop by the sea. Cocktails, mocktails, coffee, until midnight.</p>
-          <img class="ph" loading="lazy" src="https://embuduvillage.eme-devops.com/2023/11/dine-bar-inn-large-feat-1.jpg" alt="Seafront Bar and Coffeeshop" width="1200" height="800">
-        </li>
-        <li class="stop" data-reveal>
-          <time datetime="12:30">12:30</time>
-          <h3>Lunch</h3>
-          <p>Main Restaurant, until 14:00.</p>
-          <img class="ph" loading="lazy" src="https://embuduvillage.eme-devops.com/2023/11/restaurantr-inn-large-feat-2-1.jpg" alt="Lunch buffet at the Main Restaurant" width="1200" height="800">
-        </li>
-        <li class="stop" data-reveal>
-          <time datetime="16:00">16:00</time>
-          <h3>Coffee, watch the waves</h3>
-          <p>Coffee shop, 16:00 to 18:00.</p>
-          <img class="ph" loading="lazy" src="https://embuduvillage.eme-devops.com/2023/12/0008_bar-and-coffee-large.jpg" alt="Coffee at the Bar and Coffeeshop" width="1200" height="800">
-        </li>
-        <li class="stop" data-reveal>
-          <span class="when">Twilight</span>
-          <h3>Sunset dolphin cruise</h3>
-          <p>One of the island's excursions.</p>
-          <img class="ph" loading="lazy" src="https://embuduvillage.eme-devops.com/2023/12/large_0000_excursions-3.jpg" alt="Excursion boat from Embudu Village" width="1200" height="800">
-        </li>
-        <li class="stop" data-reveal>
-          <time datetime="19:30">19:30</time>
-          <h3>Dinner buffet</h3>
-          <p>Themed nights, Italian and seafood among them. Until 21:00.</p>
-          <img class="ph" loading="lazy" src="https://embuduvillage.eme-devops.com/2023/12/0011_main-large-restaurant.jpg" alt="Dinner at the Main Restaurant" width="1200" height="800">
-        </li>
-        <li class="stop" id="private-dining" data-reveal>
-          <span class="when">After dark</span>
-          <h3>Private dining</h3>
-          <p>On the beach or in the garden. Seafood BBQ under the night sky.</p>
-          <img class="ph" loading="lazy" src="https://embuduvillage.eme-devops.com/2023/12/0007_private-dining-large-4.jpg" alt="Private dinner set on the beach" width="1200" height="800">
-        </li>
-      </ol>
-    </div>
-    </div>
-    <div class="wrap section all-in" id="all-inclusive">
-      <img class="ph" data-mask loading="lazy" src="https://embuduvillage.eme-devops.com/2023/12/0000_all-inclusive-large-4.jpg" alt="All Inclusive dining at Embudu Village" width="1600" height="1000">
-      <div data-reveal>
-        <span class="kicker">All Inclusive</span>
-        <h3 class="h3">Value-packed, all day</h3>
-        <p class="lede">Meals, snacks and drinks, from soft drinks to cocktails.</p>
-        <p style="margin-top:20px"><a class="btn" href="book.html">Add it to a stay</a></p>
-      </div>
-    </div>
-  </section>
-
-  <!-- More experiences -->
-  <section class="section" id="experiences" aria-labelledby="exp-title">
-    <div class="wrap">
-      <span class="kicker">Experiences</span>
-      <h2 id="exp-title" class="h2" data-reveal>Above the water too</h2>
-      <ul class="cards" style="margin-top:44px">
-        <li class="card" id="water-sports">
-          <img class="ph" data-mask loading="lazy" src="https://embuduvillage.eme-devops.com/2023/12/large_0003_water-sports-1.jpg" alt="Kayaking in the Embudu lagoon" width="800" height="1000">
-          <span class="tag">Water sports</span><h3>Embrace tranquillity</h3><p>Kayaks, canoes and stand-up paddling. Nothing motorised.</p>
-        </li>
-        <li class="card" id="excursions">
-          <img class="ph" data-mask loading="lazy" src="https://embuduvillage.eme-devops.com/2023/12/large_0001_excursions-2.jpg" alt="Excursion from Embudu Village" width="800" height="1000">
-          <span class="tag">Excursions</span><h3>Islands, Malé, night fishing</h3><p>Local island visits, the capital, traditional night fishing, sunset dolphins.</p>
-          <a class="link" href="https://embuduvillage.eme-devops.com/2024/01/Embuduu-Village-Excusrsion-List_.jpg">Excursion list</a>
-        </li>
-        <li class="card" id="spa">
-          <img class="ph" data-mask loading="lazy" src="https://embuduvillage.eme-devops.com/2023/11/spa-inn-large-thumb-1.jpg" alt="Serena Spa treatment room" width="800" height="1000">
-          <span class="tag">Serena Spa</span><h3>A wood-decked oasis</h3><p>Ayurvedic, Balinese and Asian massage. Try the Diver's Recovery.</p>
-          <a class="link" href="https://embuduvillage.eme-devops.com/2024/01/spa-menu.pdf">Spa menu (PDF)</a>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- Celebrations -->
-  <section class="section celebrate" id="celebrations" aria-labelledby="cel-title">
-    <div class="wrap">
-      <span class="kicker">Celebrations</span>
-      <h2 id="cel-title" class="h2" data-reveal>Say it on the sand</h2>
-      <ul class="cards" style="margin-top:44px">
-        <li class="card" id="milestones-in-paradise">
-          <img class="ph" data-mask loading="lazy" src="https://embuduvillage.eme-devops.com/2023/12/large_0003_milestone-feat-1.jpg" alt="Milestone celebration set-up" width="800" height="1000">
-          <span class="tag">Toast to togetherness</span><h3>Milestones in Paradise</h3><p>Anniversaries and gatherings of friends and family.</p>
-          <a class="link" href="#contact" data-subject="Milestones in Paradise">Enquire</a>
-        </li>
-        <li class="card" id="whispers-of-forever">
-          <img class="ph" data-mask loading="lazy" src="https://embuduvillage.eme-devops.com/2023/12/large_0003_whispers-forever-1.jpg" alt="Romantic proposal setting by the ocean" width="800" height="1000">
-          <span class="tag">Seal the moment</span><h3>Whispers of Forever</h3><p>A proposal with the Indian Ocean behind you. Spa for two, private dining.</p>
-          <a class="link" href="#contact" data-subject="Whispers of Forever">Enquire</a>
-        </li>
-        <li class="card" id="eternal-love-renewed">
-          <img class="ph" data-mask loading="lazy" src="https://embuduvillage.eme-devops.com/2023/11/renewal-inn-large-1.jpg" alt="Vow renewal ceremony on the beach" width="800" height="1000">
-          <span class="tag">Rekindle the flame</span><h3>Eternal Love Renewed</h3><p>Vow renewal with bouquet, cake, beachfront lobster dinner and a couples' massage.</p>
-          <a class="link" href="#contact" data-subject="Eternal Love Renewed">Enquire</a>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- Special offers -->
-  <section class="offer" id="offers" aria-labelledby="offer-title">
-    <img loading="lazy" src="https://embuduvillage.eme-devops.com/2024/01/offer-new-mob-banner.jpg" alt="Embudu Village beach" width="1600" height="900">
-    <div class="wrap" data-reveal>
-      <span class="kicker">Special Offers</span>
-      <h2 id="offer-title" class="h2">Bargain Beach Offers</h2>
-      <p>Laidback Maldivian charm at an honest price. Best Rate Guaranteed.</p>
-      <a class="btn light" href="book.html">See dates and rates</a>
-    </div>
-  </section>
-
-  <!-- Facilities -->
-  <section class="section" id="facilities" aria-labelledby="fac-title">
-    <div class="wrap fac">
-      <div>
-        <span class="kicker">Facilities</span>
-        <h2 id="fac-title" class="h2" data-reveal>Holiday necessities</h2>
-        <ul class="fac-list" style="margin-top:32px">
-          <li><b>Play</b><span>Volleyball, badminton, table tennis, foosball, football, darts, billiards.</span></li>
-          <li><b>Evenings</b><span>Live music, themed buffet nights, DJ sessions.</span></li>
-          <li><b>Health centre</b><span>Open 24 hours.</span></li>
-          <li><b>Gym</b><span>Cardio and strength essentials.</span></li>
-          <li><b>HIRI Boutique</b><span>Maldivian artisans: jewellery, island fashion, natural skincare.</span></li>
-          <li><b>Also</b><span>Library, laundry, Wi-Fi across the island.</span></li>
+        <ul class="menu__contact" role="list" data-stagger>
+          <li><a href="tel:+9606644776">+960 664 4776</a></li>
+          <li><a href="mailto:sales@embuduvillage.com">sales@embuduvillage.com</a></li>
+          <li><a href="https://www.instagram.com/embudu.village/" target="_blank" rel="noopener">Instagram @embudu.village<span class="visually-hidden"> (opens in a new tab)</span></a></li>
         </ul>
       </div>
-      <div class="fac-photos">
-        <img class="ph" data-mask loading="lazy" src="https://embuduvillage.eme-devops.com/2024/01/embadu-village-800x1250-1.jpg" alt="Embudu Village island facilities" width="800" height="1250">
-        <img class="ph" data-mask loading="lazy" src="https://embuduvillage.eme-devops.com/2021/03/GYM-1.jpg" alt="The gym at Embudu Village" width="800" height="800">
-        <img class="ph" data-mask loading="lazy" src="https://embuduvillage.eme-devops.com/2021/03/hiri-1200x900-1.jpg" alt="HIRI Boutique" width="800" height="800">
+      <nav class="menu__secondary" aria-label="More" data-stagger>
+        <ul>
+          <li><a class="pill pill--ghost pill--sm" href="plan.html#faq">Travel guide (FAQ)</a></li>
+          <li><a class="pill pill--ghost pill--sm" href="plan.html#journal">Blog</a></li>
+          <li><a class="pill pill--ghost pill--sm" href="plan.html#downloads">Media Downloads</a></li>
+          <li><a class="pill pill--ghost pill--sm" href="plan.html#sitemap">Sitemap</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</div>
+<!-- /@chrome:header -->
+  <main id="main" tabindex="-1">
+
+<!-- section: 01-opening.html -->
+<section id="opening" class="opening" aria-labelledby="opening-title">
+  <div class="opening__frame media" data-opening-frame>
+    <picture class="opening__pic">
+      <source media="(max-width: 699px)" srcset="https://embuduvillage.eme-devops.com/2023/11/embudu-desk-mob-banner-3.jpg" width="800" height="1250">
+      <img class="opening__img" src="https://embuduvillage.eme-devops.com/sites/2/2025/07/EMB-Aerial-View-Beach-1.jpg" width="1920" height="1000"
+           loading="eager" fetchpriority="high" decoding="async"
+           alt="A couple walking hand in hand along white sand beside clear turquoise shallows, seen from high above">
+    </picture>
+    <h1 id="opening-title" class="t-hero opening__title">Same island since 1979.</h1>
+  </div>
+  <p class="opening__review"><q>Amazing Resort</q> <span class="opening__dot" aria-hidden="true">·</span> <span class="opening__by">Dimitoris, United Kingdom</span></p>
+</section>
+
+
+<!-- section: 02-porthole.html -->
+<section id="porthole" class="porthole" aria-labelledby="porthole-title">
+  <div class="porthole__stage">
+    <div class="porthole__surface surface-sand" aria-hidden="true"></div>
+    <div class="porthole__depth" aria-hidden="true"></div>
+
+    <div class="container porthole__head">
+      <h2 id="porthole-title" class="t-display porthole__title">The reef starts where the sand ends.</h2>
+      <p class="porthole__line">The <a href="stay.html#water-villa">Water Villa</a> has a window in the floor, too.</p>
+    </div>
+
+    <div class="porthole__window">
+      <div class="porthole__ring">
+        <div class="porthole__lens media">
+          <img src="https://embuduvillage.eme-devops.com/sites/2/2026/08/EMB-Under-Water-Corals-Image-1.jpg" width="1920" height="1000" loading="lazy" decoding="async"
+               alt="Red-orange sea fans and a dark feather star in deep blue water, with schools of orange reef fish">
+        </div>
+        <span class="porthole__rim" aria-hidden="true"></span>
+        <ul class="porthole__facts" aria-label="The house reef">
+          <li class="porthole__fact porthole__fact--1">10 to 20 m from the beach</li>
+          <li class="porthole__fact porthole__fact--2">40 dive sites with Diverland</li>
+          <li class="porthole__fact porthole__fact--3">PADI 5-star</li>
+        </ul>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- Reviews -->
-  <section class="section reviews" aria-labelledby="rev-title">
-    <div class="wrap"><span class="kicker">Guest reviews</span><h2 id="rev-title" class="h2" data-reveal>In their words</h2></div>
-    <ul class="rev-track" style="margin-top:36px" tabindex="0" aria-label="Guest review headlines, scroll sideways">
-      <li class="rev"><q>Like a dream</q><span>Christina, Bulgaria</span></li>
-      <li class="rev"><q>Loved it at Embudu Village</q><span>Mateja, Slovenia</span></li>
-      <li class="rev"><q>A traditional resort closer to Malé</q><span>Antje, Germany</span></li>
-      <li class="rev"><q>A stay in island paradise</q><span>Andrei, Romania</span></li>
-      <li class="rev"><q>14 amazing days in Embudu Village</q><span>Gabor, Hungary</span></li>
-      <li class="rev"><q>Exceptional holiday</q><span>Katalin, Hungary</span></li>
-      <li class="rev"><q>A wonderful stay</q><span>Ammar, Qatar</span></li>
-      <li class="rev"><q>Amazing resort</q><span>Dimitoris, United Kingdom</span></li>
-      <li class="rev"><q>A memorable stay</q><span>Khan, Pakistan</span></li>
-      <li class="rev"><q>An affordable stay</q><span>Amalia, United States</span></li>
+
+<!-- section: 03-wake.html -->
+<section id="wake" class="overlap wake" aria-labelledby="wake-title">
+  <div class="container wake__inner">
+    <header class="wake__head">
+      <h2 id="wake-title" class="t-display wake__title">Two ways to wake up.</h2>
+      <p class="t-lead wake__lede">Sand at the door, or the sea under the floor.</p>
+    </header>
+
+    <div class="wake__compare" data-wake-compare style="--split:50">
+      <div class="wake__layers">
+        <figure class="wake__layer wake__layer--bungalow media">
+          <img src="https://embuduvillage.eme-devops.com/2023/11/sp-inn-gal-desk-thumb-2.jpg" width="1920" height="1200" loading="lazy" decoding="async" draggable="false"
+               alt="Beach Bungalow bedroom with wooden French doors open onto shaded sand, two sun loungers and a turquoise sea, beside a dark wood bed under two coral-fan prints">
+        </figure>
+        <figure class="wake__layer wake__layer--villa media">
+          <img src="https://embuduvillage.eme-devops.com/2023/11/wb-inn-gall-desk-feat-3.jpg" width="1920" height="1200" loading="lazy" decoding="async" draggable="false"
+               alt="Water Villa bedroom with a red-brown timber ceiling, a pale wood four-poster bed and a glass panel in the polished wooden floor, sliding doors open to a balcony over the sea">
+        </figure>
+      </div>
+      <p class="wake__tag wake__tag--bungalow" aria-hidden="true">Beach Bungalow</p>
+      <p class="wake__tag wake__tag--villa" aria-hidden="true">Water Villa</p>
+      <div class="wake__handle" role="slider" tabindex="0" data-js-only
+           aria-label="Compare the Beach Bungalow and the Water Villa"
+           aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"
+           aria-valuetext="Beach Bungalow 50%, Water Villa 50%">
+        <span class="wake__grip" aria-hidden="true"><span class="wake__chev wake__chev--l"></span><span class="wake__chev wake__chev--r"></span></span>
+      </div>
+    </div>
+
+    <div class="wake__below">
+      <div class="wake__switch" role="group" aria-label="Show one room" data-room="bungalow" data-js-only>
+        <span class="wake__thumb" aria-hidden="true"></span>
+        <button type="button" class="wake__opt" data-room="bungalow" aria-pressed="true">Beach Bungalow</button>
+        <button type="button" class="wake__opt" data-room="villa" aria-pressed="false">Water Villa</button>
+      </div>
+
+      <div class="wake__facts">
+        <div class="wake__fact is-active" data-room="bungalow">
+          <h3 class="t-title wake__name">Superior Beach Bungalow</h3>
+          <p class="wake__line">On the sand, under the palms. The patio opens onto the beach.</p>
+          <dl class="facts wake__dl">
+            <div><dt>Size</dt><dd class="t-nums">42 sqm</dd></div>
+            <div><dt>Sleeps</dt><dd>Up to 3 guests</dd></div>
+          </dl>
+        </div>
+        <div class="wake__fact" data-room="villa">
+          <h3 class="t-title wake__name">Water Villa</h3>
+          <p class="wake__line">Over the lagoon, with a window in the floor.</p>
+          <dl class="facts wake__dl">
+            <div><dt>Size</dt><dd class="t-nums">47 sqm</dd></div>
+            <div><dt>Sleeps</dt><dd>Up to 3 guests</dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <a class="pill wake__more" href="stay.html">See the rooms</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- section: 04-sun.html -->
+<section id="dining-route" class="sun" aria-labelledby="sun-title">
+  <div class="sun__band band band--shell">
+    <header class="sun__head">
+      <h2 id="sun-title" class="t-display sun__title">Follow the sun to dinner.</h2>
+      <p class="t-lead sun__lede">From breakfast at 07:00 to a last drink at midnight.</p>
+    </header>
+
+    <div class="sun__stage">
+      <div class="sun__dome">
+        <svg class="sun__arc" viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <path class="sun__horizon" d="M-6 100 H206"/>
+          <path class="sun__guide" d="M0 100 A100 100 0 0 1 200 100"/>
+          <path class="sun__trail" d="M0 100 A100 100 0 0 1 200 100"/>
+        </svg>
+        <ol class="sun__marks" aria-hidden="true">
+          <li class="sun__mark sun__mark--end" style="--x:0;--y:100;--nx:0;--ny:1"><span class="sun__pin"></span><span class="sun__when t-nums">07:00</span></li>
+          <li class="sun__mark" style="--x:23.68;--y:14.98;--nx:-.526;--ny:-.85"><span class="sun__pin"></span><span class="sun__when t-nums">12:30</span></li>
+          <li class="sun__mark" style="--x:54.61;--y:.43;--nx:.092;--ny:-.996"><span class="sun__pin"></span><span class="sun__when t-nums">16:00</span></li>
+          <li class="sun__mark" style="--x:83.68;--y:26.1;--nx:.674;--ny:-.739"><span class="sun__pin"></span><span class="sun__when t-nums">19:30</span></li>
+          <li class="sun__mark sun__mark--end" style="--x:100;--y:100;--nx:0;--ny:1"><span class="sun__pin"></span><span class="sun__when">Midnight</span></li>
+        </ol>
+        <span class="sun__dot" aria-hidden="true"></span>
+      </div>
+
+      <ol class="sun__cards">
+        <li class="sun__stop" data-u="0" style="--drift:-1">
+          <article class="sun__card">
+            <div class="media sun__photo">
+              <img src="https://embuduvillage.eme-devops.com/2023/11/restaurantr-inn-large-feat-1.jpg" width="1200" height="900" loading="lazy" decoding="async" style="object-position:58% 60%"
+                   alt="Open-sided dining pavilion with a white timber roof, round tables set with yellow napkins, wooden chairs and a large potted palm">
+              <p class="sun__time t-nums">07:00</p>
+            </div>
+            <div class="sun__text">
+              <h3 class="sun__what">Breakfast</h3>
+              <p class="sun__hours t-nums">07:00 to 09:15</p>
+              <p class="sun__venue">Main Restaurant</p>
+            </div>
+          </article>
+        </li>
+        <li class="sun__stop" data-u="0.3235" style="--drift:-.5">
+          <article class="sun__card">
+            <div class="media sun__photo">
+              <img src="https://embuduvillage.eme-devops.com/2023/12/0011_main-large-restaurant.jpg" width="1200" height="900" loading="lazy" decoding="async" style="object-position:58% 58%"
+                   alt="Sliced vegetable terrine on a white plate, with a fan of green leaves, cucumber, dill and carrot, on a wooden table in the sun">
+              <p class="sun__time t-nums">12:30</p>
+            </div>
+            <div class="sun__text">
+              <h3 class="sun__what">Lunch</h3>
+              <p class="sun__hours t-nums">12:30 to 14:00</p>
+              <p class="sun__venue">Main Restaurant</p>
+            </div>
+          </article>
+        </li>
+        <li class="sun__stop" data-u="0.5294" style="--drift:.1">
+          <article class="sun__card">
+            <div class="media sun__photo">
+              <img src="https://embuduvillage.eme-devops.com/2021/03/embadu-all-gall-large-9.jpg" width="1200" height="900" loading="lazy" decoding="async" style="object-position:50% 55%"
+                   alt="Open-sided lounge with a sand floor, white rattan armchairs, potted palms and white arches looking out to garden trees">
+              <p class="sun__time t-nums">16:00</p>
+            </div>
+            <div class="sun__text">
+              <h3 class="sun__what">Coffee</h3>
+              <p class="sun__hours t-nums">16:00 to 18:00</p>
+              <p class="sun__venue">Coffee Shop</p>
+            </div>
+          </article>
+        </li>
+        <li class="sun__stop" data-u="0.7353" style="--drift:.5">
+          <article class="sun__card">
+            <div class="media sun__photo">
+              <img src="https://embuduvillage.eme-devops.com/2023/12/0007_private-dining-large-4.jpg" width="1200" height="900" loading="lazy" decoding="async" style="object-position:56% 62%"
+                   alt="Couple dining at a table set on the sand at sunset, the sun low over the lagoon">
+              <p class="sun__time t-nums">19:30</p>
+            </div>
+            <div class="sun__text">
+              <h3 class="sun__what">Dinner</h3>
+              <p class="sun__hours t-nums">19:30 to 21:00</p>
+              <p class="sun__venue">Main Restaurant, or Private Dining on the beach</p>
+            </div>
+          </article>
+        </li>
+        <li class="sun__stop" data-u="1" style="--drift:1">
+          <article class="sun__card">
+            <div class="media sun__photo">
+              <img src="https://embuduvillage.eme-devops.com/2023/11/dine-bar-inn-large-feat-1.jpg" width="1200" height="900" loading="lazy" decoding="async" style="object-position:58% 62%"
+                   alt="Wooden deck beside the beach at dusk with round tables, slatted chairs and lit lanterns, the sea on the right">
+              <p class="sun__time">Until midnight</p>
+            </div>
+            <div class="sun__text">
+              <h3 class="sun__what">Bar</h3>
+              <p class="sun__hours t-nums">09:00 to midnight</p>
+              <p class="sun__venue">Bar and Coffee Shop</p>
+            </div>
+          </article>
+        </li>
+      </ol>
+    </div>
+
+    <div class="sun__links">
+      <a class="pill sun__pill" href="island.html#all-inclusive">All Inclusive</a>
+      <a class="sun__link" href="island.html#dining">All four venues</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- section: 05-postcards.html -->
+<section id="postcards" class="postcards" aria-labelledby="postcards-title">
+  <div class="container pc__inner">
+    <header class="pc__head">
+      <h2 id="postcards-title" class="t-display pc__title">Five things to do. Or none.</h2>
+      <p class="t-lead pc__lede">Pick a postcard for the short version. Doing nothing is allowed too.</p>
+    </header>
+
+    <div class="tabs pc__tabs" role="tablist" aria-label="Things to do" data-js-only>
+      <button type="button" role="tab" class="tab" id="pc-tab-snorkelling" data-pc="snorkelling" aria-selected="true">Snorkelling</button>
+      <button type="button" role="tab" class="tab" id="pc-tab-diving" data-pc="diving" aria-selected="false">Diving</button>
+      <button type="button" role="tab" class="tab" id="pc-tab-water-sports" data-pc="water-sports" aria-selected="false">Water Sports</button>
+      <button type="button" role="tab" class="tab" id="pc-tab-excursions" data-pc="excursions" aria-selected="false">Excursions</button>
+      <button type="button" role="tab" class="tab" id="pc-tab-spa" data-pc="spa" aria-selected="false">Spa</button>
+    </div>
+
+    <ul class="pc__deck" data-pc-deck data-lenis-prevent-horizontal>
+      <li class="pc__item">
+        <button type="button" class="pc__card" data-pc="snorkelling" aria-haspopup="dialog">
+          <span class="pc__photo media ar-4x5">
+            <img src="https://embuduvillage.eme-devops.com/2023/12/large_0003_snorkelling-feat-1.jpg" width="1200" height="900" loading="lazy" decoding="async" style="object-position:35% 50%"
+                 alt="From above, a couple carrying snorkelling fins wade into clear turquoise shallows from a white sand beach with sun loungers">
+          </span>
+          <span class="pc__foot"><span class="pc__name">Snorkelling</span><span class="pc__plus" aria-hidden="true"></span></span>
+        </button>
+      </li>
+      <li class="pc__item">
+        <button type="button" class="pc__card" data-pc="diving" aria-haspopup="dialog">
+          <span class="pc__photo media ar-4x5">
+            <img src="https://embuduvillage.eme-devops.com/2023/12/large_0003_diving-1.jpg" width="1200" height="900" loading="lazy" decoding="async" style="object-position:12% 50%"
+                 alt="Two scuba divers in black wetsuits get ready on the sand beside a wooden jetty that leads to a dive boat on a turquoise lagoon">
+          </span>
+          <span class="pc__foot"><span class="pc__name">Diving</span><span class="pc__plus" aria-hidden="true"></span></span>
+        </button>
+      </li>
+      <li class="pc__item">
+        <button type="button" class="pc__card" data-pc="water-sports" aria-haspopup="dialog">
+          <span class="pc__photo media ar-4x5">
+            <img src="https://embuduvillage.eme-devops.com/2023/12/large_0003_water-sports-1.jpg" width="1200" height="900" loading="lazy" decoding="async" style="object-position:92% 50%"
+                 alt="Aerial view of two people in pink kayaks on a turquoise lagoon over coral reef, off a palm-covered island beach">
+          </span>
+          <span class="pc__foot"><span class="pc__name">Water Sports</span><span class="pc__plus" aria-hidden="true"></span></span>
+        </button>
+      </li>
+      <li class="pc__item">
+        <button type="button" class="pc__card" data-pc="excursions" aria-haspopup="dialog">
+          <span class="pc__photo media ar-4x5">
+            <img src="https://embuduvillage.eme-devops.com/2023/12/large_0000_excursions-3.jpg" width="1200" height="900" loading="lazy" decoding="async" style="object-position:45% 50%"
+                 alt="Laughing man holds up a small fish on a handline at a boat's bow as a woman grips his arm, pink sunset over the sea">
+          </span>
+          <span class="pc__foot"><span class="pc__name">Excursions</span><span class="pc__plus" aria-hidden="true"></span></span>
+        </button>
+      </li>
+      <li class="pc__item">
+        <button type="button" class="pc__card" data-pc="spa" aria-haspopup="dialog">
+          <span class="pc__photo media ar-4x5">
+            <img src="https://embuduvillage.eme-devops.com/2023/11/spa-list-feat.jpg" width="800" height="600" loading="lazy" decoding="async" style="object-position:80% 50%"
+                 alt="Woman lying under a beige towel with eyes closed as a therapist's hands rest on her forehead, a wooden lattice window glowing behind">
+          </span>
+          <span class="pc__foot"><span class="pc__name">Spa</span><span class="pc__plus" aria-hidden="true"></span></span>
+        </button>
+      </li>
     </ul>
-    <p class="wrap rev-note">Review headlines as shown on the resort's current website.</p>
-  </section>
 
-  <!-- Awards -->
-  <section class="section" id="awards" aria-labelledby="aw-title">
-    <div class="wrap">
-      <span class="kicker">Awards</span>
-      <h2 id="aw-title" class="h2" data-reveal>Guests keep saying so</h2>
-      <ul class="awards-list">
-        <li><b>2026</b><span>HolidayCheck Award</span></li>
-        <li><b>2025</b><span>Travelife Gold Certificate</span></li>
-        <li><b>2023</b><span>Tripadvisor Travellers' Choice</span></li>
-        <li><b>2023</b><span>Booking.com Traveller Review Award</span></li>
-        <li><b>2023</b><span>Agoda Customer Review Award</span></li>
-        <li><b>2023</b><span>HolidayCheck Award</span></li>
-        <li><b>2022</b><span>HolidayCheck Special Award</span></li>
-        <li><b>2020</b><span>HolidayCheck Gold Award</span></li>
-        <li><b>Gold</b><span>Hotel Resilient certification</span></li>
+    <p class="pc__nojs t-small" data-nojs-only>More on each of the five on <a href="island.html#experiences">the island page</a>.</p>
+  </div>
+
+  <!-- the back of each postcard; js copies one into the sheet -->
+  <template data-pc-tpl="snorkelling">
+    <p class="t-label">Things to do</p>
+    <h2 class="t-display pc-sheet__title" id="pc-sheet-title">Snorkelling</h2>
+    <p class="pc-sheet__line">The house reef starts 10 to 20 m from the beach.</p>
+    <p class="pc-sheet__line">Table coral, reef sharks, the odd turtle.</p>
+    <a class="pill pc-sheet__pill" href="island.html#snorkelling">More on snorkelling</a>
+  </template>
+  <template data-pc-tpl="diving">
+    <p class="t-label">Things to do</p>
+    <h2 class="t-display pc-sheet__title" id="pc-sheet-title">Diving</h2>
+    <p class="pc-sheet__line">Diverland is a PADI 5-star centre.</p>
+    <p class="pc-sheet__line">It runs trips to 40 dive sites.</p>
+    <a class="pill pc-sheet__pill" href="island.html#diving">More on diving</a>
+  </template>
+  <template data-pc-tpl="water-sports">
+    <p class="t-label">Things to do</p>
+    <h2 class="t-display pc-sheet__title" id="pc-sheet-title">Water Sports</h2>
+    <p class="pc-sheet__line">Kayaks, canoes and stand-up paddleboards.</p>
+    <p class="pc-sheet__line">Non-motorised and quiet.</p>
+    <a class="pill pc-sheet__pill" href="island.html#water-sports">More on water sports</a>
+  </template>
+  <template data-pc-tpl="excursions">
+    <p class="t-label">Things to do</p>
+    <h2 class="t-display pc-sheet__title" id="pc-sheet-title">Excursions</h2>
+    <p class="pc-sheet__line">Local islands and Malé.</p>
+    <p class="pc-sheet__line">Traditional night fishing and a sunset dolphin cruise.</p>
+    <a class="pill pc-sheet__pill" href="island.html#excursions">More on excursions</a>
+  </template>
+  <template data-pc-tpl="spa">
+    <p class="t-label">Things to do</p>
+    <h2 class="t-display pc-sheet__title" id="pc-sheet-title">Spa</h2>
+    <p class="pc-sheet__line">Ayurvedic and Balinese massages at Serena Spa.</p>
+    <p class="pc-sheet__line">Scrubs, wraps, facials, manicures and pedicures too.</p>
+    <a class="pill pc-sheet__pill" href="island.html#spa">More on the spa</a>
+  </template>
+
+  <div class="sheet pc-sheet" id="pc-sheet" aria-labelledby="pc-sheet-title" hidden>
+    <div class="sheet__backdrop" data-close></div>
+    <div class="sheet__panel pc-sheet__panel">
+      <button class="pill pill--ghost pill--sm sheet__close" type="button" data-close>Close</button>
+      <div class="pc-sheet__body" data-pc-body></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- section: 06-arches.html -->
+<section id="celebrate" class="arches" aria-labelledby="celebrate-title">
+  <div class="container">
+    <header class="arches__head">
+      <h2 id="celebrate-title" class="t-display arches__title">Something to celebrate?</h2>
+      <p class="t-lead arches__lede">Anniversaries, proposals and vow renewals, planned on the island.</p>
+    </header>
+
+    <ul class="arches__list">
+      <li class="arches__item">
+        <article class="arches__card" aria-labelledby="arch-milestones">
+          <div class="arches__media media media--arch" data-reveal>
+            <img src="https://embuduvillage.eme-devops.com/2023/12/large_0003_milestone-feat-1.jpg" width="1200" height="900" loading="lazy" decoding="async" style="object-position:0% 50%"
+                 alt="A hand raises a foaming glass mug for a toast, a blurred turquoise sea behind">
+          </div>
+          <div class="arches__text">
+            <h3 class="t-title arches__name" id="arch-milestones">Milestones in Paradise</h3>
+            <p class="arches__tag">Toast to togetherness</p>
+            <p class="arches__line t-small">Anniversaries, birthdays and gatherings of friends and family.</p>
+            <a class="pill pill--ghost arches__pill" href="plan.html?subject=Milestones%20in%20Paradise#contact">Enquire<span class="visually-hidden"> about Milestones in Paradise</span></a>
+          </div>
+        </article>
+      </li>
+      <li class="arches__item">
+        <article class="arches__card" aria-labelledby="arch-whispers">
+          <div class="arches__media media media--arch" data-reveal data-reveal-delay="0.12">
+            <img src="https://embuduvillage.eme-devops.com/2023/12/large_0003_whispers-forever-1.jpg" width="1200" height="900" loading="lazy" decoding="async" style="object-position:67% 50%"
+                 alt="Man in a navy shirt twirls a woman in a long floral dress on white sand at the edge of a clear turquoise lagoon">
+          </div>
+          <div class="arches__text">
+            <h3 class="t-title arches__name" id="arch-whispers">Whispers of Forever</h3>
+            <p class="arches__tag">Seal the moment</p>
+            <p class="arches__line t-small">Plan the question, with spa time for two and a private dinner by the ocean.</p>
+            <a class="pill pill--ghost arches__pill" href="plan.html?subject=Whispers%20of%20Forever#contact">Enquire<span class="visually-hidden"> about Whispers of Forever</span></a>
+          </div>
+        </article>
+      </li>
+      <li class="arches__item">
+        <article class="arches__card" aria-labelledby="arch-renewal">
+          <div class="arches__media media media--arch" data-reveal data-reveal-delay="0.24">
+            <img src="https://embuduvillage.eme-devops.com/2023/11/renewal-inn-large-1.jpg" width="1200" height="900" loading="lazy" decoding="async" style="object-position:55% 50%"
+                 alt="Small bouquet of cream roses and baby's breath held at the waist of a woman in a white dress">
+          </div>
+          <div class="arches__text">
+            <h3 class="t-title arches__name" id="arch-renewal">Eternal Love Renewed</h3>
+            <p class="arches__tag">Rekindle the Flame</p>
+            <p class="arches__line t-small">A renewal of vows on the beach, then a lobster dinner under the stars.</p>
+            <a class="pill pill--ghost arches__pill" href="plan.html?subject=Eternal%20Love%20Renewed#contact">Enquire<span class="visually-hidden"> about Eternal Love Renewed</span></a>
+          </div>
+        </article>
+      </li>
+    </ul>
+  </div>
+</section>
+
+
+<!-- section: 07-since.html -->
+<section id="since" class="since" aria-labelledby="since-title">
+  <div class="band surface-sand since__band">
+    <header class="since__head">
+      <h2 id="since-title" class="since__title">
+        <span class="since__year">Since 1979</span>
+        <span class="since__kept t-title">Kept for 47 years.</span>
+      </h2>
+      <p class="since__line t-body">Kaimoo’s first resort, and a few kind words it has collected since.</p>
+    </header>
+
+    <div class="since__awards">
+      <h3 class="t-label" id="since-awards-label">Awards</h3>
+      <ul class="since__chips" role="list" aria-labelledby="since-awards-label">
+        <li class="chip since__award">Holiday Check 2026 Award</li>
+        <li class="chip since__award">Travel Life Gold Certificate Award 2025</li>
+        <li class="chip since__award">Hotel Resilient - Gold Certification</li>
+        <li class="chip since__award">Tripadvisor Traveller's Choice Award 2023</li>
+        <li class="chip since__award">Booking.com Traveller Review Award 2023</li>
+        <li class="chip since__award">HolidayCheck Award 2023</li>
+        <li class="chip since__award">Agoda Customer Review Award 2023</li>
+        <li class="chip since__award">HolidayCheck Special Award 2022</li>
+        <li class="chip since__award">HolidayCheck Gold Award 2020</li>
       </ul>
     </div>
-  </section>
 
-  <!-- Location + FAQ -->
-  <section class="section" id="location" aria-labelledby="loc-title" style="background:var(--sand)">
-    <div class="wrap loc">
-      <div class="loc-map">
-        <img class="ph" data-mask loading="lazy" src="https://embuduvillage.eme-devops.com/2023/12/embudu-location-mob-map.jpg" alt="Map showing Embudu Village on the northern edge of South Malé Atoll, near Velana International Airport" width="800" height="1066">
-        <p class="small"><a class="link" href="https://embuduvillage.eme-devops.com/2023/11/embadu-resort-map.jpg">Open the resort map</a></p>
+    <div class="since__reviews" data-since-reviews>
+      <div class="since__reviews-head">
+        <h3 class="t-label" id="since-reviews-label">What guests wrote</h3>
+        <button class="pill pill--ghost pill--sm since__pause" type="button" aria-controls="since-reel" data-since-pause data-js-only>Pause</button>
       </div>
-      <div>
-        <span class="kicker">Location</span>
-        <h2 id="loc-title" class="h2" data-reveal>Close to Malé, far from busy</h2>
-        <dl>
-          <dt>Where</dt><dd>Northern edge of South Malé Atoll</dd>
-          <dt>Transfer</dt><dd>About 20 minutes by speedboat from Velana</dd>
-          <dt>Check-in</dt><dd>14:00 · check-out 12:00</dd>
-        </dl>
-        <div class="faq" id="faq">
-          <h3 class="h3" style="margin-bottom:8px">Travel guide</h3>
-          <details><summary>Where is Embudu Village?</summary><p>In South Malé Atoll, about 20 km from Velana International Airport, with easy access to dive sites in North and South Malé Atolls.</p></details>
-          <details><summary>How do I get there?</summary><p>Transfers are by speedboat and arranged by the resort. Shared boat, return: US$98 per adult, US$49 per child from 1 Nov 2026. Private boat: US$500 per person, minimum two.</p></details>
-          <details><summary>Check-in and check-out?</summary><p>Check-in from 14:00. Check-out by 12:00.</p></details>
-          <details><summary>Who meets me at the airport?</summary><p>After arrivals, look for the Kaimoo Resorts and Hotels booth A10.</p></details>
-          <details><summary>Is there a dress code?</summary><p>Not at the resort. Dress modestly on local islands. Public nudity is not allowed.</p></details>
-          <details><summary>How far is the house reef?</summary><p>You can reach it straight from the beach, about 10 to 20 metres out.</p></details>
+      <div class="since__marquee">
+        <div class="since__reel" id="since-reel">
+          <ul class="since__track" role="list" aria-labelledby="since-reviews-label">
+            <li class="since__quote"><q>Exceptional Holiday</q><span class="since__who"><span class="visually-hidden">, </span>Katalin</span></li>
+            <li class="since__quote"><q>A Wonderful Stay</q><span class="since__who"><span class="visually-hidden">, </span>Ammar</span></li>
+            <li class="since__quote"><q>Amazing Resort</q><span class="since__who"><span class="visually-hidden">, </span>Dimitoris</span></li>
+            <li class="since__quote"><q>A Memorable Stay</q><span class="since__who"><span class="visually-hidden">, </span>Khan</span></li>
+            <li class="since__quote"><q>An Affordable Stay</q><span class="since__who"><span class="visually-hidden">, </span>Amalia</span></li>
+            <li class="since__quote"><q>Like a Dream</q><span class="since__who"><span class="visually-hidden">, </span>Christina</span></li>
+            <li class="since__quote"><q>Loved it at Embudu Village</q><span class="since__who"><span class="visually-hidden">, </span>Mateja</span></li>
+            <li class="since__quote"><q>A Traditional Resort closer to Male’</q><span class="since__who"><span class="visually-hidden">, </span>Antje</span></li>
+            <li class="since__quote"><q>A Stay in Island Paradise</q><span class="since__who"><span class="visually-hidden">, </span>Andrei</span></li>
+            <li class="since__quote"><q>14 Amazing Days in Embudu Village</q><span class="since__who"><span class="visually-hidden">, </span>Gabor</span></li>
+          </ul>
+          <ul class="since__track since__track--echo" role="list" aria-hidden="true">
+            <li class="since__quote"><q>Exceptional Holiday</q><span class="since__who">Katalin</span></li>
+            <li class="since__quote"><q>A Wonderful Stay</q><span class="since__who">Ammar</span></li>
+            <li class="since__quote"><q>Amazing Resort</q><span class="since__who">Dimitoris</span></li>
+            <li class="since__quote"><q>A Memorable Stay</q><span class="since__who">Khan</span></li>
+            <li class="since__quote"><q>An Affordable Stay</q><span class="since__who">Amalia</span></li>
+            <li class="since__quote"><q>Like a Dream</q><span class="since__who">Christina</span></li>
+            <li class="since__quote"><q>Loved it at Embudu Village</q><span class="since__who">Mateja</span></li>
+            <li class="since__quote"><q>A Traditional Resort closer to Male’</q><span class="since__who">Antje</span></li>
+            <li class="since__quote"><q>A Stay in Island Paradise</q><span class="since__who">Andrei</span></li>
+            <li class="since__quote"><q>14 Amazing Days in Embudu Village</q><span class="since__who">Gabor</span></li>
+          </ul>
         </div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- Gallery preview -->
-  <section class="section" id="gallery" aria-labelledby="gal-title">
-    <div class="wrap">
-      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:28px">
-        <div><span class="kicker">Gallery</span><h2 id="gal-title" class="h2" data-reveal>Timeless captures</h2></div>
-        <a class="btn ghost" href="gallery.html">Open the gallery</a>
+
+<!-- section: 08-route.html -->
+<section id="route" class="route" aria-labelledby="route-title">
+  <div class="container route__grid">
+    <header class="route__head">
+      <h2 id="route-title" class="t-display route__title">Twenty minutes from Velana.</h2>
+      <p class="t-lead route__line">The resort arranges every transfer. You just find the booth.</p>
+    </header>
+
+    <figure class="route__map" data-route-map>
+      <svg class="route__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 640" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="map-title map-desc" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+<title id="map-title">Speedboat route from Velana International Airport to Embudu Village</title>
+<desc id="map-desc">A dotted line runs south from the airport island, past Malé and across the Vaadhoo Channel to Embudu Village in South Malé Atoll, about 20 minutes by speedboat. Not to scale.</desc>
+<defs><path id="map-islands-shape" d="M418 464q-1 1 0-1 2-2 0-9-2-8-3-9-2 0-2 3 0 3 3 9 3 5 2 7zM199 389q1-2 0-4-2-1-1 2 0 3 1 2zM399 66q1 0 1-1-1-2 2-4 2-2 1-5-1-4-6 0-5 4-4 6 2 2 4 2 2 0 2 2-1 1 0 0zM380 156q3 1 3-1 0-3-3-4-4-2-3 2 0 3 3 3zM15 475q9 5 8 2-1-3-8-7-8-4-8-2 0 2 8 7zM50 606q0 1 2 0 1-1 0-2-1 0-2 0-1 0 0 2zM315 52q2 0 5-2 2-3 2-4 0-2-3-2-2 0-4 1-1 2-1 4 0 2 1 3zM485-11q1 0 3-1 1-2 1-5-1-3-12-1-12 2-8 3 4 2 9 1 4 0 5 2 0 2 2 1zM55 144q0 3 2 2 2-1 2-4-1-4-2-3-2 1-2 5zM288 105q0-5 2-7 1-1-1-2-1-1 1-1 2 0 0-1-1-1-4 1-3 2-2 5 0 2-2 4-3 2-3 3 0 2 5 3 4 1 4-5zM290 239q4 1 5 0 2-1 1-7-1-6 1-5 2 0 0-1-2-1-2-2 0-1 1 0 1 1-2-2-2-3-2-1 0 1-4 0-4-1-3-3 1-1-1 0-1 0-3 7-3 7 1 10 3 3 8 4zM129 399q2 2 6-1 4-4 4-6 0-3-6 1-5 4-4 6zM452-14q2 1 2-1 0-1-2 0-1 0 0 1zM395 195q-1-3-5-1-3 1-2 4 0 2 0-1 0-2 1-1 2 2 1 3-1 1 2 0 4-2 3-4zM139 190q4 1 10 1 6-1 10 1 4 1 5 7 2 5-9 2-11-4-43-6-32-3-31-9 1-6 3-5 1 1 25 5 25 3 25 0 0-3-33-7-33-3-37-2-3 1-8 7-4 6-3 8 0 2 11 5 10 4 33 5 22 1 53 9 31 8 32 6 0-2-4-1-4 0-12-2-8-3-6-4 2 0 4 2 1 1 10 0 8 0 7-7-2-7-3-7-1 1-1 0 1-2 0-3-2-1-1-1 1 0-3-2-4-2-6 0-1 2 0 0 1-2-1 0-2 1-1-1 1-2-13-5-13-2-14-2-1 0-2 2 0 3 3 4zM-7 93q3-3 5-4 2-1 3 0 1 2 5 0 4-3 6-6 1-3 2-8 0-6-1-3-1 3-14 9-12 7-11 9 1 2-3 1-4-1-4-6 0-4 3-7 2-3 10-7 8-3 0 0-8 4-11 7-3 3-2 8 0 4 4 5 4 2 5 3 1 2 3-1zM215 384q1 1 0 1-2 0-3 3 0 3 3 5 4 2 3 0 0-1 2-3 2-1 1-5 0-5-3-6-3-1-4 2-1 2 1 3zM247 384q-2 2-4 5-3 4 1 4 4-1 5-2 2-2 1-5 0-4-3-2zM408 491q-1 1 3 7 3 7 3 1 0-5-2-8-2-2-4 0zM232 401q3 0 6-1 2-1-3-3-5-1-6 1 0 3 3 3zM272 388q0 3 2 4 3 1 4-2 0-3-2-4-3 0-4 2zM280 387q0 2 2 5 3 2 5 0 1-2 0-4-2-2-4-2-3 0-3 1zM301 390q-6 3-4 6 3 2 9-2 6-5 15 0 8 5 3-1-6-6-11-6-6 0-12 3zM341 393q1 3 3 6 2 2 3-1 1-2 3-3 2-1-4-4-6-2-5 2zM379 395q-2 3-2 4 0 1 5 0 4-1 2-4-2-2-5 0zM387 389q-4-1-3 1 1 2 4 2 3-1-1-3zM392 393q-1 1 0 3 0 1-2 2-2 1 2 4 3 2 3-1 0-3 1-4 2-1 0-3-3-1-4-1zM222 397q3 0 4 1 1 0 2-2 2-3-2-6-3-4-2 0 1 4-2 5-2 2 0 2zM416 403q-2 2 2 5 3 4 5 4 2-1 0-5-2-5-4-5-2 0-3 1zM195 220q4 2 37 7 32 6 33 5 1-2 1-7-1-5-6-16-6-12-11-16-4-4-11-7-6-2-8 0-1 2-1 5 1 4-1 14-2 10-4 12-3 2-12 0-9-3-15-7-5-5-2-9 2-4 8-6 6-2 6-4 1-2-8 2-9 3-9 14 0 11 3 13zM105 66q2-1-1-4-2-3-2-7 0-4-2-4-3 0-3 3-1 2 0 6 1 4 3 6 3 1 5 0zM-15 607q1-1-4-4-5-3-5-3 0 0 0 2 0 2 3 4 4 2 6 1zM-24 510q0 11 3 7 3-3 3-9-1-6 4-10 4-3 3-5-1-1-4-3-3-1-4-1-1 1 0 3 0 2-2 3-2 1-2 2-1 2-1 13zM44 155q-3-3-5-13-1-10 0-10 1 0-4-3-6-3-14-2-8 0-15 6-6 6-6 9 0 3 2 4 1 2 7 8 7 6 1 0-6-6-5-7 2-1 3 0 1 1 11 12 10 10 14 11 4 0 9-6 5-5 2-9zM427 222q2-1 5-3 3-1 11-14 9-13 16-35 8-22 6-26-2-3-3-1-1 2 0 3 2 1 2-1 1-2 1 0 1 3-6 19-7 16-9 16-2 0-2-5 0-4-2-4-3 0-3 3 0 3-2 4-1 0-2-9 0-10 1-10 2 0 2-4 0-3-2-3-1 0-1-25 0-25-2-30-2-5 0-9 2-4 1-5-2 0-9 20-7 20-9 36-3 15-2 14 2-2 2 1 0 3-2 3-1 0-2 4-1 4-1 6 0 1 1 0 0-2 2-1 2 0 2 6 1 6-1 12-1 5-2 6-1 0 1 13 3 13 5 16 2 4 4 3zM454 130q9 11 10 11 1 1 19-55 17-57 17-63 0-6-3-8-3-3-4-1-1 1-4-1-3-1-10 1-7 1-8 3-1 1 0 0 0-1 2 1 2 2 0 3-1 1-3-2-2-2-4-1-2 1-15 31-13 30-9 31 4 1 8-7 3-7 7-7 3 1-3 20-6 19-7 26-1 7 7 18zM215 384q1 1 0 1-2 0-3 3 0 3 3 5 4 2 3 0 0-1 2-3 2-1 1-5 0-5-3-6-3-1-4 2-1 2 1 3zM222 397q3 0 4 1 1 0 2-2 2-3-2-6-3-4-2 0 1 4-2 5-2 2 0 2zM232 401q3 0 6-1 2-1-3-3-5-1-6 1 0 3 3 3zM247 384q-2 2-4 5-3 4 1 4 4-1 5-2 2-2 1-5 0-4-3-2zM344 245q5 0 9 0 3 0 2-1-2-2 12-2 14 0 20-2 6-2 5-4 0-3 2-10 3-7 1-9-3-2-14-5-11-2-12-3-2-1 0-2 2 0-2-1-4-1-3 0 2 1-2 2-3 1-3-1-1-2 1-2 2 0 0 0-3 0-3 2-1 1-1 0 0-2-2-1-3 0-5 2-2 2 0 3 1 1-1 0-1-1-3 2-3 3-5 9-2 5-2 10 1 4 4 4 3-1 1 0-1 1 0 2 1 0 1 1 0 2-2 2-2 0-3-2-2-3-2-1 0 2 1 4 0 3 6 3z"/>
+<mask id="map-route-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="800" height="640"><path id="map-route-mask-path" d="M431 156C461 266 486 384 466 455C455 494 424 517 374 515" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></mask></defs>
+<g class="route__zoom">
+<g class="map-reefs" fill="none" stroke="#5FB3B3" opacity=".16">
+<path d="M-30 92Q30 146 71 170Q112 194 163 202Q214 210 252 221Q290 232 329 235Q368 238 396 233Q424 228 443 189Q462 150 477 95Q492 40 506 -24" stroke-width="30"/><path d="M-30 528Q14 474 43 447Q72 420 111 407Q150 394 195 389Q240 384 290 383Q340 382 380 387Q420 392 433 412Q446 432 440 492" stroke-width="26"/></g>
+<path class="map-shallows" d="M205 224q11 2 38 6 26 3 24-7-3-11-9-21-7-10-17-15-11-5-22-1-11 3-11 5 1 2 9-2 9-4 10-1 2 3 3-1 1-3 8-1 7 3 13 9 6 7 11 22 4 15-33 9-37-6-38-11-1-5 1 1 1 6 13 8zM173 180q4 0 6-5 2-5-5-5-7 0-6 5 0 4 5 5zM249 438q8 3 7-3-2-5-6-9-4-5-11-4-6 0-2 7 5 7 12 9zM239 639q5 5 16 2 10-2 13-8 2-5-5-9-6-5-13-4-7 1-11 8-5 7 0 11zM173 627q-8 6-3 15 5 8 10 10 6 1 14-2 8-3 4-14-4-11-11-14-7-2-14 5zM-9 478q-11-5-13 0-2 6-2 35 0 28 6 29 5 0 14-5 8-5 6-12-2-8 1-13 3-6 1-17-3-11-13-17zM180 547q4 0 6 3 2 3 1 5-2 1-8 1-6-1-4-5 1-4 5-4zM201 571q-7 2 4 8 11 7 14 5 3-1 3-4 1-4-2-7-4-3-8-4-4-1-11 2zM136 513q7-4 11-2 4 2 3 6-1 4-5 5-3 2-10-1-6-3 1-8zM59 516q-3 2-5 3-3 1 3 5 7 5 7 0 1-5 0-7-2-2-5-1zM92 577q-2-8 0-10 2-3 4 1 1 4 7 6 6 2 7 0 0-2-4-6-4-5 0-3 4 2 7 5 3 2 0 9-2 6-4 8-3 2-3-4 0-5-5-6-5-2-7 0-1 2 2 6 4 4 1 3-3-1-5-9zM237 445q-2-5 3 0 5 5 2 5-3 0-5-5zM68 482q-5 4 1-5 6-8 5-3-1 5-6 8zM22 495q-7-1 1 4 8 6 8 1-1-4-9-5zM278 553q5 1 11-2 6-3-4-5-11-3-12 1-1 5 5 6zM336 467q4-3 5 6 1 8-5 9-6 1-9-5-2-7 1-6 3 0 1 1-1 0 1 4 2 3 5 3 3 1 4-2 0-3-3-5-3-3 0-5zM346 436q2-2 6-2 3-1 0 2-4 2-6 2-1-1 0-2zM387 499q-8-4-5 0 3 3 9 4 5 1-4-4zM89 646q-5-4-13-7-8-2-11 2-3 3-2 6 1 3 14 7 12 5 14 1 3-4-2-9zM15 654q-2-9 4-5 7 4 8 9 1 6-3 6-4 0-5 0-2-1-4-10zM-21 586q-3-4-3-5 0 0 4 0 4 1 17 13 12 12-2 5-14-8-16-13zM-7 614q-3 1 1 4 4 4 11 5 7 1-1-4-9-5-11-5zM204 87q-4-1-3-5 1-3 6 0 4 2 2 4-1 3-5 1zM261 12q-9 5-9 9-1 3 7-4 7-7 14-8 8-1 14 3 7 3 8 6 1 4-2 11-3 7-11 11-8 3-16 3-7 0-10-7-2-7-5-7-2 0-5 6-3 7 0 11 2 4 20 0 17-4 23-8 5-4 8-10 3-7 1-11-2-4-9-8-7-4-13-4-7 1-15 7zM151-24q-32 0-31 1 0 1 23 11 22 9 31 4 10-4 11-8 1-4 0-6-1-2-34-2zM198 16q0 4 9 11 10 8 19 9 9 1 11-1 3-1 5-15 3-13-11-16-15-3-20-1-5 1-9 5-3 3-4 8zM437 18q0 3 3 0 4-4 0-3-3 1-3 3zM442 34q-5 2-2 3 3 1 4-2 2-3-2-1zM365 516q4 2-1 0-4-2-3-7 2-4 9 0 8 4 1 1-7-3-8 0-1 3 2 6zM346 121q-1-8-5-11-4-4-9 0-6 3-6 9 0 6 5 11 5 6 10 2 5-3 5-11zM333 122q-3-6 2-7 5-2 7 3 2 5-2 8-4 3-7-4zM447 513q-4-2-24 3-21 5-9 13 11 9 15 18 4 10-3 20-7 10-9 20-1 10 8-8 10-18 13-12 4 5-3 11-7 7-11 16-4 9-4 23-1 13-9 30-8 17 24 17 31 0 33-5 2-4-4-61-6-57-10-70-4-13-7-15zM430 632q-2-4-8 14-6 18 0 18 5 0 8-14 2-14 0-18zM429 631q2 2 3 9 1 6 8 1 7-4 7-7-1-2-8-4-8-1-7-7 0-5 2-4 1 1 7-2 6-3 2-5-4-1-2-12 2-11-2-15-3-4-9 6-6 9-10 32-4 23 2 14 5-9 7-6zM450 651q-15-3-17-3-2-1-4 8-1 8 15 8 17 0 19-5 2-5-13-8zM420 205q4 15-2-7-5-21-1-48 4-26 11-47 7-21-3 21-10 41-10 43 0 1 3 0 2-1 0 11-2 12 2 27zM435 215q-6 6 4-4 10-10 16-24 7-14 29-87 21-73 21-78-1-4-6-9-5-5-20 0-15 4-23 23-9 18 1-1 11-18 13-16 2 3 2 0 0-4 11-5 11-2 14 1 3 2 3 7 0 6-21 80-21 75-29 91-9 16-15 22zM41 551q0-2 9-7 8-5 11-1 2 3 2 5-1 3-11 4-11 1-11-1zM106 391q-43 9-59 13-16 5-29 17-12 12-10 17 1 5 8 8 6 3 7 0 1-2-1-3-3 0 1-1 4 0 7-6 4-5 16-13 13-8 46-15 33-7 40-7 7 0 9 5 3 5 6-10 3-14-41-5zM56 602q-3-3-10-4-8-1-9 0-1 2 7 7 8 5 11 2 3-3 1-5zM392 70q4 0 8-4 4-4 4-11 0-6-10 1-9 8-8 11 2 3 6 3zM447-7q2-7 5-12 3-5 20-5 17 0 18 4 2 4 0 7-2 3-9 6-6 3-19 6-13 3-13 0 1-3 10-5 8-2 6-6-1-5-4-4-3 0-9 8-6 8-5 1zM476-14q10 3 11-1 1-5-10-3-12 2-1 4zM408 503q3 3 9 3 7 0 15-8 9-8 7-20-3-12-3-30 0-19-4-32-3-13-6-16-4-3-21-9-17-7-61-7-45 0-90-3-45-4-45 4-1 8 9 13 10 6 42 7 32 2 43-2 11-4 30 0 20 4 26 2 7-2 11 1 4 3 16 22 12 18 13 25 2 8 5 9 3 2 2 20-1 18 2 21zM415 455q2 10 3 8 2-2-1-10-4-8-2 2zM215 382q1 3-1 6-2 3 1 5 4 2 5-5 1-8-2-9-3-1-3 3zM307 390q-12 3-10 6 3 2 9-2 6-5 15 0 8 5 3-1-6-6-17-3zM201 386q3-10-5-11-7-1-10 0-2 2 5 12 8 10 10-1zM-6 454q3-3 15 5 12 8 15 14 3 6 2 8-2 1-17-7-16-8-17-12-2-4 2-8zM15 473q9 7 8 4-1-3-8-7-8-4 0 3zM390 201q-4-3 0-7 4-3 6 1 3 5 1 7-2 3-7-1zM290 240q-14-1-10-13 5-11 10-8 5 2 10 12 5 10-10 9zM286 236q8 4 8-3 1-7 3-6 2 0-2-4-3-4-8-4-4-1-6 6-3 7 5 11zM383 156q-1 4-4 3-3-2-2-6 1-5 4-3 3 3 2 6zM276 106q1 5 9 7 7 2 9-6 3-8-2-11-5-3-9-3-4 1-6 5-2 4-1 8zM288 105q0-5 0-8 0-2 2-2 2 0 0-1-1-1-4 1-3 2-5 8-2 6 3 7 4 1 4-5zM-24 71q0 35 19 26 20-9 20-23 0-14-3-19-4-5-20-12-16-7-16 28zM-7 93q3-3 10-5 7-2 9-10 2-9 1-6-1 3-14 9-12 7-11 9 1 2-3 1-4-1-4-6 0-4 10-11 11-6 3-3-8 4-11 7-3 3-2 8 0 4 5 7 5 3 7 0zM319 43q-4 0-6 4-1 4 2 5 3 1 5-4 3-5-1-5zM95 59q1 7 14 10 14 3 18 0 5-3 7-8 1-5-4-11-5-6-16-6-11 0-16 4-4 4-3 11zM102 65q5 0 3-7-3-7-5-7-3 0-2 7 0 6 4 7zM58 144q-3 3-8 7-4 4-7 2-3-3-4-11-1-9 7-4 8 5 11 3 2-2-13-9-16-7-25-6-9 0-15 6-6 6-2 14 3 7 16 20 12 13 28-3 15-15 15-18 0-3-3-1zM44 155q-3-3-4-13 0-10-5-13-6-3-14-2-8 0-15 6-6 6-4 11 1 4 7 10 7 6 1 0-6-6-3-6 2 0 12 11 10 10 14 11 4 0 9-6 5-5 2-9zM-8 664q2 0 4-4 1-4 4-6 3-1 0-3-3-2-7 5-4 8-1 8zM-24 600q0 6 6 7 6 2 0-5-6-7-6-2z" fill="#5FB3B3" fill-rule="evenodd" opacity=".34"/>
+<use href="#map-islands-shape" fill="#CBB89E" stroke="#CBB89E" stroke-width="2.4"/>
+<use href="#map-islands-shape" fill="#F3ECE1"/>
+<path class="map-island-embudu" d="M385 516q-1 0-7-4-6-4-11-5-4-1-5 0-1 1 1 1 2 1 2 2 0 1 5 7 5 6 8 6 3-1 4-2 1-2 2-3 2 0 2-1-1-2-1-1z" fill="#FBF8F3" stroke="#CBB89E" stroke-width="1.2"/>
+<path id="map-route" d="M431 156C461 266 486 384 466 455C455 494 424 517 374 515" fill="none" stroke="#0F4A55" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0.1 12" mask="url(#map-route-mask)"/>
+<g class="route__labels" font-family="General Sans, system-ui, sans-serif" fill="#1E2628">
+<g id="map-male"><circle cx="370" cy="225" r="3.5"/><text class="map-lbl" x="364" y="267" font-size="14" text-anchor="middle">Malé</text></g>
+<g id="map-airport"><circle cx="431" cy="156" r="7.5" fill="#FBF8F3" stroke="#1E2628" stroke-width="2"/><text class="map-lbl map-lbl--strong map-wide" x="487" y="161" font-size="14" font-weight="500">Velana International Airport</text><text class="map-lbl map-lbl--strong map-narrow" x="452" y="150" font-size="14" font-weight="500"><tspan x="452">Velana</tspan><tspan x="452" dy="1.2em">International</tspan><tspan x="452" dy="1.2em">Airport</tspan></text></g>
+<g id="map-embudu"><circle class="map-embudu__ring" cx="374" cy="515" r="17" fill="none" stroke="#0F4A55" stroke-width="2"/><circle cx="374" cy="515" r="4.5" fill="#0F4A55"/><text class="map-lbl map-lbl--strong map-lbl--place map-wide" x="346" y="521" font-size="16" font-weight="500" text-anchor="end">Embudu Village</text><text class="map-lbl map-lbl--strong map-lbl--place map-narrow" x="374" y="560" font-size="16" font-weight="500" text-anchor="middle">Embudu Village</text></g>
+<g class="map-atolls" font-size="13" letter-spacing="2.6" opacity=".62"><text class="map-lbl map-lbl--atoll map-wide" x="96" y="122">North Malé Atoll</text><text class="map-lbl map-lbl--atoll map-wide" x="132" y="606">South Malé Atoll</text></g>
+<text class="map-lbl map-lbl--atoll map-narrow" x="374" y="584" font-size="13" letter-spacing="1.6" text-anchor="middle" opacity=".66">South Malé Atoll</text><text class="map-lbl map-lbl--water map-narrow" x="252" y="322" font-size="13" letter-spacing="1" opacity=".5">Vaadhoo Channel</text>
+<text class="map-lbl map-lbl--water map-wide" x="58" y="304" font-size="13" letter-spacing="1" opacity=".5">Vaadhoo Channel</text>
+<text id="map-route-label" class="map-lbl map-lbl--route map-wide" x="508" y="324" font-size="13" opacity=".7">About 20 minutes by speedboat</text>
+<text class="map-lbl map-lbl--route map-narrow" x="488" y="330" font-size="13" opacity=".7"><tspan x="488">About 20 minutes</tspan><tspan x="488" dy="1.25em">by speedboat</tspan></text>
+<text class="map-lbl map-lbl--note map-wide" x="776" y="622" font-size="13" text-anchor="end" opacity=".55">Not to scale</text>
+<g class="map-north map-wide" transform="translate(738 74)"><circle r="19" fill="none" stroke="#1E2628" stroke-width="1.5"/><circle cy="-19" r="3.5"/><text y="5" font-size="14" font-weight="500" text-anchor="middle">N</text></g>
+</g>
+<g id="map-boat" transform="translate(397.9 513.9) rotate(171.5)"><circle class="map-boat__wake" r="12" fill="#5FB3B3" opacity=".3"/><rect x="-9" y="-4.5" width="18" height="9" rx="4.5" fill="#0F4A55" stroke="#FBF8F3" stroke-width="1.6"/></g>
+</g>
+</svg>
+    </figure>
+
+    <div class="route__info">
+      <dl class="facts route__facts">
+        <div><dt>Shared speedboat</dt><dd>US$98 adult<span class="visually-hidden">,</span> <span class="route__dot" aria-hidden="true">·</span> US$49 child, return</dd></div>
+        <div><dt>Private speedboat</dt><dd>US$500 per person, minimum two</dd></div>
+        <div><dt>Meet us at</dt><dd>Kaimoo booth A10, Velana International Airport</dd></div>
+      </dl>
+      <div class="route__foot">
+        <p class="route__note">Fares from 1 Nov 2026.</p>
+        <a class="pill pill--ghost pill--sm route__guide" href="plan.html#faq">Travel guide</a>
       </div>
-      <ul class="mosaic">
-        <li><img class="ph" data-mask loading="lazy" src="https://embuduvillage.eme-devops.com/2021/03/embadu-all-gall-large-1.jpg" alt="Embudu Village gallery photo 1" width="1200" height="1200"></li>
-        <li><img class="ph" data-mask loading="lazy" src="https://embuduvillage.eme-devops.com/2021/03/embadu-all-gall-large-2.jpg" alt="Embudu Village gallery photo 2" width="600" height="600"></li>
-        <li><img class="ph" data-mask loading="lazy" src="https://embuduvillage.eme-devops.com/2021/03/embadu-all-gall-large-3.jpg" alt="Embudu Village gallery photo 3" width="600" height="600"></li>
-        <li><img class="ph" data-mask loading="lazy" src="https://embuduvillage.eme-devops.com/2021/03/embadu-all-gall-large-4.jpg" alt="Embudu Village gallery photo 4" width="600" height="600"></li>
-        <li><img class="ph" data-mask loading="lazy" src="https://embuduvillage.eme-devops.com/2021/03/embadu-all-gall-large-5.jpg" alt="Embudu Village gallery photo 5" width="600" height="600"></li>
-      </ul>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- Instagram -->
-  <section class="section" aria-labelledby="ig-title" style="padding-top:0">
-    <div class="wrap">
-      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px">
-        <div><span class="kicker">Instagram</span><h2 id="ig-title" class="h3">#Embuduvillage</h2></div>
-        <a class="link" href="https://www.instagram.com/embudu.village/">@embudu.village</a>
+
+<!-- section: 09-closing.html -->
+<section id="closing" class="closing" aria-labelledby="closing-title">
+  <div class="band band--reef closing__band" data-hide-book-pill>
+    <div class="closing__water" aria-hidden="true"></div>
+    <figure class="media media--circle closing__porthole" data-reveal data-reveal-start="top 92%">
+      <img src="https://embuduvillage.eme-devops.com/2023/11/location-desk-header.jpg" width="1920" height="950" loading="lazy" decoding="async" style="object-position:40% 52%" alt="Aerial view of a small palm-covered island with a long white sandbank reaching into the lagoon">
+    </figure>
+    <div class="closing__body">
+      <h2 id="closing-title" class="t-display closing__title">Your bungalow is twenty minutes away.</h2>
+      <div class="closing__actions">
+        <button class="pill pill--sun pill--lg closing__book" type="button" aria-haspopup="dialog" data-book>Plan your stay</button>
+        <p class="closing__social">
+          <a class="closing__ig" href="https://www.instagram.com/embudu.village/" target="_blank" rel="noopener">Instagram @embudu.village<span class="visually-hidden"> (opens in a new tab)</span></a>
+          <span class="closing__tag">#Embuduvillage</span>
+        </p>
       </div>
-      <ul class="insta">
-        <li><a href="https://www.instagram.com/embudu.village/"><img class="ph" loading="lazy" src="https://embuduvillage.eme-devops.com/2023/11/hm-benifits-reconnect-nature-feat.jpg" alt="Nature on Embudu island" width="400" height="400"></a></li>
-        <li><a href="https://www.instagram.com/embudu.village/"><img class="ph" loading="lazy" src="https://embuduvillage.eme-devops.com/2023/11/hm-benifits-under-water-feat.jpg" alt="Under water at the house reef" width="400" height="400"></a></li>
-        <li><a href="https://www.instagram.com/embudu.village/"><img class="ph" loading="lazy" src="https://embuduvillage.eme-devops.com/2023/11/hm-dining-delights-feat.jpg" alt="Dining at Embudu Village" width="400" height="400"></a></li>
-        <li><a href="https://www.instagram.com/embudu.village/"><img class="ph" loading="lazy" src="https://embuduvillage.eme-devops.com/2023/11/embudu-desk-mob-banner-2.jpg" alt="Embudu Village lagoon" width="400" height="400"></a></li>
-        <li><a href="https://www.instagram.com/embudu.village/"><img class="ph" loading="lazy" src="https://embuduvillage.eme-devops.com/2023/11/embudu-desk-mob-banner-3.jpg" alt="Embudu Village shoreline" width="400" height="400"></a></li>
-        <li><a href="https://www.instagram.com/embudu.village/"><img class="ph" loading="lazy" src="https://embuduvillage.eme-devops.com/2023/11/embudu-desk-mob-banner-5.jpg" alt="Embudu Village from the water" width="400" height="400"></a></li>
-      </ul>
-      <p class="small">In the live site this strip would load the resort's latest posts.</p>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- Contact -->
-  <section class="section" id="contact" aria-labelledby="ct-title" style="background:var(--white)">
-    <div class="wrap contact">
-      <div>
-        <span class="kicker">Contact Us</span>
-        <h2 id="ct-title" class="h2" data-reveal>Get in touch</h2>
+  </main>
+  <!-- @chrome:footer -->
+<footer class="site-footer" data-footer>
+  <div class="footer-card">
+    <div class="footer-head">
+      <a class="wordmark" href="index.html">Embudu Village</a>
+      <p class="t-quiet">Same island since 1979.</p>
+    </div>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h2 class="t-label">Contact</h2>
         <address>
-          <span>Embudu Village, South Malé Atoll, Republic of Maldives</span>
-          <a class="link" href="tel:+9606644776">+960 664 4776</a>
-          <a class="link" href="mailto:sales@embuduvillage.com">sales@embuduvillage.com</a>
+          <span>Embudu Village, South Malé Atoll, Republic of Maldives.</span>
+          <a href="tel:+9606644776">+960 664 4776</a>
+          <a href="mailto:sales@embuduvillage.com">sales@embuduvillage.com</a>
         </address>
-        <p class="small" style="margin-top:18px"><a class="link" href="https://www.facebook.com/EmbuduVillage.mv/">Facebook</a> · <a class="link" href="https://www.instagram.com/embudu.village/">Instagram</a></p>
       </div>
-      <form class="form two" id="contact-form" data-demo-form novalidate aria-describedby="ct-note">
-        <p class="full"><span class="demo-note" id="ct-note">Demo form. Nothing is sent.</span></p>
-        <div class="field"><label for="c-title">Title <span class="req">*</span></label>
-          <select id="c-title" name="title" required><option value="">Please select</option><option>Mr.</option><option>Mrs.</option><option>Miss.</option><option>Dr.</option><option>Rev.</option></select></div>
-        <div class="field"><label for="c-name">Full name <span class="req">*</span></label><input id="c-name" name="name" autocomplete="name" required></div>
-        <div class="field"><label for="c-tel">Telephone</label><input id="c-tel" name="tel" type="tel" autocomplete="tel"></div>
-        <div class="field"><label for="c-email">Email <span class="req">*</span></label><input id="c-email" name="email" type="email" autocomplete="email" required></div>
-        <div class="field full"><label for="c-subject">Subject <span class="req">*</span></label><input id="c-subject" name="subject" required></div>
-        <div class="field full"><label for="c-msg">Message</label><textarea id="c-msg" name="message"></textarea></div>
-        <label class="check full"><input type="checkbox" name="consent" required> <span>I confirm I have read and given consent for the above. <span class="req">*</span></span></label>
-        <div class="full" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><button class="btn" type="submit">Send enquiry</button><p class="form-msg" role="status" aria-live="polite"></p></div>
-      </form>
-    </div>
-  </section>
-</main>
-
-<footer class="site-footer">
-  <div class="wrap">
-    <div class="foot-grid">
-      <div>
-        <span class="wordmark"><b>Embudu Village</b><small>South Malé Atoll · since 1979</small></span>
-        <p style="margin-top:16px">+960 664 4776<br>sales@embuduvillage.com</p>
+      <div class="footer-col">
+        <h2 class="t-label">Follow</h2>
+        <ul role="list">
+          <li><a href="https://www.instagram.com/embudu.village/" target="_blank" rel="noopener">Instagram @embudu.village<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+          <li><span class="footer-tag">#Embuduvillage</span></li>
+          <li><a href="https://www.facebook.com/EmbuduVillage.mv/" target="_blank" rel="noopener">Facebook<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        </ul>
       </div>
-      <ul class="foot-links" aria-label="Stay">
-        <li><a href="index.html#stay">Accommodation</a></li><li><a href="index.html#dining">Dining Delights</a></li><li><a href="index.html#reef">House reef</a></li><li><a href="index.html#offers">Special Offers</a></li><li><a href="book.html">Book a stay</a></li>
-      </ul>
-      <ul class="foot-links" aria-label="More">
-        <li><a href="info.html#blog">Blog</a></li><li><a href="info.html#media">Media Downloads</a></li><li><a href="info.html#privacy">Privacy Policy</a></li><li><a href="info.html#gdpr">GDPR Compliance</a></li><li><a href="info.html#sitemap">Sitemap</a></li>
-      </ul>
-      <form data-demo-form novalidate aria-labelledby="nl-title">
-        <p id="nl-title"><b style="color:var(--paper)">Sign up to our newsletter</b></p>
-        <div class="news"><label class="sr-only" for="nl-email">Email</label><input id="nl-email" type="email" name="email" placeholder="Your email" required autocomplete="email"><button class="btn light" type="submit">Join</button></div>
-        <p class="form-msg" role="status" aria-live="polite" style="color:var(--lagoon)"></p>
-        <p class="small" style="color:#c9bba2">Demo form. Nothing is sent.</p>
-      </form>
+      <div class="footer-col footer-news">
+        <h2 class="t-title" id="newsletter-title">Sign up to our newsletter</h2>
+        <form class="newsletter" aria-labelledby="newsletter-title" data-demo-form data-notice="Demo only: nothing is stored or sent." novalidate>
+          <div class="field">
+            <label for="newsletter-email">Email address</label>
+            <div class="inline-field">
+              <input id="newsletter-email" name="email" type="email" autocomplete="email" inputmode="email" required>
+              <button class="pill" type="submit">Sign up</button>
+            </div>
+          </div>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
     </div>
-    <div class="foot-legal">
-      <span>Concept mockup by Dheemi Studio. Not the official website of Embudu Village.</span>
-      <span>Photos: Embudu Village.</span>
+    <div class="footer-more">
+      <details class="accordion__item footer-journal">
+        <summary><span class="accordion__title">Journal <span class="t-label">12 posts</span></span><span class="accordion__mark" aria-hidden="true"></span></summary>
+        <div class="accordion__body">
+          <p class="form-note">Each post opens on the live site, in a new tab.</p>
+          <ul class="footer-list" role="list">
+            <li><a href="https://www.embuduvillage.com/blog/learning-to-snorkel-with-confidence-at-embudu-village/" target="_blank" rel="noopener"><span class="footer-list__name">Learning to Snorkel with Confidence at Embudu Village</span><time class="footer-list__meta" datetime="2026-10-06">06 Oct 2026</time></a></li>
+            <li><a href="https://www.embuduvillage.com/blog/embudu-village-maldives-a-traditional-resort-with-a-remarkable-house-reef/" target="_blank" rel="noopener"><span class="footer-list__name">Embudu Village Maldives: A Traditional Resort with a Remarkable House Reef</span><time class="footer-list__meta" datetime="2026-08-28">28 Aug 2026</time></a></li>
+            <li><a href="https://www.embuduvillage.com/blog/discover-the-house-reef-at-embudu-village-a-snorkellers-paradise/" target="_blank" rel="noopener"><span class="footer-list__name">Discover the House Reef at Embudu Village: A Snorkeller’s Paradise</span><time class="footer-list__meta" datetime="2026-03-23">23 Mar 2026</time></a></li>
+            <li><a href="https://www.embuduvillage.com/blog/47-years-countless-memories/" target="_blank" rel="noopener"><span class="footer-list__name">47 Years, Countless Memories</span><time class="footer-list__meta" datetime="2026-02-24">24 Feb 2026</time></a></li>
+            <li><a href="https://www.embuduvillage.com/blog/must-have-experiences-at-embudu-village/" target="_blank" rel="noopener"><span class="footer-list__name">Must-Have Experiences at Embudu Village</span><time class="footer-list__meta" datetime="2026-01-21">21 Jan 2026</time></a></li>
+            <li><a href="https://www.embuduvillage.com/blog/celebrate-the-festive-season-in-island-style-at-embudu-village/" target="_blank" rel="noopener"><span class="footer-list__name">Celebrate the Festive Season in Island Style at Embudu Village</span><time class="footer-list__meta" datetime="2025-12-19">19 Dec 2025</time></a></li>
+            <li><a href="https://www.embuduvillage.com/blog/embudu-village-chefs-triumph-at-fham-2025/" target="_blank" rel="noopener"><span class="footer-list__name">Embudu Village Chefs Triumph at FHAM 2025</span><time class="footer-list__meta" datetime="2025-09-16">16 Sep 2025</time></a></li>
+            <li><a href="https://www.embuduvillage.com/blog/what-to-wear-on-your-island-getaway-in-maldives/" target="_blank" rel="noopener"><span class="footer-list__name">What to Wear on Your Island Getaway in Maldives</span><time class="footer-list__meta" datetime="2025-07-23">23 Jul 2025</time></a></li>
+            <li><a href="https://www.embuduvillage.com/blog/adventure-awaits-maldives-excursions-at-embudu-village/" target="_blank" rel="noopener"><span class="footer-list__name">Adventure Awaits: Maldives Excursions at Embudu Village</span><time class="footer-list__meta" datetime="2025-06-27">27 Jun 2025</time></a></li>
+            <li><a href="https://www.embuduvillage.com/blog/when-is-the-best-time-to-visit-the-maldives/" target="_blank" rel="noopener"><span class="footer-list__name">When is the Best Time to Visit the Maldives?</span><time class="footer-list__meta" datetime="2025-04-19">19 Apr 2025</time></a></li>
+            <li><a href="https://www.embuduvillage.com/blog/unveiling-the-health-benefits-of-scuba-diving-at-embudu-village/" target="_blank" rel="noopener"><span class="footer-list__name">Unveiling the Health Benefits of Scuba Diving at Embudu Village</span><time class="footer-list__meta" datetime="2025-03-28">28 Mar 2025</time></a></li>
+            <li><a href="https://www.embuduvillage.com/blog/celebrating-46-years-of-timeless-memories-at-embudu-village/" target="_blank" rel="noopener"><span class="footer-list__name">Celebrating 46 Years of Timeless Memories at Embudu Village</span><time class="footer-list__meta" datetime="2025-02-07">07 Feb 2025</time></a></li>
+          </ul>
+        </div>
+      </details>
+      <details class="accordion__item footer-downloads">
+        <summary><span class="accordion__title">Downloads <span class="t-label">15 files</span></span><span class="accordion__mark" aria-hidden="true"></span></summary>
+        <div class="accordion__body">
+          <p class="form-note">Files open from the resort&#39;s own server, in a new tab.</p>
+          <ul class="footer-list" role="list">
+            <li><a href="https://embuduvillage.eme-devops.com/2023/11/embadu-resort-map.jpg" target="_blank" rel="noopener"><span class="footer-list__name">Resort Map</span><span class="footer-list__meta">JPG</span></a></li>
+            <li><a href="https://embuduvillage.eme-devops.com/2024/01/Embuduu-Village-Excusrsion-List_.jpg" target="_blank" rel="noopener"><span class="footer-list__name">Excursion List</span><span class="footer-list__meta">JPG</span></a></li>
+            <li><a href="https://embuduvillage.eme-devops.com/2023/12/Embudu-Village-Fact-Sheet-2023.pdf" target="_blank" rel="noopener"><span class="footer-list__name">Fact Sheet</span><span class="footer-list__meta">PDF</span></a></li>
+            <li><a href="https://embuduvillage.eme-devops.com/2024/01/spa-menu.pdf" target="_blank" rel="noopener"><span class="footer-list__name">Spa Menu</span><span class="footer-list__meta">PDF</span></a></li>
+            <li><a href="https://embuduvillage.eme-devops.com/2024/10/Embudu-Guest-Registration-Card-Interactive-2024.pdf" target="_blank" rel="noopener"><span class="footer-list__name">Guest Registration Card</span><span class="footer-list__meta">PDF</span></a></li>
+            <li><a href="https://embuduvillage.eme-devops.com/2025/05/Sustainability-Policy-for-Embudu-Village-Resort.pdf" target="_blank" rel="noopener"><span class="footer-list__name">Sustainability Policy</span><span class="footer-list__meta">PDF</span></a></li>
+            <li><a href="https://embuduvillage.eme-devops.com/2025/05/Labour-and-human-rights-legislation.pdf" target="_blank" rel="noopener"><span class="footer-list__name">Labour and human rights legislation</span><span class="footer-list__meta">PDF</span></a></li>
+            <li><a href="https://embuduvillage.eme-devops.com/2025/05/Embudu-Village-Environmental-Policy.pdf" target="_blank" rel="noopener"><span class="footer-list__name">Environmental Policy</span><span class="footer-list__meta">PDF</span></a></li>
+            <li><a href="https://embuduvillage.eme-devops.com/2025/05/Embudu-Village-Resort-Travelife-Sustainability-Report.pdf" target="_blank" rel="noopener"><span class="footer-list__name">Travelife Sustainability Report</span><span class="footer-list__meta">PDF</span></a></li>
+            <li><a href="https://embuduvillage.eme-devops.com/2025/05/Annual-Sustainability-Assessment.pdf" target="_blank" rel="noopener"><span class="footer-list__name">Annual Sustainability Assessment</span><span class="footer-list__meta">PDF</span></a></li>
+            <li><a href="https://embuduvillage.eme-devops.com/2025/10/Snack-Menu-fm-1.11.22025.pdf" target="_blank" rel="noopener"><span class="footer-list__name">Snack Menu</span><span class="footer-list__meta">PDF</span></a></li>
+            <li><a href="https://embuduvillage.eme-devops.com/2025/10/Bevarage-Menu-fm-1.11.2025.pdf" target="_blank" rel="noopener"><span class="footer-list__name">Beverage Menu</span><span class="footer-list__meta">PDF</span></a></li>
+            <li><a href="https://embuduvillage.eme-devops.com/2025/10/All-Sea-Food-Menus-from-1.11.-2025.pdf" target="_blank" rel="noopener"><span class="footer-list__name">All Sea Food Menus</span><span class="footer-list__meta">PDF</span></a></li>
+            <li><a href="https://embuduvillage.eme-devops.com/2026/04/Embudu-wedding-Package.pdf" target="_blank" rel="noopener"><span class="footer-list__name">Vows Renewal Package - Premium</span><span class="footer-list__meta">PDF</span></a></li>
+            <li><a href="https://embuduvillage.eme-devops.com/2026/04/Simple-Wedding-Package.pdf" target="_blank" rel="noopener"><span class="footer-list__name">Vows Renewal Package - Classic</span><span class="footer-list__meta">PDF</span></a></li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div class="footer-base">
+      <ul class="footer-links" role="list">
+        <li><a class="pill pill--ghost pill--sm" href="https://www.embuduvillage.com/privacy-policy" target="_blank" rel="noopener">Privacy Policy<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        <li><a class="pill pill--ghost pill--sm" href="https://www.embuduvillage.com/gdpr-compliance" target="_blank" rel="noopener">GDPR Compliance<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        <li><a class="pill pill--ghost pill--sm" href="plan.html#sitemap">Sitemap</a></li>
+        <li><a class="pill pill--ghost pill--sm" href="plan.html#faq">Travel guide</a></li>
+      </ul>
+      <p class="footer-credit">Concept by Dheemi Studio. Not the official website of Embudu Village. Photos: Embudu Village.</p>
     </div>
   </div>
 </footer>
-<script src="main.js" defer></script>
+<!-- /@chrome:footer -->
+  <!-- @chrome:end -->
+<button class="pill pill--sun book-pill" type="button" aria-haspopup="dialog" data-book data-js-only>Plan your stay</button>
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
+<script src="vendor/lenis.min.js" defer></script>
+<script src="js/main.js" defer></script>
+<script src="js/booking.js" defer></script>
+<!-- /@chrome:end -->
+  <script src="js/home.js" defer></script>
 </body>
 </html>

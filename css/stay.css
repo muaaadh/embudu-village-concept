@@ -1,0 +1,299 @@
+/* ==========================================================================
+   Embudu Village (concept) · stay.css
+   stay.html only. Everything is scoped under body[data-page="stay"].
+   Builds on base.css tokens and components; no raw hex.
+   1 Page frame   2 Intro   3 Sub-nav   4 Room   5 Strip   6 Quote
+   7 Water Villa (Reef band, the window in the floor)   8 Side by side
+   9 Sticky pill steps aside   10 Motion states
+   ========================================================================== */
+
+/* 1. Page frame ------------------------------------------------------------- */
+body[data-page="stay"] {
+  /* left edge of .container content, measured against the element's own box */
+  --stay-pad: max(var(--edge), (100% - var(--container)) / 2);
+  --stay-subnav-h: 50px;
+  --stay-subnav-top: calc(var(--header-h) + 4px);
+}
+body[data-page="stay"] [data-stay-section] {
+  scroll-margin-top: calc(var(--header-h) + var(--stay-subnav-h) + 18px);
+}
+
+/* 2. Intro: a short centred line, lots of air ---------------------------------- */
+body[data-page="stay"] .stay-intro {
+  display: grid; justify-items: center; gap: 18px;
+  padding-top: calc(var(--header-h) + clamp(44px, 6.4vw, 112px));
+  padding-bottom: clamp(28px, 3.2vw, 48px);
+  text-align: center;
+}
+body[data-page="stay"] .stay-intro__title { max-inline-size: 15.5ch; }
+body[data-page="stay"] .stay-intro__lead { max-inline-size: 34ch; color: var(--ink-quiet); text-wrap: balance; }
+
+/* 3. Sticky pill sub-nav (Soneva-style) -------------------------------------------- */
+body[data-page="stay"] .stay-subnav {
+  position: sticky; top: var(--stay-subnav-top); z-index: 40;
+  display: flex; justify-content: center;
+  padding-inline: var(--edge);
+  margin-bottom: clamp(28px, 3.6vw, 52px);
+  pointer-events: none;
+  transition: transform var(--dur-1) var(--ease);
+}
+/* when the header slides away, the sub-nav takes its place near the top */
+body[data-page="stay"]:has(.site-header.is-hidden) .stay-subnav.is-stuck {
+  transform: translateY(calc(12px - var(--stay-subnav-top)));
+}
+body[data-page="stay"] .stay-subnav__track {
+  position: relative; pointer-events: auto;
+  max-width: 100%;
+  padding: 4px;
+  border: 1px solid var(--line); border-radius: var(--r-pill);
+  background-color: var(--shell);
+  transition: box-shadow .45s var(--ease), border-color .45s var(--ease);
+}
+body[data-page="stay"] .stay-subnav.is-stuck .stay-subnav__track { box-shadow: var(--shadow-soft); border-color: transparent; }
+body[data-page="stay"] .stay-subnav__list { position: relative; z-index: 1; display: flex; gap: 2px; }
+body[data-page="stay"] .stay-subnav__link {
+  position: relative;
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 40px; padding: 0 14px;
+  border-radius: var(--r-pill);
+  font: 500 14px/1 var(--font-text); letter-spacing: .005em;
+  color: var(--ink-quiet); text-decoration: none; white-space: nowrap;
+  transition: color .4s var(--ease), background-color .4s var(--ease);
+}
+body[data-page="stay"] .stay-subnav__link::after { content: ''; position: absolute; inset: -2px 0; border-radius: inherit; } /* 44px target */
+body[data-page="stay"] .stay-subnav__link:hover { color: var(--ink); }
+body[data-page="stay"] .stay-subnav__link[aria-current] { color: var(--ink); }
+body[data-page="stay"] .stay-subnav__link:focus-visible { outline-offset: -2px; border-radius: var(--r-pill); }
+/* the Lagoon pill that slides to the current section (placed by stay.js) */
+body[data-page="stay"] .stay-subnav__mark {
+  position: absolute; z-index: 0; left: 0; top: 4px; bottom: 4px;
+  width: var(--mark-w, 0px);
+  transform: translateX(var(--mark-x, 0px));
+  border-radius: var(--r-pill);
+  background-color: var(--lagoon);
+  opacity: 0;
+  transition: transform var(--dur-1) var(--ease), width var(--dur-1) var(--ease), opacity .35s var(--ease);
+}
+body[data-page="stay"] .stay-subnav.has-current .stay-subnav__mark { opacity: 1; }
+body[data-page="stay"] .stay-subnav.is-placing .stay-subnav__mark { transition: opacity .35s var(--ease); }
+/* without JS the links still work; show no mark */
+.no-js body[data-page="stay"] .stay-subnav__mark { display: none; }
+@media (min-width: 480px) {
+  body[data-page="stay"] .stay-subnav__link { padding: 0 18px; font-size: 14.5px; }
+}
+@media (min-width: 700px) {
+  body[data-page="stay"] { --stay-subnav-h: 54px; }
+  body[data-page="stay"] .stay-subnav__link { min-height: 44px; padding: 0 22px; font-size: 15px; }
+  body[data-page="stay"] .stay-subnav__link::after { inset: 0; }
+}
+
+/* 4. Room ---------------------------------------------------------------------------- */
+body[data-page="stay"] .stay-room { position: relative; }
+body[data-page="stay"] .stay-room--sand { padding-bottom: clamp(72px, 9vw, 152px); }
+
+/* the large rounded hero photo */
+body[data-page="stay"] .stay-hero { aspect-ratio: 4 / 5; }
+body[data-page="stay"] .stay-hero > img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: 40% 52%;
+}
+@media (min-width: 700px) {
+  body[data-page="stay"] .stay-hero { aspect-ratio: 3 / 2; }
+  body[data-page="stay"] .stay-hero > img { object-position: 44% 54%; }
+}
+@media (min-width: 1100px) {
+  body[data-page="stay"] .stay-hero { aspect-ratio: 2.15 / 1; }
+}
+
+/* name block + facts */
+body[data-page="stay"] .stay-room__body {
+  display: grid; gap: clamp(36px, 5vw, 56px);
+  margin-top: clamp(36px, 5vw, 80px);
+}
+body[data-page="stay"] .stay-room__name { display: grid; gap: 14px; align-content: start; }
+body[data-page="stay"] .stay-room__name .t-display { max-inline-size: 12ch; }
+body[data-page="stay"] .stay-room__line { max-inline-size: 26ch; }
+body[data-page="stay"] .stay-room__info { display: grid; gap: clamp(28px, 3vw, 40px); align-content: start; }
+body[data-page="stay"] .stay-facts > div { grid-template-columns: minmax(92px, 30%) 1fr; }
+body[data-page="stay"] .stay-amenities { display: grid; gap: 12px; }
+body[data-page="stay"] .stay-amenities .chip { min-height: 34px; }
+
+/* rate + the room's own Sun pill */
+body[data-page="stay"] .stay-book {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px;
+  padding-top: 4px;
+}
+body[data-page="stay"] .stay-book__rate { font-size: var(--fs-small); color: var(--quiet); }
+
+/* mobile order: name (or window), facts, then the guest's words */
+body[data-page="stay"] .stay-room__body > .stay-quote { order: 3; }
+body[data-page="stay"] .stay-room__body > .stay-room__info { order: 2; }
+@media (min-width: 700px) {
+  body[data-page="stay"] .stay-room__body {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr;
+    column-gap: clamp(32px, 5vw, 64px);
+  }
+  body[data-page="stay"] .stay-room__body > :first-child { grid-column: 1; grid-row: 1; }
+  body[data-page="stay"] .stay-room__body > .stay-quote { grid-column: 1; grid-row: 2; align-self: end; order: 0; }
+  body[data-page="stay"] .stay-room__body > .stay-room__info { grid-column: 2; grid-row: 1 / span 2; order: 0; }
+}
+@media (min-width: 1100px) {
+  body[data-page="stay"] .stay-room__body { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; }
+  body[data-page="stay"] .stay-room__body > :first-child, body[data-page="stay"] .stay-room__body > .stay-quote { grid-column: 1 / span 6; }
+  body[data-page="stay"] .stay-room__body > .stay-room__info { grid-column: 8 / -1; }
+}
+
+/* 5. Photo strip: scroll-snap, keyboard scrollable, bleeds to the edge ---------------- */
+body[data-page="stay"] .stay-strip { margin-top: clamp(56px, 7vw, 112px); }
+body[data-page="stay"] .stay-strip__bar {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 16px;
+  margin-bottom: 16px;
+}
+body[data-page="stay"] .stay-strip__controls { display: none; gap: 8px; }
+body[data-page="stay"] .stay-strip__btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px;
+  border: 1px solid var(--control-line); border-radius: 50%;
+  color: var(--fg); background-color: transparent;
+  transition: background-color .35s var(--ease), border-color .35s var(--ease), opacity .35s var(--ease);
+}
+body[data-page="stay"] .stay-strip__btn:hover { border-color: currentColor; background-color: color-mix(in srgb, currentColor 8%, transparent); }
+body[data-page="stay"] .stay-strip__btn:focus-visible { border-radius: 50%; }
+body[data-page="stay"] .stay-strip__btn[aria-disabled="true"] { opacity: .35; cursor: default; }
+body[data-page="stay"] .stay-strip__btn[aria-disabled="true"]:hover { border-color: var(--control-line); background-color: transparent; }
+@media (min-width: 700px) { body[data-page="stay"] .stay-strip__controls { display: flex; } }
+
+body[data-page="stay"] .stay-strip__scroller {
+  overflow-x: auto; overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--stay-pad);
+  scrollbar-width: none;
+  border-radius: var(--r-md);
+}
+body[data-page="stay"] .stay-strip__scroller::-webkit-scrollbar { display: none; }
+body[data-page="stay"] .stay-strip__scroller:focus-visible { outline-offset: -3px; }
+body[data-page="stay"] .stay-strip__list {
+  display: flex; gap: clamp(12px, 1.6vw, 24px);
+  width: max-content;
+  padding-inline: var(--stay-pad);
+}
+body[data-page="stay"] .stay-strip__item { flex: none; width: min(78vw, 420px); scroll-snap-align: start; }
+body[data-page="stay"] .stay-strip__item figure { display: grid; gap: 12px; }
+body[data-page="stay"] .stay-strip__media { aspect-ratio: 4 / 3; }
+body[data-page="stay"] .stay-strip__media > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+@media (min-width: 700px) {
+  body[data-page="stay"] .stay-strip__item { width: clamp(320px, 36vw, 560px); }
+  body[data-page="stay"] .stay-strip__media { aspect-ratio: 3 / 2; }
+}
+
+/* 6. Guest quote: small and calm, JOALI-like ----------------------------------------- */
+body[data-page="stay"] .stay-quote { display: grid; justify-items: start; gap: 16px; }
+body[data-page="stay"] .stay-quote blockquote { margin: 0; max-inline-size: 30ch; }
+body[data-page="stay"] .stay-quote p {
+  font-family: var(--font-display); font-weight: 400;
+  font-size: clamp(20px, 0.6vw + 15px, 24px); line-height: 1.36; letter-spacing: -0.01em;
+  text-wrap: pretty;
+}
+body[data-page="stay"] .stay-quote figcaption { display: flex; align-items: center; gap: 12px; }
+body[data-page="stay"] .stay-quote figcaption::before {
+  content: ''; flex: none; width: 24px; height: 1px; border-radius: 1px; background: var(--driftwood);
+}
+
+/* 7. Water Villa: a Reef band, with the window in the floor as the hero ----------------- */
+body[data-page="stay"] .stay-room--reef {
+  --band-pad: clamp(20px, 5vw, 80px);
+  --stay-pad: max(var(--band-pad), (100% - var(--container)) / 2);
+  padding-inline: 0;
+  padding-block: clamp(64px, 9vw, 152px) clamp(56px, 7vw, 120px);
+}
+body[data-page="stay"] .stay-room--reef .container {
+  max-width: calc(var(--container) + 2 * var(--band-pad));
+  padding-inline: var(--band-pad);
+}
+body[data-page="stay"] .stay-room--reef .stay-room__body { margin-top: 0; }
+body[data-page="stay"] .stay-room--reef .stay-quote figcaption::before { background: var(--shell-quiet); opacity: .6; }
+
+body[data-page="stay"] .stay-window { display: grid; justify-items: center; gap: clamp(22px, 2.6vw, 34px); }
+/* a quiet rim, like the frame of a porthole; it stays put while the view opens inside it */
+body[data-page="stay"] .stay-window__rim {
+  width: min(100%, 640px);
+  padding: clamp(8px, 1vw, 14px);
+  border: 1px solid var(--line-c); border-radius: 50%;
+}
+body[data-page="stay"] .stay-window__media { width: 100%; background-color: var(--reef-deep); }
+body[data-page="stay"] .stay-window__media > img {
+  object-position: 33% 76%;
+  transform-origin: 33% 76%;
+  transform: scale(1.3);
+}
+body[data-page="stay"] .stay-window__caption {
+  display: flex; align-items: baseline; gap: 10px;
+  max-inline-size: 30ch;
+  font-size: var(--fs-body); line-height: 1.45; color: var(--fg);
+  text-align: left;
+}
+body[data-page="stay"] .stay-window__caption::before {
+  content: ''; flex: none; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--lagoon); transform: translateY(-1px);
+}
+body[data-page="stay"] .stay-room--reef .stay-room__info { gap: clamp(28px, 3vw, 40px); }
+body[data-page="stay"] .stay-room--reef .stay-room__name { margin-bottom: clamp(0px, 1vw, 12px); }
+
+@media (min-width: 700px) {
+  body[data-page="stay"] .stay-window { justify-items: start; }
+  body[data-page="stay"] .stay-room__body--villa > .stay-quote { align-self: start; margin-top: clamp(8px, 2vw, 32px); }
+}
+
+/* 8. Side by side ------------------------------------------------------------------------ */
+body[data-page="stay"] .stay-compare { padding-block: var(--space-section) 0; }
+body[data-page="stay"] .stay-compare__head { display: grid; justify-items: center; gap: 14px; text-align: center; margin-bottom: clamp(32px, 4.4vw, 64px); }
+body[data-page="stay"] .stay-compare__card {
+  max-width: 1040px; margin-inline: auto;
+  padding: clamp(8px, 2vw, 28px) clamp(16px, 3.2vw, 48px);
+  border-radius: var(--r-lg);
+  background-color: var(--shell);
+}
+body[data-page="stay"] .stay-table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; }
+body[data-page="stay"] .stay-table :is(th, td) {
+  position: relative;
+  padding: 14px 10px 14px 0;
+  text-align: left; vertical-align: baseline;
+  font-size: var(--fs-small); line-height: 1.45; font-weight: 400;
+  text-wrap: pretty;
+}
+body[data-page="stay"] .stay-table thead th {
+  padding-top: 18px; padding-bottom: 16px;
+  font-family: var(--font-display); font-size: clamp(18px, 1.1vw + 12px, 26px); line-height: 1.15; letter-spacing: -0.01em;
+  vertical-align: bottom;
+}
+body[data-page="stay"] .stay-table tbody th { font-size: var(--fs-label); font-weight: 500; letter-spacing: .01em; color: var(--ink-quiet); }
+body[data-page="stay"] .stay-table tbody :is(th, td)::before {
+  content: ''; position: absolute; left: 0; right: 0; top: 0; height: 1px; border-radius: 1px; background: var(--line);
+}
+body[data-page="stay"] .stay-table__corner { width: 28%; }
+@media (min-width: 700px) {
+  body[data-page="stay"] .stay-table :is(th, td) { padding: 18px 16px 18px 0; font-size: var(--fs-body); }
+  body[data-page="stay"] .stay-table tbody th { font-size: var(--fs-label); padding-top: 21px; }
+  body[data-page="stay"] .stay-table__corner { width: 26%; }
+}
+
+body[data-page="stay"] .stay-compare__foot {
+  max-width: 1040px; margin: clamp(36px, 4.4vw, 56px) auto 0;
+  display: grid; gap: 28px; justify-items: start;
+}
+@media (min-width: 900px) {
+  body[data-page="stay"] .stay-compare__foot { grid-template-columns: 1fr auto; align-items: end; gap: 40px; padding-inline: clamp(16px, 3.2vw, 48px); }
+}
+
+/* 9. The sticky pill steps aside while a room's own Sun pill is on screen ------------------
+   (one Sun highlight per screen). stay.js toggles the class; main.js still owns the pill. */
+body[data-page="stay"].stay-pill-aside .book-pill {
+  transform: translate(-50%, calc(100% + 40px)); opacity: 0; visibility: hidden;
+  transition: transform var(--dur-1) var(--ease), opacity var(--dur-1) var(--ease), visibility 0s linear var(--dur-1);
+}
+
+/* 10. Motion states (only under html.motion; reduced and no-JS see the final layout) ------- */
+html.motion body[data-page="stay"] .stay-window__media > img { will-change: transform; }
+/* room for the gentle drift, so the frame never shows an edge */
+html.motion body[data-page="stay"] .stay-hero.is-drifting > img { inset: -5% 0; height: 110%; }
