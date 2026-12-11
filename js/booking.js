@@ -1,4 +1,4 @@
-/* Embudu Village concept: the booking panel (a demo).
+/* Embudu Village concept: the booking panel (a demo). v2, in Embudu's own brand.
    Self-contained: it builds its own DOM on first open, so pages stay light until someone asks.
    It stores nothing (no storage, no cookies) and sends nothing (no network calls).
 
@@ -16,20 +16,21 @@
   const htmlEl = doc.documentElement;
   const EASE = 'cubic-bezier(.22,.8,.24,1)';
   const mqMobile = matchMedia('(max-width: 699px)');
-  const mqHang = matchMedia('(min-width: 1000px)');
   const mqReduce = matchMedia('(prefers-reduced-motion: reduce)');
   const reduced = () => mqReduce.matches || EV.reduced === true || htmlEl.classList.contains('reduced');
 
   /* ------------------------------------------------------------------ facts (content.json) */
+  // *word* in a title is set in the Playfair Display italic accent
   const STEPS = [
-    { key: 'dates', name: 'Dates', title: 'When are you coming?' },
-    { key: 'room', name: 'Room', title: 'Sand or sea?' },
-    { key: 'guests', name: 'Guests', title: 'Who’s coming?' },
-    { key: 'transfer', name: 'Transfer', title: 'Getting here' },
-    { key: 'extras', name: 'Extras', title: 'A few extras' },
-    { key: 'details', name: 'Details', title: 'Your details' },
-    { key: 'done', name: 'Done', title: 'Your key tag is ready.' }
+    { key: 'dates', name: 'Dates', title: 'When are you *coming*?' },
+    { key: 'room', name: 'Room', title: 'Sand or *sea*?' },
+    { key: 'guests', name: 'Guests', title: 'Who’s *travelling*?' },
+    { key: 'transfer', name: 'Transfer', title: 'Getting *here*' },
+    { key: 'extras', name: 'Extras', title: 'A few *extras*' },
+    { key: 'details', name: 'Details', title: 'Your *details*' },
+    { key: 'done', name: 'Done', title: 'Your *key card* is ready.' }
   ];
+  const accent = (s) => s.replace(/\*([^*]+)\*/g, '<span class="bk-accent">$1</span>');
   const IMG = 'https://embuduvillage.eme-devops.com/2023/11/';
   const ROOMS = {
     bungalow: {
@@ -45,15 +46,15 @@
   };
   const FARE = { adult: 98, child: 49, privatePerPerson: 500, privateMin: 2 };
   const EXTRAS = [
-    { id: 'all-inclusive', label: 'All Inclusive plan', short: 'All Inclusive' },
-    { id: 'private-dining', label: 'Private Dining', short: 'Private Dining' },
-    { id: 'celebration', label: 'A celebration package', short: 'Celebration' },
-    { id: 'spa', label: 'A Serena Spa treatment', short: 'Serena Spa' }
+    { id: 'all-inclusive', label: 'All Inclusive plan', short: 'All Inclusive', line: 'Meals, snacks and drinks, from soft drinks to cocktails, in one plan.' },
+    { id: 'private-dining', label: 'Private Dining', short: 'Private Dining', line: 'Dinner on the beach or in the garden, or a seafood barbecue under the stars.' },
+    { id: 'celebration', label: 'A celebration package', short: 'Celebration', line: 'Milestones, a proposal, or a renewal of vows.' },
+    { id: 'spa', label: 'A Serena Spa treatment', short: 'Serena Spa', line: 'Ayurvedic and Balinese massages, scrubs, wraps, facials, manicures and pedicures.' }
   ];
   const CELEBRATIONS = [
-    { id: 'milestones', name: 'Milestones in Paradise' },
-    { id: 'whispers', name: 'Whispers of Forever' },
-    { id: 'renewal', name: 'Eternal Love Renewed' }
+    { id: 'milestones', name: 'Milestones in Paradise', tagline: 'Toast to togetherness' },
+    { id: 'whispers', name: 'Whispers of Forever', tagline: 'Seal the moment' },
+    { id: 'renewal', name: 'Eternal Love Renewed', tagline: 'Rekindle the Flame' }
   ];
   const LIMIT_NOTE = 'Each room sleeps up to 3: three adults, or two adults and a child.';
   const MONTHS_AHEAD = 24;
@@ -149,32 +150,11 @@
     root.id = 'ev-booking';
     root.hidden = true;
     root.setAttribute('data-lenis-prevent', '');
+    // The key card carries the gold sea-urchin from the real logo (assets/logo/embudu-logo.svg, cropped in CSS).
     root.innerHTML = `
       <div class="bk-scrim" data-bk-close></div>
-      <div class="bk-hang" aria-hidden="true">
-        <div class="bk-sway">
-          <span class="bk-cord"></span>
-          <svg class="bk-ring bk-ring--back" viewBox="0 0 40 70" width="40" height="70" focusable="false"><ellipse cx="20" cy="32" rx="9" ry="30"/><ellipse class="bk-ring__hi" cx="19.4" cy="31.4" rx="8.6" ry="29.4"/></svg>
-          <div class="bk-flip">
-            <div class="bk-card">
-              <div class="bk-face bk-face--front">
-                <p class="bk-tag__brand">Embudu Village</p>
-                <span class="bk-tag__rule"></span>
-                <dl class="bk-tag__list" data-tag-rows></dl>
-              </div>
-              <div class="bk-face bk-face--back">
-                <p class="bk-tag__brand">Embudu Village</p>
-                <span class="bk-tag__rule"></span>
-                <div class="bk-tag__back" data-tag-back></div>
-              </div>
-            </div>
-          </div>
-          <svg class="bk-ring bk-ring--front" viewBox="0 0 40 70" width="40" height="70" focusable="false"><path d="M12.6 15.5 A9 30 0 0 0 11.9 45"/><path class="bk-ring__hi" d="M12.2 15.4 A8.6 29.4 0 0 0 11.5 44.2"/></svg>
-        </div>
-      </div>
       <section class="bk-panel" role="dialog" aria-modal="true" aria-labelledby="bk-label">
         <div class="bk-head" data-bk-drag>
-          <span class="bk-grab" aria-hidden="true"></span>
           <div class="bk-head__row">
             <h2 class="bk-label" id="bk-label">Plan your stay</h2>
             <button type="button" class="bk-x" data-bk-close aria-label="Close booking"><span aria-hidden="true"></span></button>
@@ -187,7 +167,8 @@
           <div class="bk-mtag__card">
             <div class="bk-mtag__face bk-mtag__face--front">
               <button type="button" class="bk-mtag__btn" aria-expanded="false" aria-controls="bk-mtag-rows">
-                <span class="bk-vh">Your key tag: </span><span class="bk-mtag__sum"></span>
+                <span class="bk-urchin" aria-hidden="true"></span>
+                <span class="bk-vh">Your key card: </span><span class="bk-mtag__sum"></span>
                 <span class="bk-mtag__more"><span class="bk-mtag__moretext">Details</span><span class="bk-chev" aria-hidden="true"></span></span>
               </button>
               <dl class="bk-tag__list bk-mtag__rows" id="bk-mtag-rows" data-tag-rows hidden></dl>
@@ -199,8 +180,8 @@
         <div class="bk-foot">
           <p class="bk-reason" id="bk-reason"></p>
           <div class="bk-foot__btns">
-            <button type="button" class="bk-btn bk-btn--ghost" data-bk-back>Back</button>
-            <button type="button" class="bk-btn bk-btn--shell" data-bk-next aria-describedby="bk-reason">Continue</button>
+            <button type="button" class="bk-btn bk-btn--ghost" data-bk-back><span class="bk-arrow" aria-hidden="true"></span>Back</button>
+            <button type="button" class="bk-btn bk-btn--solid" data-bk-next aria-describedby="bk-reason">Continue</button>
           </div>
         </div>
         <p class="bk-vh" aria-live="polite" aria-atomic="true" data-bk-live></p>
@@ -402,7 +383,7 @@
   function updateHead(dir) {
     const st = STEPS[S.step];
     stepLabel.textContent = `Step ${S.step + 1} of 7`;
-    titleEl.textContent = st.title;
+    titleEl.innerHTML = accent(st.title);
     progress.setAttribute('aria-valuenow', String(S.step + 1));
     progress.setAttribute('aria-valuetext', `Step ${S.step + 1} of 7: ${st.name}`);
     Array.from(progress.children).forEach((seg, i) => {
@@ -813,13 +794,26 @@
 
   /* ---------- 5. Extras */
   function stepExtras() {
-    const chips = EXTRAS.map((x) => `<button type="button" class="bk-chip" data-extra="${x.id}" aria-pressed="${S.extras.has(x.id)}"><span class="bk-chip__tick" aria-hidden="true"></span>${x.label}</button>`).join('');
-    const cels = CELEBRATIONS.map((c) => `<label class="bk-chip bk-chip--radio"><input class="bk-hidden-input" type="radio" name="bk-cel" value="${c.id}"${S.celebration === c.id ? ' checked' : ''}><span class="bk-chip__dot" aria-hidden="true"></span>${c.name}</label>`).join('');
-    return `
-      <div class="bk-chips" role="group" aria-label="Extras">${chips}</div>
+    const cels = CELEBRATIONS.map((c) => `
+      <label class="bk-celopt">
+        <input class="bk-hidden-input" type="radio" name="bk-cel" value="${c.id}"${S.celebration === c.id ? ' checked' : ''}>
+        <span class="bk-radio" aria-hidden="true"></span>
+        <span class="bk-celopt__name">${c.name}</span>
+        <span class="bk-celopt__tag">${c.tagline}</span>
+      </label>`).join('');
+    const celBox = `
       <div class="bk-cel" data-cel${S.extras.has('celebration') ? '' : ' hidden'}>
-        <fieldset><legend class="bk-cel__legend">Which celebration?</legend><div class="bk-chips">${cels}</div></fieldset>
-      </div>
+        <fieldset><legend class="bk-cel__legend">Which celebration?</legend><div class="bk-cel__list">${cels}</div></fieldset>
+      </div>`;
+    // each row is a toggle button (its whole row is the hit area, see .bk-extra__btn::before);
+    // the line under it describes it. The celebration choice opens right under its own row.
+    const rows = EXTRAS.map((x) => `
+      <div class="bk-extra">
+        <button type="button" class="bk-extra__btn" data-extra="${x.id}" aria-pressed="${S.extras.has(x.id)}" aria-describedby="bk-x-${x.id}-d"><span class="bk-box" aria-hidden="true"></span><span class="bk-extra__name">${x.label}</span></button>
+        <p class="bk-extra__line" id="bk-x-${x.id}-d">${x.line}</p>
+      </div>${x.id === 'celebration' ? celBox : ''}`).join('');
+    return `
+      <div class="bk-extras" role="group" aria-label="Extras">${rows}</div>
       <p class="bk-note">Priced by reservations</p>`;
   }
   function toggleExtra(id, btn) {
@@ -965,39 +959,15 @@
     const ex = extrasList(true);
     if (ex.length) parts.push(ex.join(', '));
     root.querySelector('.bk-mtag__sum').textContent = parts.length ? parts.join(' · ') : 'Fills in as you choose';
-    // back of the tag (shown on the last step)
+    // back of the key card (shown on the last step)
     if (S.step === 6) {
-      const back = `
-        <p class="bk-tag__k">Reference</p>
-        <p class="bk-tag__ref">${S.ref}</p>
-        <p class="bk-tag__b">${esc(ROOMS[S.room].name)}</p>
-        <p class="bk-tag__b">${rangeText(S.checkIn, S.checkOut)}</p>
-        <p class="bk-tag__s">${count(nights(), 'night', 'nights')}</p>
-        <p class="bk-tag__b">${guestsText()}</p>
-        <p class="bk-tag__demo">Demo key</p>`;
-      root.querySelector('[data-tag-back]').innerHTML = back;
-      root.querySelector('.bk-mtag__face--back').innerHTML = `<span class="bk-mtag__ref">${S.ref}</span><span class="bk-mtag__backnote">${esc(ROOMS[S.room].name)} · ${count(nights(), 'night', 'nights')} · Demo key</span>`;
+      root.querySelector('.bk-mtag__face--back').innerHTML = `<span class="bk-urchin"></span><span class="bk-mtag__ref">${S.ref}</span><span class="bk-mtag__backnote">${esc(ROOMS[S.room].name)} · ${count(nights(), 'night', 'nights')}</span>`;
     }
     const flip = S.step === 6;
     root.classList.toggle('is-flipped', flip);
     mtagBtn.tabIndex = flip ? -1 : 0;
     root.querySelector('.bk-mtag__face--front').inert = flip;
-    if (changed.length) sway();
     lastSig = sig;
-  }
-
-  function sway() {
-    if (reduced() || !mqHang.matches) return;
-    const el = root.querySelector('.bk-sway');
-    if (!el.animate) return;
-    el.getAnimations().forEach((a) => a.cancel());
-    el.animate([
-      { transform: 'rotate(0deg)', easing: EASE },
-      { transform: 'rotate(1.2deg)', offset: 0.24, easing: EASE },
-      { transform: 'rotate(-0.6deg)', offset: 0.55, easing: EASE },
-      { transform: 'rotate(0.22deg)', offset: 0.8, easing: EASE },
-      { transform: 'rotate(0deg)' }
-    ], { duration: 1800 });
   }
 
   function setExpanded(on) {

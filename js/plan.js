@@ -1,11 +1,11 @@
 /* ==========================================================================
-   Embudu Village (concept) · plan.js
-   plan.html only. Runs after main.js through EV.ready.
-   1 Sticky pill sub-nav: scroll spy, sliding Lagoon thumb, stuck shadow
-   2 Location map: click-to-load OpenStreetMap iframe (no third party until asked)
-   3 Resort map: full-size view in an EV.dialog sheet
-   4 Contact form: ?subject= pre-fill, inline validation, demo submit (no network)
-   Everything here works the same in reduced motion; only easing changes.
+   Embudu Village (concept) · plan.js · v2
+   plan.html only. Runs after main.js through EV.ready. The sticky sub-nav,
+   reveals and the route drawing are handled by main.js / CSS.
+   1 Location map: click-to-load OpenStreetMap iframe (no third party until asked)
+   2 Resort map: full-size view in an EV.dialog, fit / zoom toggle, drag to pan
+   3 Contact form: ?subject= pre-fill, inline validation, demo submit (no network)
+   Everything works the same in reduced motion.
    ========================================================================== */
 EV.ready(function (EV) {
   var d = document, w = window;
@@ -14,98 +14,16 @@ EV.ready(function (EV) {
   var OSM = 'https://www.openstreetmap.org/export/embed.html?bbox=73.455%2C4.060%2C73.585%2C4.215&layer=mapnik&marker=4.0839982%2C73.5123285';
   var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-  /* ---- 1. sticky pill sub-nav ------------------------------------------------ */
-  (function subnav() {
-    var nav = d.querySelector('[data-subnav]');
-    if (!nav) return;
-    var track = nav.querySelector('.plan-subnav__track');
-    var thumb = nav.querySelector('.plan-subnav__thumb');
-    var sentinel = d.querySelector('.plan-subnav__sentinel');
-    var links = Array.prototype.slice.call(nav.querySelectorAll('a.tab'));
-    var sections = links.map(function (a) { return d.getElementById(decodeURIComponent(a.hash.slice(1))); });
-    var current = -1, placed = false, lockUntil = 0, ticking = false, unlockTimer = 0;
-
-    function place(animate) {
-      if (current < 0) { nav.classList.remove('has-current'); return; }
-      var a = links[current];
-      var tr = track.getBoundingClientRect(), ar = a.getBoundingClientRect();
-      var x = ar.left - tr.left - track.clientLeft + track.scrollLeft;
-      var jump = !animate || !placed || !nav.classList.contains('has-current');
-      if (jump) thumb.style.transition = 'none';
-      thumb.style.setProperty('--x', x.toFixed(2) + 'px');
-      thumb.style.setProperty('--w', ar.width.toFixed(2) + 'px');
-      if (jump) { void thumb.offsetWidth; thumb.style.transition = ''; }
-      placed = true;
-      nav.classList.add('has-current');
-    }
-    // keep the current pill visible when the track scrolls sideways (narrow screens)
-    function bringIntoView(a, smooth) {
-      if (track.scrollWidth <= track.clientWidth + 1) return;
-      var tr = track.getBoundingClientRect(), ar = a.getBoundingClientRect();
-      var left = track.scrollLeft + (ar.left + ar.width / 2) - (tr.left + tr.width / 2);
-      try { track.scrollTo({ left: left, behavior: smooth && EV.motion ? 'smooth' : 'auto' }); } catch (e) { track.scrollLeft = left; }
-    }
-    function set(i, smooth) {
-      if (i === current) return;
-      current = i;
-      links.forEach(function (a, j) { if (j === i) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
-      place(true);
-      if (i > -1) bringIntoView(links[i], smooth !== false);
-    }
-    function spy() {
-      // the current section is the last one whose top has passed 40% of the viewport;
-      // nothing is marked above #location or once the journal has scrolled away
-      var line = Math.round(w.innerHeight * 0.4), i = -1;
-      for (var k = 0; k < sections.length; k++) {
-        if (sections[k] && sections[k].getBoundingClientRect().top <= line) i = k;
-      }
-      if (i === sections.length - 1 && sections[i].getBoundingClientRect().bottom < line * 0.5) i = -1;
-      return i;
-    }
-    function update() {
-      ticking = false;
-      var stuck = sentinel ? sentinel.getBoundingClientRect().bottom < nav.getBoundingClientRect().top - 1 : false;
-      nav.classList.toggle('is-stuck', stuck);
-      if (Date.now() < lockUntil) return;
-      set(spy());
-    }
-    function onScroll() {
-      if (!ticking) { ticking = true; requestAnimationFrame(update); }
-      // while a sub-nav jump is travelling, wait for the scroll to settle before spying again
-      if (Date.now() < lockUntil) {
-        clearTimeout(unlockTimer);
-        unlockTimer = setTimeout(function () { lockUntil = 0; update(); }, 180);
-      }
-    }
-    w.addEventListener('scroll', onScroll, { passive: true });
-    w.addEventListener('resize', function () { place(false); update(); });
-    if (d.fonts && d.fonts.ready) d.fonts.ready.then(function () { place(false); });
-
-    // clicking a pill: move the thumb straight there (Lenis/anchor scrolling does the rest)
-    nav.addEventListener('click', function (e) {
-      var a = e.target.closest && e.target.closest('a.tab');
-      if (!a) return;
-      var i = links.indexOf(a);
-      if (i < 0 || !sections[i]) return;
-      lockUntil = Date.now() + 1600;
-      set(i);
-      clearTimeout(unlockTimer);
-      unlockTimer = setTimeout(function () { lockUntil = 0; update(); }, 1600);
-    });
-
-    update();
-    w.addEventListener('load', function () { setTimeout(update, 60); });
-  })();
-
-  /* ---- 2. click-to-load interactive map ------------------------------------------ */
+  /* ---- 1. click-to-load interactive map ------------------------------------------ */
   (function map() {
     var btn = d.querySelector('[data-map-toggle]');
     var frame = d.querySelector('[data-map-frame]');
     if (!btn || !frame) return;
     var canvas = frame.querySelector('[data-map-canvas]');
-    var caption = frame.parentNode.querySelector('figcaption');
+    var caption = d.querySelector('[data-map-caption]');
     var still = caption ? caption.textContent : '';
     var iframe = null, live = false;
+    btn.setAttribute('aria-pressed', 'false');
     btn.addEventListener('click', function () {
       live = !live;
       if (live && !iframe) {
@@ -118,37 +36,85 @@ EV.ready(function (EV) {
         iframe.src = OSM;
         frame.appendChild(iframe);
       }
+      frame.classList.add('is-in'); // never leave the card masked once it is in use
       frame.classList.toggle('is-live', live);
       if (iframe) iframe.hidden = !live;
       if (canvas) canvas.hidden = live;
+      btn.setAttribute('aria-pressed', live ? 'true' : 'false');
       btn.textContent = live ? 'Show illustrated map' : 'Show interactive map';
       if (caption) caption.textContent = live ? 'OpenStreetMap, with Embudu Village marked. Drag to move around.' : still;
     });
   })();
 
-  /* ---- 3. resort map, full size ------------------------------------------------------- */
+  /* ---- 2. resort map, full size ------------------------------------------------------- */
   (function zoom() {
-    var link = d.querySelector('[data-zoom-open]');
+    var links = Array.prototype.slice.call(d.querySelectorAll('[data-zoom-open]'));
     var sheet = d.getElementById('resort-map-zoom');
-    if (!link || !sheet) return;
+    if (!links.length || !sheet) return;
     var scroller = sheet.querySelector('[data-zoom-scroller]');
-    link.setAttribute('aria-haspopup', 'dialog');
-    link.setAttribute('aria-label', 'Resort map, view full size');
-    link.addEventListener('click', function (e) {
-      // modified clicks still open the file itself in a new tab
-      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button > 0) return;
-      e.preventDefault();
-      EV.dialog(sheet, { opener: link });
-      // narrow screens show the map large and let you pan: start in the middle
-      requestAnimationFrame(function () {
-        if (!scroller) return;
-        scroller.scrollLeft = Math.max(0, (scroller.scrollWidth - scroller.clientWidth) / 2);
-        scroller.scrollTop = Math.max(0, (scroller.scrollHeight - scroller.clientHeight) / 2);
+    var toggle = sheet.querySelector('[data-zoom-toggle]');
+    var toggleLabel = toggle && toggle.querySelector('.visually-hidden');
+    var img = scroller && scroller.querySelector('img');
+    var wide = w.matchMedia('(min-width: 1100px)');
+
+    // with JS the links open a dialog, not a new tab
+    links.forEach(function (a) {
+      a.setAttribute('aria-haspopup', 'dialog');
+      var nt = a.querySelector('[data-zoom-newtab]');
+      if (nt) nt.remove();
+    });
+
+    function centre() {
+      if (!scroller) return;
+      scroller.scrollLeft = Math.max(0, (scroller.scrollWidth - scroller.clientWidth) / 2);
+      scroller.scrollTop = Math.max(0, (scroller.scrollHeight - scroller.clientHeight) / 2);
+    }
+    function setZoom(on) {
+      if (!scroller) return;
+      scroller.classList.toggle('is-zoomed', on);
+      if (toggle) toggle.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (toggleLabel) toggleLabel.textContent = on ? 'Fit to screen' : 'Zoom in';
+      requestAnimationFrame(centre);
+    }
+    if (toggle) toggle.addEventListener('click', function () { setZoom(toggle.getAttribute('aria-pressed') !== 'true'); });
+    if (img) img.addEventListener('load', function () { requestAnimationFrame(centre); });
+
+    // focus always returns to the visible text link (the photo link is aria-hidden and out of the tab order)
+    var primary = links.filter(function (a) { return a.getAttribute('aria-hidden') !== 'true'; })[0] || links[0];
+    links.forEach(function (link) {
+      link.addEventListener('click', function (e) {
+        // modified clicks still open the file itself in a new tab
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button > 0) return;
+        e.preventDefault();
+        // phones and tablets start zoomed in (the labels are small); desktops start fitted
+        setZoom(!wide.matches);
+        EV.dialog(sheet, { opener: primary });
+        requestAnimationFrame(centre);
       });
+    });
+
+    // mouse drag to pan while zoomed (touch scrolls natively)
+    if (!scroller) return;
+    var down = false, sx = 0, sy = 0, sl = 0, st = 0;
+    scroller.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    scroller.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse' || e.button !== 0 || !scroller.classList.contains('is-zoomed')) return;
+      down = true; sx = e.clientX; sy = e.clientY; sl = scroller.scrollLeft; st = scroller.scrollTop;
+      scroller.classList.add('is-grabbing');
+    });
+    w.addEventListener('pointermove', function (e) {
+      if (!down) return;
+      scroller.scrollLeft = sl - (e.clientX - sx);
+      scroller.scrollTop = st - (e.clientY - sy);
+    });
+    w.addEventListener('pointerup', function () {
+      if (!down) return;
+      down = false;
+      scroller.classList.remove('is-grabbing');
     });
   })();
 
-  /* ---- 4. contact form ------------------------------------------------------------- */
+  /* ---- 3. contact form ------------------------------------------------------------- */
   (function contact() {
     var form = d.querySelector('[data-contact-form]');
     if (!form) return;
@@ -160,26 +126,30 @@ EV.ready(function (EV) {
     var fields = [el.title, el.name, el.telephone, el.email, el.subject].filter(Boolean);
     var touched = {};
 
+    function prefill(v) {
+      if (!subject) return;
+      subject.value = v;
+      subject.setAttribute('data-auto', 'true');
+      subject.classList.add('is-prefilled');
+      show(subject, '');
+    }
+
     // ?subject=… pre-fills Subject (celebration "Enquire" links). Never moves focus.
     try {
       var q = new URLSearchParams(w.location.search).get('subject');
       if (q) {
         q = q.replace(/\s+/g, ' ').trim().slice(0, 160);
-        if (q && subject) subject.value = q;
+        if (q && subject) { subject.value = q; subject.classList.add('is-prefilled'); }
       }
     } catch (err) { /* no URLSearchParams: leave Subject empty */ }
 
-    // in-page links like "ask with the form" carry data-subject
+    // in-page links like "ask with the form below" carry data-subject
     d.addEventListener('click', function (e) {
       var a = e.target.closest && e.target.closest('a[data-subject]');
       if (!a || !subject) return;
-      if (!subject.value.trim() || subject.getAttribute('data-auto') === 'true') {
-        subject.value = a.getAttribute('data-subject');
-        subject.setAttribute('data-auto', 'true');
-        show(subject, '');
-      }
+      if (!subject.value.trim() || subject.getAttribute('data-auto') === 'true') prefill(a.getAttribute('data-subject'));
     });
-    if (subject) subject.addEventListener('input', function () { subject.removeAttribute('data-auto'); });
+    if (subject) subject.addEventListener('input', function () { subject.removeAttribute('data-auto'); subject.classList.remove('is-prefilled'); });
 
     function problem(f) {
       var v = (f.value || '').trim();
@@ -211,7 +181,7 @@ EV.ready(function (EV) {
       if (notice && notice.firstChild) { notice.textContent = ''; notice.classList.remove('is-new'); }
     }
 
-    // reward early, punish late: check a field when you leave it, re-check as you fix it
+    // check a field when you leave it, re-check as you fix it
     fields.forEach(function (f) {
       f.addEventListener('input', function () {
         touched[f.name] = true;
@@ -236,13 +206,14 @@ EV.ready(function (EV) {
       form.reset();
       touched = {};
       fields.forEach(function (f) { show(f, ''); });
-      if (subject) subject.removeAttribute('data-auto');
+      if (subject) { subject.removeAttribute('data-auto'); subject.classList.remove('is-prefilled'); }
       // Demo only: nothing is sent, stored or requested.
       var t = d.createElement('p'); t.className = 'plan-notice__title'; t.textContent = 'Demo only: this form sends nothing.';
       var l = d.createElement('p'); l.className = 'plan-notice__line';
       l.appendChild(d.createTextNode('To reach the resort, write to '));
       var a = d.createElement('a'); a.href = 'mailto:sales@embuduvillage.com'; a.textContent = 'sales@embuduvillage.com';
-      l.appendChild(a); l.appendChild(d.createTextNode(' or call +960 664 4776.'));
+      var tel = d.createElement('span'); tel.style.whiteSpace = 'nowrap'; tel.textContent = '+960 664 4776';
+      l.appendChild(a); l.appendChild(d.createTextNode(' or call ')); l.appendChild(tel); l.appendChild(d.createTextNode('.'));
       requestAnimationFrame(function () {
         notice.appendChild(t); notice.appendChild(l);
         notice.classList.add('is-new');

@@ -1,314 +1,372 @@
 /* ==========================================================================
-   Embudu Village (concept) · plan.css
-   plan.html only: intro, sticky pill sub-nav, #location (map + facts + resort
-   map), #faq, #offers, #contact, #downloads, #journal, #sitemap, map zoom sheet.
-   Everything is scoped under body[data-page="plan"]. Tokens from base.css only.
+   Embudu Village (concept) · plan.css · v2
+   plan.html only, scoped under body[data-page="plan"]. Built on base.css
+   (tokens, .section, .section-head, .facts, .accordion, .field, .btn,
+   .link-line, .media/.arch, .page-hero, .subnav). Contents:
+     1 Shared: split layout, sticky asides, facts links
+     2 Hero
+     3 #location: stats, details, illustrated map (+ OSM iframe), resort map
+     4 #faq: hairline accordion
+     5 #offers: editorial image + text
+     6 #contact: form card, GDPR, demo notice, direct details
+     7 #downloads, #journal: hairline lists
+     8 #sitemap: columns
+     9 Resort map, full size (dialog)
    ========================================================================== */
 
 body[data-page="plan"] {
-  --subnav-h: 54px;                       /* 44px pills + 4px padding + 1px border, twice */
-  --plan-anchor: calc(var(--header-h) + var(--subnav-h) + 28px);
-  --plan-gap: clamp(32px, 5vw, 80px);
+  --plan-gap: clamp(40px, 6.4vw, 128px);
+  --plan-sticky-top: calc(var(--header-solid-h) + 60px + 48px);
 
-  /* anchored sections clear the header and the sticky sub-nav */
-  & main [id] { scroll-margin-top: var(--plan-anchor); }
-
-  /* ---- shared --------------------------------------------------------------- */
-  .plan-section { padding-block: clamp(72px, 8.5vw, 128px); }
-  .plan-head { display: grid; gap: 14px; align-content: start; }
-  .plan-head > .t-label { margin-bottom: 2px; }
-  .plan-head .t-display { max-inline-size: 13ch; }
-  .plan-head .t-lead { max-inline-size: 36ch; }
-  .plan-facts dd a { text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); }
-  .plan-facts dd a:focus-visible { border-radius: var(--r-xs); }
-  @media (max-width: 559px) { .plan-facts.facts--rows > div { grid-template-columns: 1fr; gap: 2px; padding-bottom: 14px; } }
-
-  .plan-split { display: grid; gap: var(--plan-gap); }
+  /* ---- 1. shared ----------------------------------------------------------- */
+  .plan-split { display: grid; gap: clamp(48px, 6vw, 72px); }
+  .plan-split__aside { min-width: 0; }
   @media (min-width: 1100px) {
-    .plan-split { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; }
-    .plan-faq .plan-split__head { position: sticky; top: var(--plan-anchor); }
-    .plan-head--row { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--plan-gap); align-items: end; }
-    .plan-head--row > .t-label { grid-column: 1 / -1; }
-    .plan-head--row .t-lead { justify-self: start; padding-bottom: .35em; }
+    .plan-split { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--plan-gap); align-items: start; }
+    .plan-split__aside { align-self: stretch; }
+    .plan-sticky { position: sticky; top: var(--plan-sticky-top); transition: top .6s var(--ease); }
+    html.header-hidden & .plan-sticky { top: calc(60px + 48px); }
+  }
+  .section-head .t-h2 { max-width: 14ch; }
+  .plan-facts dd a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: var(--line-strong); text-underline-offset: .32em; transition: color var(--dur-1) var(--ease), text-decoration-color var(--dur-1) var(--ease); }
+  .plan-facts dd a:hover { color: var(--teal-deep); text-decoration-color: currentColor; }
+  .plan-facts dd { font-size: 16px; line-height: 1.6; }
+  .plan-facts dd .num { color: var(--ink); }
+  @media (max-width: 559px) { .plan-facts.facts--split > div { grid-template-columns: minmax(0, 1fr); row-gap: 6px; } }
+
+  /* ---- 2. hero --------------------------------------------------------------- */
+  .plan-hero { min-height: max(560px, 82svh); }
+  .plan-hero .page-hero__media img { object-position: 40% 52%; }
+  .plan-hero .t-hero { max-width: 12ch; }
+  .plan-hero__lead { max-width: 36rem; }
+  /* the headline can sit over the white sandbank on wide screens: deepen the scrim where the text is */
+  .plan-hero::after {
+    background:
+      linear-gradient(90deg, rgba(6, 30, 34, .34) 0%, rgba(6, 30, 34, .16) 34%, rgba(6, 30, 34, 0) 58%),
+      linear-gradient(to top, rgba(6, 30, 34, .66) 0%, rgba(6, 30, 34, .44) 38%, rgba(6, 30, 34, .12) 62%, rgba(6, 30, 34, 0) 78%);
   }
 
-  /* ---- intro ------------------------------------------------------------------ */
-  .plan-intro {
-    display: grid; justify-items: center; gap: clamp(16px, 2vw, 26px);
-    padding-top: calc(var(--header-h) + clamp(40px, 7vw, 104px));
-    text-align: center;
+  /* ---- 3. location ------------------------------------------------------------ */
+  .plan-location__head { display: grid; gap: clamp(48px, 6vw, 80px); margin-bottom: clamp(72px, 9vw, 144px); }
+  @media (min-width: 1100px) {
+    .plan-location__head { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); column-gap: var(--plan-gap); align-items: end; }
   }
-  .plan-intro__title { max-inline-size: 12.5ch; }
-  .plan-intro__lead { max-inline-size: 40ch; text-wrap: balance; }
-  .plan-intro__photo-wrap { margin-top: clamp(20px, 2.6vw, 36px); }
-  .plan-intro__photo { aspect-ratio: 4 / 5; --ar: .8; }
-  .plan-intro__photo > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .plan-intro__where { top: clamp(14px, 2vw, 28px); left: clamp(14px, 2vw, 28px); bottom: auto; border-color: transparent; background-color: var(--shell); }
-  @media (min-width: 700px) { .plan-intro__photo { aspect-ratio: 16 / 9; --ar: 1.7778; } }
-  @media (min-width: 1100px) { .plan-intro__photo { aspect-ratio: 21 / 9; --ar: 2.3333; } }
+  .plan-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .plan-stats > div { padding: 4px 0 4px clamp(14px, 2.6vw, 44px); border-top: 0; border-bottom: 0; border-left: 1px solid var(--line); }
+  .plan-stats > div:first-child { padding-left: 0; border-left: 0; }
+  .plan-stats dd { white-space: nowrap; color: var(--teal-ink); }
+  .plan-stats dt { max-width: 12rem; }
+  .plan-unit { margin-left: .28em; font-size: .34em; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--text); }
+  @media (max-width: 699px) { .plan-stats dd { font-size: 32px; } .plan-stats dt { font-size: 10px; letter-spacing: .12em; } }
 
-  /* ---- sticky pill sub-nav (Soneva-style) ------------------------------------- */
-  .plan-subnav__sentinel { height: 1px; margin-top: clamp(28px, 4vw, 44px); }
-  .plan-subnav {
-    position: sticky; top: calc(var(--header-h) + 2px); z-index: 40;
-    display: flex; justify-content: center;
-    padding-inline: var(--edge);
-    pointer-events: none;
-    transition: top var(--dur-1) var(--ease);
-  }
-  &:has(.site-header.is-hidden) .plan-subnav { top: 10px; }
-  .plan-subnav__track {
-    position: relative; max-width: 100%;
-    padding: 4px; border: 1px solid var(--line); border-radius: var(--r-pill);
-    background-color: var(--shell);
-    overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain;
-    pointer-events: auto;
-    transition: box-shadow var(--dur-1) var(--ease), border-color var(--dur-1) var(--ease);
-  }
-  .plan-subnav__track::-webkit-scrollbar { display: none; }
-  .plan-subnav.is-stuck .plan-subnav__track { box-shadow: var(--shadow-soft); border-color: transparent; }
-  .plan-subnav__list { position: relative; z-index: 1; display: flex; gap: 2px; }
-  .plan-subnav .tab { text-decoration: none; padding-inline: 18px; transition: color .5s var(--ease); }
-  .plan-subnav .tab[aria-current] { color: var(--ink); }
-  .plan-subnav__thumb {
-    position: absolute; top: 4px; left: 0; z-index: 0;
-    width: var(--w, 0px); height: 44px;
-    border-radius: var(--r-pill); background-color: var(--lagoon);
-    transform: translateX(var(--x, 0px)); opacity: 0;
-    transition: transform var(--dur-1) var(--ease), width var(--dur-1) var(--ease), opacity .4s var(--ease);
-  }
-  .plan-subnav.has-current .plan-subnav__thumb { opacity: 1; }
-  @media (max-width: 699px) { .plan-subnav .tab { padding-inline: 16px; font-size: 14.5px; } }
-
-  /* ---- location ------------------------------------------------------------------ */
-  .plan-location__grid { display: grid; gap: clamp(40px, 6vw, 72px); }
-  .plan-location__text { display: grid; gap: clamp(36px, 4.5vw, 64px); align-content: start; }
-  .plan-fares { display: grid; gap: 18px; }
+  .plan-location__grid { display: grid; gap: clamp(64px, 7vw, 96px); }
   @media (min-width: 1100px) {
     .plan-location__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--plan-gap); align-items: start; }
   }
+  .plan-location__info { display: grid; gap: clamp(56px, 6vw, 88px); align-content: start; }
+  .plan-fares { display: grid; gap: 22px; }
 
-  /* map card: illustration (inline SVG + HTML pins) or, on request, the OSM iframe */
-  .plan-map { display: grid; gap: 14px; }
+  /* the illustrated map: inline SVG + HTML labels; the OSM iframe replaces it on request */
+  .plan-map { display: grid; gap: 22px; margin: 0; }
   .plan-map__frame {
     position: relative; overflow: hidden; isolation: isolate;
-    aspect-ratio: 25 / 27; border-radius: var(--r-lg);
-    background-color: var(--shell);
-    transform: translateZ(0);
+    aspect-ratio: 25 / 27; border-radius: var(--r);
+    background: var(--mist);
   }
-  /* phones: a 1.6x crop of the route (x 260 to 760, y 100 to 600 in map units) so pins stay legible */
+  /* phones: a 1.6x crop around the route (x 260 to 760, y 100 to 640 in map units) */
   .plan-map__canvas { position: absolute; left: -52%; top: -20%; width: 160%; aspect-ratio: 5 / 4; }
-  .plan-map__svg { width: 100%; height: auto; border-radius: 0; overflow: hidden; }
-  .plan-map__svg text { font-family: var(--font-text); }
-  /* the phone crop cuts the atoll names, compass and scale note: the caption carries them */
-  @media (max-width: 699px) { .plan-map__svg :is(text, .map-north) { display: none; } }
-  .plan-map__pins { position: absolute; inset: 0; pointer-events: none; }
-  .plan-map__pin {
-    position: absolute;
-    display: inline-flex; align-items: center; min-height: 30px; padding: 0 12px 1px;
-    border-radius: var(--r-pill); background-color: var(--shell); color: var(--ink);
-    box-shadow: 0 0 0 1px var(--line), var(--shadow-soft);
-    font: 500 13px/1 var(--font-text); white-space: nowrap;
-  }
-  .plan-map__pin--airport { left: 53.875%; top: 24.375%; transform: translate(16px, -50%); }
-  .plan-map__pin--male { left: 46.25%; top: 35.16%; transform: translate(calc(-100% - 12px), -50%); }
-  .plan-map__pin--embudu { left: 46.75%; top: 80.47%; transform: translate(-50%, 26px); background-color: var(--reef); color: var(--shell); box-shadow: var(--shadow-soft); }
-  .plan-map__pin--route { display: none; left: 62%; top: 51%; transform: translateY(-50%); background-color: transparent; box-shadow: none; padding: 0; color: var(--ink-quiet); font-weight: 400; }
+  .plan-map__svg { width: 100%; height: auto; }
+  .plan-map__svg text { font-family: var(--font-sans); }
+  .plan-map__svg .map-water { font-family: var(--font-accent); }
+  @media (max-width: 699px) { .plan-map__svg :is(.map-label, .map-water, .map-north) { display: none; } }
   @media (min-width: 700px) {
     .plan-map__frame { aspect-ratio: 5 / 4; }
     .plan-map__canvas { left: 0; top: 0; width: 100%; }
-    .plan-map__pin--embudu { transform: translate(calc(-100% - 26px), -50%); }
-    .plan-map__pin--route { display: inline-flex; }
+  }
+  .plan-map__pins { position: absolute; inset: 0; pointer-events: none; }
+  .plan-map__pin {
+    position: absolute; white-space: nowrap;
+    font-family: var(--font-sans); font-size: 10.5px; font-weight: 500; line-height: 1.3;
+    letter-spacing: .16em; text-transform: uppercase; color: var(--ink);
+  }
+  .plan-map__pin--airport { left: 53.875%; top: 24.375%; transform: translate(16px, -50%); }
+  .plan-map__pin--male { left: 46.25%; top: 35.16%; transform: translate(calc(-100% - 12px), -50%); }
+  .plan-map__pin--route {
+    display: none; left: 61.5%; top: 50.5%; transform: translateY(-50%);
+    font-family: var(--font-accent); font-style: italic; font-weight: 400; font-size: clamp(15px, 1.2vw, 19px);
+    letter-spacing: 0; text-transform: none; color: var(--teal-deep);
+  }
+  .plan-map__mark { position: absolute; left: 46.75%; top: 80.47%; width: 3.3%; height: auto; transform: translate(-50%, -50%); border-radius: 2px; }
+  .plan-map__pin--embudu { left: 46.75%; top: 80.47%; transform: translate(-50%, 26px); font-size: 11.5px; color: var(--teal-deep); }
+  @media (max-width: 699px) {
+    .plan-map__pin--airport { width: 9.5rem; white-space: normal; transform: translate(14px, -10px); }
+  }
+  @media (min-width: 700px) {
+    .plan-map__pin--embudu { transform: translate(calc(-100% - 34px), -50%); }
+    .plan-map__pin--route { display: block; }
   }
   .plan-map__iframe {
     position: absolute; inset: 0; z-index: 1;
     width: 100%; height: 100%; border: 0; border-radius: inherit;
-    background-color: var(--sand-deep);
-    opacity: 0; transition: opacity var(--dur-1) var(--ease);
+    background: var(--mist); opacity: 0; transition: opacity .6s var(--ease);
   }
   .plan-map__frame.is-loaded .plan-map__iframe { opacity: 1; }
-  .plan-map__caption { max-inline-size: 52ch; }
-  .plan-map__actions { --cluster: 8px; }
+  .plan-map__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 32px; }
+  .plan-map__caption { margin: 0; max-width: 44ch; }
+  .plan-map__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 32px; }
+  /* the route draws itself once the card is revealed; the labels follow */
+  html.motion & .plan-map__frame #map-route-mask-path { stroke-dasharray: 440; stroke-dashoffset: 440; transition: stroke-dashoffset 2.6s var(--ease-in-out) .7s; }
+  html.motion & .plan-map__frame.is-in #map-route-mask-path { stroke-dashoffset: 0; }
+  html.motion & .plan-map__frame :is(.plan-map__pin, .plan-map__mark) { opacity: 0; transition: opacity 1s var(--ease); }
+  html.motion & .plan-map__frame.is-in :is(.plan-map__pin--airport, .plan-map__pin--male) { opacity: 1; transition-delay: .5s; }
+  html.motion & .plan-map__frame.is-in .plan-map__pin--route { opacity: 1; transition-delay: 1.8s; }
+  html.motion & .plan-map__frame.is-in :is(.plan-map__pin--embudu, .plan-map__mark) { opacity: 1; transition-delay: 2.9s; }
 
-  /* resort map: a framed preview that opens full size */
-  .plan-resort { display: grid; gap: 24px; margin-top: clamp(72px, 9vw, 136px); }
-  .plan-resort__text { display: grid; gap: 12px; max-inline-size: 38ch; }
-  .plan-resort__link { position: relative; display: block; border-radius: var(--r-lg); color: inherit; text-decoration: none; }
-  .plan-resort__link:focus-visible { border-radius: var(--r-lg); outline-offset: 4px; }
-  .plan-resort__media { display: block; aspect-ratio: 1920 / 1187; --ar: 1.6175; background-color: var(--shell); }
-  .plan-resort__media::after { content: ''; position: absolute; inset: 0; z-index: 1; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--line); pointer-events: none; }
-  /* the whole sheet, uncropped: labels sit right at its edges */
-  .plan-resort__media > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform var(--dur-2) var(--ease); }
-  .plan-resort__link:hover .plan-resort__media > img { transform: scale(1.02); }
-  .plan-resort__cue { position: absolute; right: clamp(12px, 1.6vw, 20px); bottom: clamp(12px, 1.6vw, 20px); z-index: 2; pointer-events: none; box-shadow: var(--shadow-soft); border-color: transparent; }
-  .plan-resort__link:hover .plan-resort__cue { background-color: var(--ink); color: var(--shell); }
+  /* resort map: the resort's own island plan, framed on mist, opens full size */
+  .plan-resort { display: grid; gap: clamp(32px, 4vw, 56px); margin-top: clamp(96px, 11vw, 184px); }
   @media (min-width: 1100px) {
-    .plan-resort { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: var(--plan-gap); align-items: end; }
-    .plan-resort__text { padding-bottom: 8px; }
+    .plan-resort { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); column-gap: var(--plan-gap); align-items: end; }
   }
-
-  /* ---- travel guide (FAQ) -------------------------------------------------------- */
-  .plan-faq__list summary { font-size: 17.5px; }
-  .plan-faq__list .accordion__body { max-inline-size: 64ch; color: var(--fg); }
-  .plan-faq__fares { display: grid; }
-  .plan-faq__fares li { position: relative; display: grid; gap: 2px 20px; padding: 14px 0 12px; }
-  .plan-faq__fares li::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 1px; border-radius: 1px; background: var(--line-c); }
-  .plan-faq__fare-label { font: 500 var(--fs-label)/1.4 var(--font-text); color: var(--quiet); letter-spacing: .01em; }
-  @media (min-width: 700px) { .plan-faq__fares li { grid-template-columns: minmax(190px, 38%) 1fr; align-items: baseline; } }
-
-  /* ---- offers ---------------------------------------------------------------------- */
-  .plan-offers__inner { display: grid; }
-  .plan-offers__photo { aspect-ratio: 4 / 3; --ar: 1.3333; }
-  .plan-offers__photo > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .plan-offers__card {
-    position: relative; z-index: 1;
-    display: grid; gap: 22px; justify-items: start;
-    margin: calc(-1 * var(--r-xl)) clamp(10px, 3vw, 28px) 0;
-    padding: clamp(26px, 3.4vw, 52px);
-    border-radius: var(--r-lg);
-    box-shadow: var(--shadow-soft);
+  .plan-resort__media { display: block; padding: clamp(14px, 3.4vw, 56px); background: var(--mist); cursor: zoom-in; }
+  .plan-resort__media > img { height: auto; border-radius: 2px; mix-blend-mode: multiply; transition: transform 1.6s var(--ease), scale 1.8s var(--ease); }
+  .plan-resort__media:hover > img { transform: scale(1.02); }
+  .plan-resort__cue {
+    position: absolute; right: clamp(10px, 1.6vw, 24px); bottom: clamp(10px, 1.6vw, 24px);
+    border-color: transparent; background: #fff; color: var(--ink); pointer-events: none;
   }
-  .plan-offers__card .t-display { max-inline-size: 11ch; }
-  .plan-offers__promise::before { content: ''; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--lagoon); }
-  .plan-offers__line { max-inline-size: 34ch; }
-  .plan-offers__actions { --cluster: 8px; }
-  @media (min-width: 700px) { .plan-offers__photo { aspect-ratio: 16 / 9; --ar: 1.7778; } }
+  .plan-resort__media:hover .plan-resort__cue { background: var(--teal-deep); color: #fff; }
+  .plan-resort__text { max-width: 26rem; padding-bottom: 4px; }
+
+  /* ---- 3b. guest words over the jetty aerial (full bleed, parallax) --------------------- */
+  .plan-quote {
+    position: relative; isolation: isolate; overflow: hidden;
+    display: flex; align-items: center;
+    min-height: clamp(560px, 88svh, 980px);
+    background: var(--teal-ink);
+  }
+  .plan-quote__media { position: absolute; inset: 0; z-index: -2; overflow: hidden; }
+  .plan-quote__media img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% 42%; }
+  @media (max-width: 699px) { .plan-quote__media img { object-position: 68% 46%; } }
+  html.motion & .plan-quote__media img[data-parallax] { top: -10%; height: 120%; }  /* base overscan for the drift */
+  .plan-quote::after {
+    content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: linear-gradient(90deg, rgba(6, 30, 34, .66) 0%, rgba(6, 30, 34, .5) 38%, rgba(6, 30, 34, .12) 72%, rgba(6, 30, 34, 0) 100%);
+  }
+  @media (max-width: 699px) {
+    .plan-quote { align-items: flex-end; }
+    .plan-quote::after { background: linear-gradient(to top, rgba(6, 30, 34, .72) 0%, rgba(6, 30, 34, .5) 55%, rgba(6, 30, 34, .22) 100%); }
+  }
+  .plan-quote__inner { padding-block: clamp(72px, 9vw, 144px); }
+  .plan-quote__figure { display: grid; gap: clamp(22px, 2.4vw, 34px); max-width: 36rem; margin: 0; }
+  .plan-quote__figure .eyebrow--rule::before { background: var(--gold); }
+  .plan-quote__text { margin: 0; color: #fff; }
+  .plan-quote__text p { margin: 0; }
+  .plan-quote__cite { font-size: var(--fs-label); font-weight: 500; line-height: 1.5; letter-spacing: var(--track-label); text-transform: uppercase; color: #fff; text-shadow: var(--shadow-on-photo); }
+
+  /* ---- 4. travel guide (FAQ) ------------------------------------------------------ */
+  .plan-faq__photo { margin-top: clamp(56px, 5vw, 80px); width: min(100%, 320px); }
+  @media (max-width: 1099px) { .plan-faq__photo { display: none; } }
+  .plan-faq__list { --faq-num: 30px; --faq-gap: clamp(14px, 2vw, 32px); }
+  .plan-faq__list .accordion__item > summary {
+    min-height: 88px; padding-block: 26px;
+    font-size: clamp(17.5px, calc(.45vw + 15px), 23px); line-height: 1.4;
+  }
+  .plan-faq__list .accordion__title { flex-wrap: nowrap; align-items: baseline; gap: var(--faq-gap); }
+  .plan-faq__num {
+    flex: none; width: var(--faq-num);
+    font-size: var(--fs-micro); font-weight: 500; letter-spacing: var(--track-micro); color: var(--teal-deep);
+    font-variant-numeric: tabular-nums; transform: translateY(-.15em);
+  }
+  .plan-faq__list .accordion__body { max-width: 44rem; padding: 0 0 34px calc(var(--faq-num) + var(--faq-gap)); font-size: var(--fs-body); line-height: 1.8; }
+  .plan-faq__fares { display: grid; margin-top: 22px; }
+  .plan-faq__fares li { display: grid; gap: 2px; padding-block: 13px; border-top: 1px solid var(--line); border-radius: 2px; }
+  .plan-faq__fares li:last-child { border-bottom: 1px solid var(--line); }
+  .plan-faq__fare-label { color: var(--ink); font-weight: 400; }
+  @media (min-width: 700px) { .plan-faq__fares li { grid-template-columns: minmax(0, 15.5rem) minmax(0, 1fr); column-gap: 24px; } }
+
+  /* ---- 5. offers -------------------------------------------------------------------- */
+  .plan-offers__grid { display: grid; gap: clamp(48px, 6vw, 80px); align-items: center; }
+  .plan-offers__photo { aspect-ratio: 4 / 5; }
+  .plan-offers__photo > img { position: absolute; inset: 0; }
+  @media (min-width: 700px) and (max-width: 899px) { .plan-offers__photo { aspect-ratio: 4 / 3; } }
+  @media (min-width: 900px) {
+    .plan-offers__grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--plan-gap); }
+    .plan-offers__photo { aspect-ratio: 5 / 6; }
+  }
   @media (min-width: 1100px) {
-    .plan-offers__inner { grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: center; }
-    .plan-offers__photo { grid-column: 4 / -1; grid-row: 1; aspect-ratio: 4 / 3; --ar: 1.3333; }
-    .plan-offers__card { grid-column: 1 / 7; grid-row: 1; margin: 0; }
+    /* the photo runs off the left edge of the page, like a magazine spread. A fixed height
+       (not max-height, which aspect-ratio would turn into a max-width) lets it stretch. */
+    .plan-offers__photo {
+      aspect-ratio: auto; height: clamp(620px, 92svh, 1000px);
+      margin-left: calc(-1 * (var(--gutter) + max(0px, (100vw - var(--container) - 2 * var(--gutter)) / 2)));
+    }
   }
+  .plan-offers__text { display: grid; gap: clamp(32px, 3.4vw, 44px); max-width: 30rem; }
+  .plan-offers__text .t-h2 { max-width: 10ch; }
+  .plan-offers__seal {
+    display: flex; align-items: center; gap: 18px; padding-block: 20px;
+    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); border-radius: 2px;
+    font-size: var(--fs-label); font-weight: 500; line-height: 1.4; letter-spacing: var(--track-label); text-transform: uppercase; color: var(--ink);
+  }
+  .plan-offers__seal img { flex: none; width: 32px; height: 32px; border-radius: 2px; }
+  .plan-offers__more { display: grid; gap: 26px; justify-items: start; }
+  .plan-offers__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 36px; }
+  .plan-offers__form { color: var(--text); }
 
-  /* ---- contact (Reef band) ------------------------------------------------------- */
-  .plan-contact__more { display: grid; gap: 16px; align-content: start; }
-  .plan-contact__more-title { color: var(--fg); }
+  /* ---- 6. contact --------------------------------------------------------------------- */
+  .plan-contact__grid { display: grid; gap: clamp(48px, 5vw, 64px); grid-template-areas: "head" "form" "direct"; }
+  .plan-contact__head { grid-area: head; }
+  .plan-form { grid-area: form; }
+  .plan-contact__direct { grid-area: direct; }
   @media (min-width: 1100px) {
-    .plan-contact .plan-split { grid-template-rows: auto 1fr; row-gap: clamp(40px, 4vw, 64px); }
-    .plan-contact__head { grid-column: 1; grid-row: 1; }
-    .plan-contact .plan-form { grid-column: 2; grid-row: 1 / span 2; }
-    .plan-contact__more { grid-column: 1; grid-row: 2; }
+    .plan-contact__grid {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto 1fr;
+      grid-template-areas: "head form" "direct form"; column-gap: var(--plan-gap); row-gap: clamp(56px, 5vw, 88px); align-items: start;
+    }
   }
-  .plan-contact__facts { max-inline-size: 520px; }
-  .plan-contact__facts dd { overflow-wrap: anywhere; }
-  .plan-form { display: grid; gap: 28px; align-content: start; }
-  .plan-form__intro { margin-bottom: -8px; }
-  .plan-form .field__error { color: var(--fg); }
+  .plan-form {
+    --c-field-border: #7E8486;   /* underline >= 3:1 on white */
+    padding: clamp(28px, 4.6vw, 76px); border-radius: var(--r); background: #fff;
+  }
+  @media (max-width: 699px) { .plan-form { margin-inline: calc(-1 * var(--gutter) + 8px); padding: 32px 22px 36px; } }
+  .plan-form__intro { margin-bottom: clamp(28px, 3vw, 44px); }
+  .plan-form__star, .plan-form .field__req { color: var(--teal-deep); }
+  .plan-form__grid { display: grid; gap: 34px clamp(24px, 3vw, 44px); }
+  @media (min-width: 700px) {
+    .plan-form__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .plan-form__wide { grid-column: 1 / -1; }
+  }
+  .plan-form .field { gap: 6px; }
+  /* underline fields (base .field--line loses to the boxed input rule on specificity, so restate it here) */
+  .plan-form .field--line :is(input, select, textarea) { padding-inline: 0; border-width: 0 0 1px; border-radius: 2px; background-color: transparent; }
+  .plan-form .field--line select { padding-right: 32px; background-position: right 2px center; }
+  .plan-form .field--line textarea { min-height: 124px; padding-top: 14px; }
+  .plan-form .field--line :is(input, select, textarea):focus-visible { outline-offset: 4px; box-shadow: 0 1px 0 var(--teal-deep); }
+  .plan-form .field__error { margin: 4px 0 0; font-size: 13px; line-height: 1.5; color: var(--error); }
+  .plan-form .is-prefilled { border-bottom-color: var(--teal-deep); }
   .plan-gdpr {
-    display: grid; gap: 10px;
-    padding: clamp(18px, 2vw, 26px) clamp(18px, 2vw, 28px) 8px;
-    border-radius: var(--r-md); background-color: var(--raised);
+    display: grid; gap: 12px; margin-top: clamp(40px, 4vw, 52px); padding-top: clamp(28px, 3vw, 36px);
+    border-top: 1px solid var(--line); border-radius: 2px;
+    font-size: var(--fs-small); line-height: 1.7; color: var(--text);
   }
-  .plan-gdpr__title { color: var(--fg); }
-  .plan-gdpr .check { margin-top: 4px; }
-  .plan-form__send { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
-  .plan-form__summary:empty { display: none; }
-  .plan-form__summary { display: flex; gap: 8px; align-items: baseline; color: var(--fg); }
-  .plan-form__summary::before { content: ''; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--sun); transform: translateY(-1px); }
+  .plan-gdpr__title { font-size: var(--fs-micro); font-weight: 500; line-height: 1.5; letter-spacing: var(--track-micro); text-transform: uppercase; color: var(--ink); }
+  .plan-gdpr .check { margin-top: 10px; color: var(--ink); }
+  .plan-form__send { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: clamp(36px, 4vw, 48px); }
+  .plan-form__summary { margin-top: 16px; font-size: 14px; line-height: 1.6; color: var(--error); }
+  .plan-form__summary:empty { margin-top: 0; }
   .plan-notice:not(:empty) {
-    display: grid; gap: 4px;
-    padding: 18px 22px 18px 50px; position: relative;
-    border-radius: var(--r-md);
-    background-color: var(--shell); color: var(--ink);
+    display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-items: start;
+    margin-top: 28px; padding: 22px 24px; border-radius: var(--r); background: var(--mist);
+    font-size: var(--fs-small); line-height: 1.65; color: var(--text);
   }
-  .plan-notice:not(:empty)::before { content: ''; position: absolute; left: 22px; top: 25px; width: 12px; height: 12px; border-radius: 50%; background: var(--lagoon); }
-  .plan-notice__title { font-weight: 500; }
-  .plan-notice__line { font-size: var(--fs-small); color: var(--ink-quiet); }
-  .plan-notice a:focus-visible { --focus: var(--ink); border-radius: var(--r-xs); }
-  html.motion & .plan-notice.is-new { animation: plan-notice-in var(--dur-1) var(--ease) both; }
+  .plan-notice:not(:empty)::before {
+    content: ''; grid-row: 1 / span 2; width: 22px; height: 22px; margin-top: 1px; border-radius: 2px;
+    background: url(../assets/logo/embudu-emblem.svg) center / contain no-repeat;
+  }
+  .plan-notice.is-new { animation: ev-rise .7s var(--ease) both; }
+  .plan-notice__title { color: var(--ink); font-weight: 400; }
+  .plan-notice__line a { color: var(--teal-deep); text-decoration: underline; text-underline-offset: .28em; }
+  .plan-contact__title { margin-bottom: 18px; font-size: var(--fs-micro); font-weight: 500; line-height: 1.5; letter-spacing: var(--track-micro); text-transform: uppercase; color: var(--ink); }
+  .plan-contact__tag { margin-left: 10px; color: var(--text); font-size: 14px; }
 
-  /* ---- downloads --------------------------------------------------------------------- */
-  .plan-files { display: grid; gap: 40px 24px; margin-top: clamp(40px, 5vw, 72px); }
-  .plan-files__group { display: grid; gap: 14px; align-content: start; }
-  .plan-files__group > .t-label { padding-left: 4px; }
-  .plan-files__list { display: grid; gap: 8px; }
-  .plan-file {
+  /* ---- 7. downloads and journal: hairline lists -------------------------------------------- */
+  .plan-files { display: grid; gap: clamp(56px, 5vw, 72px) clamp(32px, 4vw, 64px); align-content: start; }
+  @media (min-width: 900px) { .plan-files { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .plan-files__title {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding-bottom: 18px;
+    font-size: var(--fs-label); font-weight: 500; line-height: 1.5; letter-spacing: var(--track-label); text-transform: uppercase; color: var(--teal-deep);
+  }
+  .plan-files__count { font-size: var(--fs-micro); letter-spacing: .1em; color: var(--text); font-variant-numeric: tabular-nums; }
+  .plan-list { list-style: none; display: grid; border-top: 1px solid var(--line-strong); border-radius: 2px; }
+  .plan-list > li { border-bottom: 1px solid var(--line); border-radius: 2px; }
+  .plan-row {
+    position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto 18px; align-items: center; gap: 10px 20px;
+    min-height: 70px; padding-block: 18px; border-radius: 2px;
+    color: var(--heading); text-decoration: none;
+  }
+  .plan-row::after {
+    content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--teal-deep);
+    transform: scaleX(0); transform-origin: left; transition: transform var(--dur-2) var(--ease);
+  }
+  .plan-row:hover::after, .plan-row:focus-visible::after { transform: scaleX(1); }
+  .plan-row:focus-visible { outline-offset: 4px; }
+  .plan-row__title { font-size: clamp(16.5px, calc(.3vw + 15px), 19px); font-weight: 300; line-height: 1.45; transition: color var(--dur-1) var(--ease), translate var(--dur-2) var(--ease); }
+  .plan-row:hover .plan-row__title { color: var(--ink); translate: 6px 0; }
+  .plan-row__meta { font-size: var(--fs-micro); font-weight: 500; line-height: 1.5; letter-spacing: var(--track-micro); text-transform: uppercase; color: var(--text); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .plan-row__arrow {
+    width: 18px; height: 18px; border-radius: 2px; background: var(--teal-deep);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17L17 7M8 7h9v9'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17L17 7M8 7h9v9'/%3E%3C/svg%3E") center / contain no-repeat;
+    transition: translate var(--dur-2) var(--ease);
+  }
+  .plan-row:hover .plan-row__arrow { translate: 3px -3px; }
+
+  .plan-row--post { grid-template-columns: minmax(0, 1fr) 18px; grid-template-areas: "meta arrow" "title arrow"; min-height: 88px; padding-block: 24px; }
+  .plan-row--post .plan-row__meta { grid-area: meta; }
+  .plan-row--post .plan-row__title { grid-area: title; font-size: clamp(18px, calc(.5vw + 15px), 22.5px); line-height: 1.4; }
+  .plan-row--post .plan-row__arrow { grid-area: arrow; }
+  @media (min-width: 700px) {
+    .plan-row--post { grid-template-columns: 8.5rem minmax(0, 1fr) 18px; grid-template-areas: "meta title arrow"; column-gap: clamp(20px, 2.4vw, 40px); }
+  }
+  .plan-insta { display: grid; gap: 4px; justify-items: start; max-width: 26rem; margin-top: clamp(44px, 4vw, 60px); padding-top: 28px; border-top: 1px solid var(--line); border-radius: 2px; }
+  .plan-insta .t-small { color: var(--text); }
+  .plan-insta__tag { color: var(--text); }
+  @media (max-width: 1099px) { .plan-journal .plan-split > .plan-split__aside { display: contents; } .plan-journal .plan-sticky { display: contents; } .plan-insta { order: 3; margin-top: 0; } }
+
+  /* ---- 8. sitemap ----------------------------------------------------------------------- */
+  .plan-sitemap__head { margin-bottom: clamp(48px, 5vw, 80px); }
+  .plan-sitemap__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 52px clamp(20px, 3vw, 40px); }
+  .plan-sitemap__col { min-width: 0; }
+  .plan-sitemap__col--wide { grid-column: 1 / -1; }
+  @media (min-width: 1100px) {
+    .plan-sitemap__grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 2.2fr) minmax(0, 1fr); }
+    .plan-sitemap__col--wide { grid-column: auto; }
+  }
+  .plan-sitemap__groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px clamp(20px, 3vw, 40px); }
+  .plan-sitemap__page {
+    margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--line); border-radius: 2px;
+    font-size: var(--fs-label); font-weight: 500; line-height: 1.5; letter-spacing: var(--track-label); text-transform: uppercase; color: var(--teal-deep);
+  }
+  .plan-sitemap__page > * { display: inline-block; padding-block: 4px; }
+  .plan-sitemap__page a { color: inherit; text-decoration: none; }
+  .plan-sitemap__page a:hover { color: var(--teal-ink); }
+  .plan-sitemap__col ul { list-style: none; display: grid; align-content: start; }
+  .plan-sitemap__col ul + .plan-sitemap__page { margin-top: 40px; }
+  .plan-sitemap__col li a, .plan-sitemap__btn {
+    display: inline-block; padding: 6px 0; border: 0; border-radius: 2px; background: none;
+    font-size: 14.5px; font-weight: 300; line-height: 1.5; text-align: left; color: var(--text); text-decoration: none; cursor: pointer;
+    transition: color var(--dur-1) var(--ease);
+  }
+  .plan-sitemap__col li a:hover, .plan-sitemap__btn:hover { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .3em; }
+  .plan-sitemap__parent > a { color: var(--ink); font-weight: 400; }
+
+  /* ---- 9. resort map, full size --------------------------------------------------------- */
+  .plan-zoom {
+    position: fixed; inset: 0; z-index: var(--z-lightbox);
+    display: none; grid-template-rows: auto minmax(0, 1fr);
+    background: #fff; opacity: 0; transition: opacity .5s var(--ease);
+  }
+  .plan-zoom.is-mounted { display: grid; }
+  .plan-zoom.is-open { opacity: 1; }
+  .plan-zoom__bar {
     display: flex; align-items: center; justify-content: space-between; gap: 16px;
-    min-height: 64px; padding: 12px 14px 12px 22px;
-    border-radius: var(--r-md); background-color: var(--shell);
-    color: var(--ink); text-decoration: none;
-    transition: box-shadow .5s var(--ease), background-color .5s var(--ease);
+    min-height: 76px; padding: 12px var(--hpad); border-bottom: 1px solid var(--line); border-radius: 2px;
   }
-  .plan-file:hover { box-shadow: var(--shadow-soft); }
-  .plan-file:hover .plan-file__name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); }
-  .plan-file:focus-visible { border-radius: var(--r-md); }
-  .plan-file__name { font-weight: 500; font-size: 16px; line-height: 1.35; }
-  .plan-file__type { flex: none; min-height: 28px; padding: 0 11px; font-size: 12.5px; color: var(--ink-quiet); }
-  @media (min-width: 700px) { .plan-files { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (min-width: 1100px) { .plan-files { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-
-  /* ---- journal ------------------------------------------------------------------------- */
-  .plan-posts { display: grid; column-gap: var(--plan-gap); margin-top: clamp(40px, 5vw, 72px); }
-  .plan-posts > li { position: relative; }
-  .plan-posts > li::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 1px; border-radius: 1px; background: var(--line); }
-  .plan-post { display: grid; gap: 8px; padding: 22px 0 26px; color: var(--ink); text-decoration: none; }
-  .plan-post__date { font: 500 var(--fs-label)/1.35 var(--font-text); letter-spacing: .01em; color: var(--ink-quiet); font-variant-numeric: tabular-nums; }
-  .plan-post__title {
-    font-family: var(--font-display); font-weight: 400;
-    font-size: clamp(21px, 0.9vw + 16px, 28px); line-height: 1.2; letter-spacing: -0.012em;
-    text-wrap: balance; max-inline-size: 30ch;
-    text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em;
-    text-decoration-color: transparent; transition: text-decoration-color .4s var(--ease);
-  }
-  .plan-post:hover .plan-post__title { text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); }
-  .plan-post:focus-visible { border-radius: var(--r-xs); outline-offset: 2px; }
-  @media (min-width: 1100px) {
-    .plan-posts { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(6, auto); grid-auto-flow: column; }
-    .plan-post { grid-template-columns: 112px minmax(0, 1fr); align-items: baseline; gap: 20px; }
-  }
-  .plan-insta {
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 24px;
-    margin-top: clamp(48px, 6vw, 88px);
-    padding: clamp(24px, 3vw, 40px) clamp(24px, 3.4vw, 48px);
-    border-radius: var(--r-lg); background-color: var(--shell);
-  }
-  .plan-insta .cluster { --cluster: 10px; }
-
-  /* ---- sitemap --------------------------------------------------------------------------- */
-  .plan-sitemap { padding-bottom: clamp(24px, 3vw, 48px); }
-  .plan-map-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px clamp(20px, 5vw, 80px); margin-top: clamp(28px, 3vw, 44px); }
-  .plan-map-list__col--wide { grid-column: 1 / -1; }
-  .plan-map-list__col { display: grid; gap: 8px; align-content: start; }
-  .plan-map-list__col > ul + .plan-map-list__page { margin-top: 20px; }
-  .plan-map-list__page { font-family: var(--font-display); font-weight: 400; font-size: 22px; line-height: 1.2; letter-spacing: -0.01em; }
-  .plan-map-list__page a { text-decoration: none; }
-  .plan-map-list__page a:hover { text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); }
-  .plan-map-list__groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px clamp(20px, 3vw, 32px); align-items: start; }
-  .plan-map-list ul { display: grid; align-content: start; }
-  .plan-map-list li > a, .plan-map-list__btn {
-    display: inline-flex; align-items: center; min-height: 34px;
-    font: 400 15px/1.35 var(--font-text); color: var(--ink-quiet); text-align: left; text-decoration: none;
-  }
-  .plan-map-list li > a:hover, .plan-map-list__btn:hover { color: var(--ink); text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); text-underline-offset: .22em; }
-  .plan-map-list .plan-map-list__parent > a { color: var(--ink); font-weight: 500; }
-  .plan-map-list :is(a, button):focus-visible { border-radius: var(--r-xs); outline-offset: 2px; }
-  @media (pointer: coarse) { .plan-map-list li > a, .plan-map-list__btn { min-height: 44px; } }
-  @media (min-width: 1100px) {
-    .plan-map-list { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr); }
-    .plan-map-list__col--wide { grid-column: auto; }
-  }
-
-  /* ---- resort map, full size (a wide .sheet) -------------------------------------------- */
-  .plan-zoom { z-index: var(--z-lightbox); }
-  .plan-zoom .plan-zoom__panel {
-    display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 14px;
-    width: 100%; max-width: 1680px; max-height: 92dvh; overflow: hidden;
-    padding: 30px 12px 12px;
-  }
-  .plan-zoom__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; padding: 0 8px 0 12px; }
-  .plan-zoom__bar .cluster { --cluster: 8px; }
+  .plan-zoom__title { display: flex; align-items: center; gap: 14px; font-size: var(--fs-label); font-weight: 500; letter-spacing: var(--track-label); text-transform: uppercase; color: var(--ink); }
+  .plan-zoom__title img { width: 22px; height: 22px; border-radius: 2px; }
+  .plan-zoom__actions { display: flex; align-items: center; gap: 10px; }
+  .plan-zoom__file { margin-right: clamp(4px, 2vw, 24px); }
+  @media (max-width: 559px) { .plan-zoom__file { display: none; } }
+  .plan-zoom__toggle { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.25' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5L20 20M10.5 7.5v6M7.5 10.5h6'/%3E%3C/svg%3E"); }
+  .plan-zoom__toggle[aria-pressed="true"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.25' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5L20 20M7.5 10.5h6'/%3E%3C/svg%3E"); }
   .plan-zoom__scroller {
-    overflow: auto; overscroll-behavior: contain;
-    border-radius: var(--r-md); background-color: var(--shell);
-    box-shadow: inset 0 0 0 1px var(--line);
-    -webkit-overflow-scrolling: touch;
+    position: relative; overflow: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+    display: grid; place-items: center; padding: clamp(12px, 3vw, 40px);
+    background: var(--mist);
   }
-  .plan-zoom__scroller:focus-visible { outline-offset: -3px; border-radius: var(--r-md); }
-  .plan-zoom__scroller img { display: block; width: 1500px; max-width: none; height: auto; border-radius: 0; }
-  @media (min-width: 700px) { .plan-zoom .plan-zoom__panel { padding: 18px; } }
-  @media (min-width: 1100px) {
-    .plan-zoom__scroller { display: grid; place-items: center; }
-    .plan-zoom__scroller img { width: auto; max-width: 100%; max-height: calc(92dvh - 104px); }
-  }
+  .plan-zoom__scroller:focus-visible { outline-offset: -4px; border-radius: 2px; }
+  .plan-zoom__scroller img { display: block; width: auto; height: auto; max-width: 100%; max-height: calc(100svh - 76px - 2 * clamp(12px, 3vw, 40px)); border-radius: 2px; mix-blend-mode: multiply; }
+  .plan-zoom__scroller.is-zoomed { display: block; cursor: grab; }
+  .plan-zoom__scroller.is-zoomed img { width: max(1500px, min(2400px, 160%)); max-width: none; max-height: none; }
+  .plan-zoom__scroller.is-grabbing { cursor: grabbing; user-select: none; }
 }
-
-@keyframes plan-notice-in { from { opacity: 0; } to { opacity: 1; } }

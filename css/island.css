@@ -1,314 +1,324 @@
 /* ==========================================================================
-   Embudu Village (concept) · island.css
+   Embudu Village (concept) · island.css · v2
    island.html only. Everything is scoped under body[data-page="island"].
-   Uses base.css tokens and components; no raw hex.
-     1  Page tokens, anchors       6  Facilities, HIRI
-     2  Opening                    7  Celebrations (Reef band)
-     3  Sticky pill sub-nav        8  Awards
-     4  Sections, experiences      9  Gallery grid
-     5  Dining (Shell band)        10 Lightbox
+   Builds on base.css v2 tokens and components; no raw hex.
+     1  Page frame, grounds     8  Files (menus, packages)
+     2  Hero                    9  Facilities + HIRI
+     3  Section heads          10  Celebrations (arches + inclusions)
+     4  Type                   11  Awards (badge wall)
+     5  Chapters (alternating) 12  Gallery grid
+     6  Inset photo            13  Lightbox polish
+     7  Offset pair, Spa       14  Small screens
    ========================================================================== */
 
-/* 1. Page tokens, anchors ------------------------------------------------- */
+/* 1. Page frame, grounds ---------------------------------------------------- */
 body[data-page="island"] {
-  --isl-nav-h: 54px;   /* 44px links + 4px padding x2 + 1px border x2 */
-  --isl-gap: clamp(24px, 3vw, 48px);
-  --isl-block: clamp(72px, 9vw, 144px);
+  /* the .container content width, so full-bleed grids line up with it */
+  --isl-cw: min(var(--container), 100% - 2 * var(--gutter));
+  --isl-col: calc((var(--isl-cw) - 11 * var(--gap)) / 12);
+  --isl-bg: var(--white);
+  --isl-chapter-gap: clamp(104px, 11vw, 192px);
 }
-/* anchors land below the header and the sticky sub-nav */
-body[data-page="island"] main [id] { scroll-margin-top: calc(var(--header-h) + var(--isl-nav-h) + 24px); }
+body[data-page="island"] .section--mist { --isl-bg: var(--mist); }
+body[data-page="island"] .section--sand { --isl-bg: var(--sand); }
+body[data-page="island"] .isl-section { overflow-x: clip; }
 
-/* media with a page-specific aspect: image fills the rounded frame */
-[data-page="island"] :is(.isl-intro__frame, .isl-spa__media, .isl-fac__media, .isl-pkg__wide-media) > img,
-[data-page="island"] .isl-intro__frame > picture,
-[data-page="island"] .isl-intro__frame > picture > img {
-  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 0;
+/* 2. Hero ------------------------------------------------------------------ */
+body[data-page="island"] .isl-hero { min-height: max(560px, 82svh); }
+body[data-page="island"] .isl-hero .t-hero { max-width: 13.5ch; }
+body[data-page="island"] .isl-hero .t-hero em { white-space: nowrap; }
+body[data-page="island"] .isl-hero__lead { max-width: 30rem; }
+/* the photo is brightest exactly where the text sits (the lagoon), so this hero adds a soft
+   bottom-left shade (same colour as the shared scrims) under the base bottom scrim; the island
+   and the right side stay bright */
+body[data-page="island"] .isl-hero::after {
+  background:
+    radial-gradient(85% 110% at 0% 100%, rgb(6 30 34 / .62) 0%, rgb(6 30 34 / .5) 58%, rgb(6 30 34 / 0) 100%),
+    var(--scrim-bottom);
 }
 
-/* small file links (PDF / JPG), a quiet ghost pill */
-[data-page="island"] .isl-file {
-  display: inline-flex; align-items: center; gap: 10px;
-  min-height: 44px; padding: 0 18px;
-  border: 1px solid var(--control-line); border-radius: var(--r-pill);
-  font: 500 14px/1.2 var(--font-text); color: var(--fg); text-decoration: none;
-  transition: border-color .35s var(--ease), background-color .35s var(--ease);
+/* 3. Section heads ------------------------------------------------------------ */
+body[data-page="island"] .isl-head { margin-bottom: clamp(64px, 7.5vw, 128px); }
+body[data-page="island"] .isl-head--center { gap: 22px; max-width: 58rem; }
+body[data-page="island"] .isl-head--center > p:not(.eyebrow) { max-width: 34rem; }
+body[data-page="island"] .isl-head--center .ornament { margin-bottom: 6px; }
+body[data-page="island"] .isl-head .t-lead { color: var(--c-text); }
+body[data-page="island"] .isl-head-row { display: grid; gap: 24px; margin-bottom: clamp(64px, 7.5vw, 128px); }
+body[data-page="island"] .isl-head-row > .isl-head { margin-bottom: 0; }
+body[data-page="island"] .isl-head-row__aside { max-width: 26rem; }
+@media (min-width: 900px) {
+  body[data-page="island"] .isl-head-row { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); column-gap: var(--gap); align-items: end; }
+  body[data-page="island"] .isl-head-row__aside { justify-self: end; padding-bottom: 6px; }
 }
-[data-page="island"] .isl-file:hover { border-color: currentColor; background-color: color-mix(in srgb, currentColor 6%, transparent); }
-[data-page="island"] .isl-file:focus-visible { border-radius: var(--r-pill); }
-[data-page="island"] .isl-file__type { font-size: 12px; font-weight: 500; letter-spacing: .02em; color: var(--quiet); }
-[data-page="island"] .pill .isl-file__type { color: inherit; opacity: .74; }
+/* the first chapter after a head: the head's margin is the spacing */
+body[data-page="island"] .isl-head-wrap + .isl-chapter,
+body[data-page="island"] .isl-head-row + .isl-chapter { margin-top: 0; }
 
-/* 2. Opening ---------------------------------------------------------------- */
-[data-page="island"] .isl-intro { padding-top: calc(var(--header-h) + clamp(28px, 5vw, 80px)); }
-[data-page="island"] .isl-intro__head { display: grid; gap: 14px; padding-bottom: clamp(28px, 3.6vw, 56px); }
-[data-page="island"] .isl-intro__title { font-size: clamp(44px, 7.2vw, 108px); max-width: 14ch; }
-[data-page="island"] .isl-intro__lead { max-width: 28ch; color: var(--quiet); }
+/* 4. Type -------------------------------------------------------------------------- */
+body[data-page="island"] .isl-h {
+  font-family: var(--font-sans); font-size: clamp(32px, calc(1.5vw + 20px), 48px); font-weight: 200;
+  line-height: 1.1; letter-spacing: -.022em; color: var(--c-heading); text-wrap: balance;
+}
+body[data-page="island"] .isl-h--sm { font-size: clamp(26px, calc(.8vw + 20px), 36px); line-height: 1.16; letter-spacing: -.018em; }
+body[data-page="island"] .isl-h--xl { font-size: clamp(46px, calc(5vw + 18px), 104px); line-height: 1.02; letter-spacing: -.025em; }
+body[data-page="island"] .isl-h em { font-family: var(--font-accent); font-style: italic; font-weight: 400; letter-spacing: -.01em; }
+body[data-page="island"] .isl-index {
+  display: inline-flex; align-items: center; gap: 16px;
+  font-size: var(--fs-micro); font-weight: 500; line-height: 1.5; letter-spacing: var(--track-micro);
+  color: var(--c-eyebrow); font-variant-numeric: tabular-nums lining-nums;
+}
+body[data-page="island"] .isl-index::after { content: ''; width: 40px; height: 1px; background: var(--gold); }
+
+/* 5. Chapters: photo bleeding to one edge, text in four columns beside it ------ */
+body[data-page="island"] .isl-chapter {
+  display: grid;
+  /* full-bleed | 12 columns that match .container | full-bleed */
+  grid-template-columns: minmax(0, 1fr) repeat(12, var(--isl-col)) minmax(0, 1fr);
+  column-gap: var(--gap);
+  row-gap: 44px;
+  align-items: center;
+  margin-top: var(--isl-chapter-gap);
+}
+body[data-page="island"] .isl-chapter__media { position: relative; grid-row: 1; grid-column: 1 / 14; min-width: 0; }
+body[data-page="island"] .isl-chapter--flip .isl-chapter__media { grid-column: 2 / 15; }
+body[data-page="island"] .isl-chapter__text { grid-row: 2; grid-column: 2 / 14; min-width: 0; }
+body[data-page="island"] .isl-chapter__photo { width: 100%; max-width: 1240px; margin-left: auto; }
+body[data-page="island"] .isl-chapter--flip .isl-chapter__photo { margin-left: 0; margin-right: auto; }
+body[data-page="island"] :is(.isl-chapter__text, .isl-pair__text, .isl-arch__text) > * + * { margin-top: 22px; }
+body[data-page="island"] :is(.isl-chapter__text, .isl-pair__text, .isl-arch__text) > .isl-index + .isl-h,
+body[data-page="island"] :is(.isl-chapter__text, .isl-pair__text, .isl-arch__text) > .eyebrow + .isl-h { margin-top: 18px; }
+body[data-page="island"] :is(.isl-chapter__text, .isl-pair__text) > p:not(.isl-index):not(.eyebrow) { max-width: 30rem; }
+body[data-page="island"] :is(.isl-chapter__text, .isl-pair__text) > .facts { margin-top: 36px; }
+body[data-page="island"] :is(.isl-chapter__text, .isl-pair__text, .isl-arch__text) > .link-line { margin-top: 14px; }
+body[data-page="island"] .isl-chapter .facts--split > div { grid-template-columns: minmax(6.5rem, 2fr) 3fr; }
+
+@media (min-width: 900px) {
+  body[data-page="island"] .isl-chapter__media,
+  body[data-page="island"] .isl-chapter__text { grid-row: 1; }
+  body[data-page="island"] .isl-chapter__media { grid-column: 1 / 8; }
+  body[data-page="island"] .isl-chapter__text { grid-column: 9 / 14; }
+  body[data-page="island"] .isl-chapter--flip .isl-chapter__media { grid-column: 8 / 15; }
+  body[data-page="island"] .isl-chapter--flip .isl-chapter__text { grid-column: 2 / 7; }
+}
 @media (min-width: 1100px) {
-  [data-page="island"] .isl-intro__head { grid-template-columns: minmax(0, 1fr) auto; column-gap: 64px; align-items: end; }
-  [data-page="island"] .isl-intro__head > .t-label { grid-column: 1 / -1; }
-  [data-page="island"] .isl-intro__lead { padding-bottom: .55em; }
+  body[data-page="island"] .isl-chapter__media { grid-column: 1 / 9; }
+  body[data-page="island"] .isl-chapter__text { grid-column: 10 / 14; }
+  body[data-page="island"] .isl-chapter--flip .isl-chapter__media { grid-column: 7 / 15; }
+  body[data-page="island"] .isl-chapter--flip .isl-chapter__text { grid-column: 2 / 6; }
 }
-[data-page="island"] .isl-intro__frame { margin: 0; aspect-ratio: 1 / 1; max-height: calc(100svh - 360px); min-height: 280px; width: 100%; }
-[data-page="island"] .isl-intro__frame img { object-position: 62% 40%; }
-@media (min-width: 700px) {
-  [data-page="island"] .isl-intro__frame { aspect-ratio: 16 / 9; max-height: none; }
-  [data-page="island"] .isl-intro__frame img { object-position: 55% 42%; }
-}
-@media (min-width: 1100px) { [data-page="island"] .isl-intro__frame { aspect-ratio: 2.3 / 1; max-height: 74vh; } }
-html.motion [data-page="island"] [data-isl-intro] { clip-path: inset(7% 5% 0% 5% round var(--r-lg)); }
-[data-page="island"] .isl-intro__frame > picture { will-change: transform; }
 
-/* 3. Sticky pill sub-nav ------------------------------------------------------
-   Sits on the photo's bottom edge, then sticks under the header. When the
-   header hides, it slides up into the header's place (.is-up, set by island.js). */
-[data-page="island"] .isl-nav {
-  position: sticky; top: calc(var(--header-h) + 4px); z-index: calc(var(--z-header) - 1);
-  display: flex; justify-content: center;
-  margin-top: calc(var(--isl-nav-h) / -2);
-  padding-inline: var(--edge);
+/* 6. Inset photo: a smaller frame laid over the big photo's inner corner ------------ */
+body[data-page="island"] .isl-inset {
+  position: absolute; z-index: 2; right: 0; bottom: -18%;
+  width: 40%; padding: clamp(6px, .8vw, 12px);
+  background: var(--isl-bg); border-radius: 6px;
+}
+body[data-page="island"] .isl-chapter--flip .isl-inset { right: auto; left: 0; }
+body[data-page="island"] .isl-chapter--inset .isl-chapter__text { margin-top: clamp(40px, 12vw, 72px); }
+@media (min-width: 900px) {
+  body[data-page="island"] .isl-inset { width: min(34%, 440px); right: -9%; bottom: -13%; }
+  body[data-page="island"] .isl-chapter--flip .isl-inset { left: -9%; }
+  body[data-page="island"] .isl-chapter--inset { padding-bottom: clamp(40px, 5vw, 88px); }
+  body[data-page="island"] .isl-chapter--inset .isl-chapter__text { margin-top: 0; }
+}
+
+/* 7a. Offset pair: two smaller chapters, the second set lower ----------------------- */
+body[data-page="island"] .isl-pair { display: grid; row-gap: clamp(72px, 14vw, 112px); margin-top: var(--isl-chapter-gap); }
+body[data-page="island"] .isl-pair__item { min-width: 0; }
+body[data-page="island"] .isl-pair__text { margin-top: clamp(28px, 3vw, 40px); }
+@media (max-width: 699px) {
+  body[data-page="island"] .isl-pair__item--low { padding-left: 12%; }
+}
+@media (min-width: 700px) {
+  body[data-page="island"] .isl-pair { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: start; }
+  body[data-page="island"] .isl-pair__item { grid-column: 1 / span 6; }
+  body[data-page="island"] .isl-pair__item--low { grid-column: 8 / span 5; margin-top: clamp(140px, 17vw, 300px); }
+  body[data-page="island"] .isl-pair--even .isl-pair__item { grid-column: 2 / span 5; }
+  body[data-page="island"] .isl-pair--even .isl-pair__item--low { grid-column: 8 / span 5; margin-top: clamp(96px, 11vw, 200px); }
+}
+
+/* 7b. Serena Spa: a full-bleed photo with the title on it, then the details ---------- */
+body[data-page="island"] .isl-spa { margin-top: var(--isl-chapter-gap); }
+body[data-page="island"] .isl-spa__band { position: relative; display: grid; }
+body[data-page="island"] .isl-spa__photo { grid-area: 1 / 1; border-radius: 0; aspect-ratio: 4 / 5; min-height: 460px; max-height: 88svh; width: 100%; }
+body[data-page="island"] .isl-spa__photo > img { object-position: 80% 52%; }
+body[data-page="island"] .isl-spa__photo::before { /* bottom scrim, clipped together with the photo by the reveal */
+  content: ''; position: absolute; inset: 0; z-index: 1; background: var(--scrim-bottom); pointer-events: none;
+}
+body[data-page="island"] .isl-spa__title { grid-area: 1 / 1; align-self: end; position: relative; z-index: 2; display: grid; gap: 18px; justify-items: start; padding-bottom: clamp(40px, 6vw, 96px); }
+body[data-page="island"] .isl-spa__title .eyebrow--rule::before { background: var(--gold); }
+body[data-page="island"] .isl-spa__title .isl-h { text-shadow: var(--shadow-on-photo); }
+body[data-page="island"] .isl-spa__body { display: grid; row-gap: 48px; padding-top: clamp(48px, 6vw, 104px); }
+body[data-page="island"] .isl-spa__intro > * + * { margin-top: 28px; }
+body[data-page="island"] .isl-spa__intro .t-lead { max-width: 34rem; color: var(--c-heading); }
+body[data-page="island"] .isl-spa__list > .eyebrow { margin-bottom: 18px; }
+body[data-page="island"] .isl-names li { padding-block: 18px; font-size: clamp(18px, calc(.4vw + 15.5px), 22px); font-weight: 300; line-height: 1.45; color: var(--c-heading); }
+@media (min-width: 700px) {
+  body[data-page="island"] .isl-spa__photo { aspect-ratio: 16 / 9; min-height: 0; }
+  body[data-page="island"] .isl-spa__photo > img { object-position: 68% 52%; }
+}
+@media (min-width: 1100px) {
+  body[data-page="island"] .isl-spa__photo { aspect-ratio: 21 / 9; }
+}
+@media (min-width: 900px) {
+  body[data-page="island"] .isl-spa__body { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: start; }
+  body[data-page="island"] .isl-spa__intro { grid-column: 1 / span 6; }
+  body[data-page="island"] .isl-spa__list { grid-column: 8 / span 5; }
+}
+
+/* 8. Files: hairline rows with the type and a thin arrow ------------------------------ */
+body[data-page="island"] .isl-files { list-style: none; display: grid; margin: 0; }
+body[data-page="island"] .isl-file {
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  min-height: 64px; padding-block: 16px;
+  border-top: 1px solid var(--c-line); border-radius: 2px;
+  color: var(--c-strong); text-decoration: none;
+  font-size: clamp(16px, calc(.25vw + 14.5px), 18px); font-weight: 300; line-height: 1.45;
+  transition: color var(--dur-1) var(--ease);
+}
+body[data-page="island"] .isl-files > li:last-child > .isl-file { border-bottom: 1px solid var(--c-line); }
+body[data-page="island"] .isl-file__type {
+  display: inline-flex; align-items: center; gap: 14px; flex: none;
+  font-size: var(--fs-micro); font-weight: 500; letter-spacing: var(--track-micro); color: var(--c-text);
+}
+body[data-page="island"] .isl-file__type::after {
+  content: ''; width: 18px; height: 18px; background: currentColor;
+  -webkit-mask: var(--isl-arrow) center / contain no-repeat; mask: var(--isl-arrow) center / contain no-repeat;
+  transition: translate var(--dur-2) var(--ease);
+  --isl-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17L17 7M9 7h8v8'/%3E%3C/svg%3E");
+}
+body[data-page="island"] .isl-file:hover { color: var(--teal-deep); }
+body[data-page="island"] .isl-file:hover .isl-file__type { color: var(--teal-deep); }
+body[data-page="island"] .isl-file:hover .isl-file__type::after { translate: 3px -3px; }
+body[data-page="island"] .isl-files-row { display: grid; row-gap: 28px; margin-top: clamp(96px, 10vw, 168px); }
+body[data-page="island"] .isl-files-row__head > * + * { margin-top: 10px; }
+@media (min-width: 900px) {
+  body[data-page="island"] .isl-files-row { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: start; }
+  body[data-page="island"] .isl-files-row__head { grid-column: 2 / span 4; padding-top: 20px; }
+  body[data-page="island"] .isl-files-row > .isl-files { grid-column: 7 / span 6; }
+}
+
+/* 9. Facilities: a calm two-column list, the gym photo, then HIRI ---------------------- */
+body[data-page="island"] .isl-fac__grid { display: grid; row-gap: 64px; }
+body[data-page="island"] .isl-fac__lead .isl-head { margin-bottom: clamp(48px, 5vw, 80px); }
+body[data-page="island"] .isl-fac__lists { display: grid; row-gap: clamp(48px, 5vw, 72px); }
+body[data-page="island"] .isl-fac__block > .eyebrow { margin-bottom: 22px; }
+body[data-page="island"] .isl-fac__dots { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px clamp(20px, 3vw, 40px); font-size: 17px; color: var(--c-strong); }
+body[data-page="island"] .isl-fac__dots li { padding-block: 2px; }
+body[data-page="island"] .isl-fac .facts--split > div { grid-template-columns: minmax(7.5rem, 2fr) 3fr; }
+@media (min-width: 700px) {
+  body[data-page="island"] .isl-fac__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: start; }
+  body[data-page="island"] .isl-fac__lead { grid-column: 1 / span 6; }
+  body[data-page="island"] .isl-fac__lists { grid-column: 7 / span 6; }
+}
+@media (min-width: 1100px) {
+  body[data-page="island"] .isl-fac__grid { align-items: end; }
+  body[data-page="island"] .isl-fac__lead { grid-column: 1 / span 5; }
+  body[data-page="island"] .isl-fac__lists { grid-column: 8 / span 5; }
+}
+body[data-page="island"] .isl-hiri .isl-chapter__text > .isl-h { margin-top: 18px; }
+
+/* 10. Celebrations: three arches, then what the renewal includes ------------------------ */
+body[data-page="island"] .isl-arches { display: grid; row-gap: 88px; }
+body[data-page="island"] .isl-arch { min-width: 0; display: grid; justify-items: center; text-align: center; }
+body[data-page="island"] .isl-arch > .arch { width: min(100%, 380px); }
+body[data-page="island"] .isl-arch__text { display: grid; justify-items: center; margin-top: clamp(32px, 3vw, 44px); max-width: 24rem; }
+body[data-page="island"] .isl-arch__text > p:not(.eyebrow) { color: var(--c-text); }
+body[data-page="island"] .isl-arch .link-line { margin-top: 18px; }
+@media (min-width: 800px) {
+  body[data-page="island"] .isl-arches { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(24px, 3.4vw, 64px); align-items: start; }
+  body[data-page="island"] .isl-arch > .arch { width: 100%; }
+  body[data-page="island"] .isl-arch:nth-child(2) { margin-top: clamp(56px, 7vw, 120px); }
+}
+body[data-page="island"] .isl-incl {
+  display: grid; row-gap: 40px;
+  margin-top: clamp(104px, 11vw, 184px); padding-top: clamp(48px, 5vw, 80px);
+  border-top: 1px solid var(--line-strong); border-radius: 2px;
+}
+body[data-page="island"] .isl-incl__head > * + * { margin-top: 16px; }
+body[data-page="island"] .isl-incl__list { gap: 18px 32px; color: var(--c-strong); line-height: 1.55; }
+body[data-page="island"] .isl-incl__files > .t-micro { margin-bottom: 8px; color: var(--c-text); }
+@media (min-width: 600px) { body[data-page="island"] .isl-incl__list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 900px) {
+  body[data-page="island"] .isl-incl { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); }
+  body[data-page="island"] .isl-incl__head { grid-column: 1 / span 4; }
+  body[data-page="island"] .isl-incl__list, body[data-page="island"] .isl-incl__files { grid-column: 5 / span 8; }
+}
+@media (min-width: 1100px) {
+  body[data-page="island"] .isl-incl__list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  body[data-page="island"] .isl-incl__files { margin-top: 24px; }
+}
+
+/* 11. Awards: the real badges on a hairline wall, each with what it actually says ------- */
+body[data-page="island"] .isl-awards__grid { display: grid; row-gap: 56px; }
+body[data-page="island"] .isl-awards__head { margin-bottom: 0; }
+body[data-page="island"] .isl-awards__head .t-body { max-width: 22rem; }
+body[data-page="island"] .isl-badges { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; }
+body[data-page="island"] .isl-badge {
+  display: grid; justify-items: center; align-content: start; gap: 18px;
+  padding: clamp(24px, 2.6vw, 40px) clamp(10px, 1.2vw, 20px) clamp(22px, 2.2vw, 32px);
+  border-top: 1px solid var(--c-line); border-radius: 2px; text-align: center;
+  background: var(--isl-bg); /* the reveal isolates each cell, so the multiply blend needs the ground inside it */
+}
+body[data-page="island"] .isl-badge:nth-child(2n) { border-left: 1px solid var(--c-line); }
+body[data-page="island"] .isl-badge:nth-last-child(-n + 2) { border-bottom: 1px solid var(--c-line); }
+body[data-page="island"] .isl-badge img { width: clamp(84px, calc(4vw + 60px), 120px); height: auto; aspect-ratio: 1; }
+body[data-page="island"] .isl-badge__label { max-width: 15em; font-size: 12.5px; line-height: 1.55; color: var(--c-text); }
+@media (min-width: 700px) {
+  body[data-page="island"] .isl-badges { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  body[data-page="island"] .isl-badge:nth-child(2n) { border-left: 0; }
+  body[data-page="island"] .isl-badge:not(:nth-child(5n + 1)) { border-left: 1px solid var(--c-line); }
+  body[data-page="island"] .isl-badge:nth-last-child(-n + 2) { border-bottom: 0; }
+  body[data-page="island"] .isl-badge:nth-last-child(-n + 5) { border-bottom: 1px solid var(--c-line); }
+}
+@media (min-width: 1100px) {
+  body[data-page="island"] .isl-awards__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: start; }
+  body[data-page="island"] .isl-awards__head { grid-column: 1 / span 3; padding-top: 8px; }
+  body[data-page="island"] .isl-badges { grid-column: 5 / span 8; }
+}
+
+/* 12. Gallery: a square grid, three large frames in a zigzag -------------------------- */
+body[data-page="island"] .isl-gallery > .container { container-type: inline-size; }
+body[data-page="island"] .isl-grid {
+  --cols: 2; --g: clamp(6px, .9vw, 14px);
+  list-style: none; margin: 0;
+  display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  grid-auto-rows: calc((100cqi - (var(--cols) - 1) * var(--g)) / var(--cols));
+  gap: var(--g);
+}
+body[data-page="island"] .isl-grid__cell { min-width: 0; }
+body[data-page="island"] .isl-grid__cell--big { grid-column: span 2; }
+@media (min-width: 700px) {
+  body[data-page="island"] .isl-grid { --cols: 4; }
+  body[data-page="island"] .isl-grid__cell--big { grid-row: span 2; }
+  body[data-page="island"] .isl-grid__cell--end { grid-column: 3 / span 2; }
+}
+@supports not (width: 1cqi) {
+  body[data-page="island"] .isl-grid { grid-auto-rows: auto; }
+  body[data-page="island"] .isl-grid__cell { aspect-ratio: 1; }
+  body[data-page="island"] .isl-grid__cell--big { aspect-ratio: 2 / 1; }
+}
+body[data-page="island"] .isl-tile { width: 100%; height: 100%; cursor: zoom-in; }
+body[data-page="island"] .isl-tile > img { position: absolute; inset: 0; transition: transform 1.6s var(--ease), filter 1s var(--ease); }
+body[data-page="island"] .isl-tile:hover > img { transform: scale(1.045); }
+body[data-page="island"] .isl-tile::before { /* a thin round "expand" mark that settles in on hover and focus */
+  content: ''; position: absolute; right: clamp(10px, 1.2vw, 18px); bottom: clamp(10px, 1.2vw, 18px); z-index: 2;
+  width: 44px; height: 44px; border: 1px solid var(--on-dark-soft); border-radius: 50%;
+  background: color-mix(in srgb, var(--teal-ink) 34%, transparent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7'/%3E%3C/svg%3E") center / 18px no-repeat;
+  opacity: 0; translate: 0 8px;
+  transition: opacity var(--dur-2) var(--ease), translate var(--dur-2) var(--ease);
   pointer-events: none;
-  transition: transform var(--dur-1) var(--ease);
 }
-[data-page="island"] .isl-nav.is-up { transform: translateY(calc(10px - var(--header-h) - 4px)); }
-html.has-dialog [data-page="island"] .isl-nav { visibility: hidden; }
-[data-page="island"] .isl-nav__list {
-  position: relative; pointer-events: auto;
-  display: flex; gap: 2px; padding: 4px; max-width: 100%;
-  overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain;
-  border: 1px solid var(--line); border-radius: var(--r-pill);
-  background-color: var(--shell); box-shadow: var(--shadow-soft);
-}
-[data-page="island"] .isl-nav__list::-webkit-scrollbar { display: none; }
-[data-page="island"] .isl-nav__list > li { flex: none; }
-[data-page="island"] .isl-nav__link {
-  display: inline-flex; align-items: center; justify-content: center;
-  min-height: 44px; padding: 0 18px; border-radius: var(--r-pill);
-  font: 500 15px/1 var(--font-text); color: var(--ink-quiet); text-decoration: none; white-space: nowrap;
-  transition: background-color .45s var(--ease), color .45s var(--ease);
-}
-[data-page="island"] .isl-nav__link:hover { color: var(--ink); background-color: color-mix(in srgb, var(--ink) 5%, transparent); }
-[data-page="island"] .isl-nav__link[aria-current="true"] { color: var(--ink); background-color: var(--lagoon); }
-[data-page="island"] .isl-nav__link:focus-visible { outline-offset: -3px; border-radius: var(--r-pill); }
-@media (max-width: 699px) { [data-page="island"] .isl-nav__link { padding: 0 14px; font-size: 14px; } }
+body[data-page="island"] .isl-tile:hover::before,
+body[data-page="island"] .isl-tile:focus-visible::before { opacity: 1; translate: 0 0; }
+body[data-page="island"] .isl-tile.is-failed::before { display: none; }
+@media (hover: none) { body[data-page="island"] .isl-tile::before { display: none; } }
 
-/* 4. Sections, experiences ------------------------------------------------- */
-[data-page="island"] .isl-section { padding-block: var(--space-section); }
-[data-page="island"] .isl-head { display: grid; gap: 14px; max-width: 840px; margin-bottom: clamp(48px, 6vw, 104px); }
-[data-page="island"] .isl-head > .t-lead { margin-top: 2px; }
-[data-page="island"] .isl-line { display: block; }
+/* 13. Lightbox polish (the shared EV.lightbox, opened from this page) ------------------ */
+body[data-page="island"] .lightbox__caption { letter-spacing: .01em; }
 
-[data-page="island"] .isl-exp { display: grid; gap: 28px; align-items: center; }
-[data-page="island"] .isl-exp + .isl-exp { margin-top: var(--isl-block); }
-[data-page="island"] .isl-exp__media.media--circle { width: min(100%, 540px); justify-self: center; }
-[data-page="island"] .isl-facts { max-width: 440px; }
-@media (min-width: 700px) {
-  [data-page="island"] .isl-exp { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--isl-gap); }
-  [data-page="island"] .isl-exp--reef .isl-exp__media { grid-column: 1 / span 6; }
-  [data-page="island"] .isl-exp--reef .isl-exp__body { grid-column: 8 / -1; }
-  [data-page="island"] .isl-exp--flip .isl-exp__media { grid-column: 6 / -1; grid-row: 1; }
-  [data-page="island"] .isl-exp--flip .isl-exp__body { grid-column: 1 / span 4; grid-row: 1; }
-}
-
-[data-page="island"] .isl-pair { display: grid; gap: 64px; margin-top: var(--isl-block); }
-[data-page="island"] .isl-pair__body { margin-top: 24px; }
-@media (min-width: 700px) {
-  [data-page="island"] .isl-pair { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--isl-gap); align-items: start; }
-  [data-page="island"] .isl-pair__item:first-child { grid-column: 1 / span 6; }
-  [data-page="island"] .isl-pair__item--low { grid-column: 8 / -1; margin-top: clamp(72px, 11vw, 176px); }
-}
-
-/* Serena Spa: a Shell card with the photo inset in it */
-[data-page="island"] .isl-spa {
-  display: grid; gap: 28px; margin-top: var(--isl-block);
-  padding: clamp(10px, 1.4vw, 20px) clamp(10px, 1.4vw, 20px) clamp(28px, 3vw, 40px);
-  border-radius: var(--r-xl); background-color: var(--shell);
-}
-[data-page="island"] .isl-spa__media { aspect-ratio: 4 / 3; border-radius: calc(var(--r-xl) - clamp(10px, 1.4vw, 20px)); --reveal-r: calc(var(--r-xl) - clamp(10px, 1.4vw, 20px)); }
-[data-page="island"] .isl-spa__body { padding-inline: clamp(14px, 2.4vw, 28px); }
-@media (min-width: 900px) {
-  [data-page="island"] .isl-spa {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; column-gap: clamp(32px, 4vw, 72px);
-    padding: clamp(14px, 1.4vw, 20px); padding-right: clamp(32px, 4vw, 72px);
-  }
-  [data-page="island"] .isl-spa__media { aspect-ratio: 5 / 4; }
-  [data-page="island"] .isl-spa__body { padding: 32px 0; }
-}
-
-/* 5. Dining (Shell band) ----------------------------------------------------- */
-[data-page="island"] .isl-venues { display: grid; }
-[data-page="island"] .isl-venue { position: relative; display: grid; gap: 20px; padding-block: clamp(28px, 3.4vw, 48px); }
-[data-page="island"] .isl-venue::before,
-[data-page="island"] .isl-menus::before {
-  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; border-radius: 1px; background: var(--line);
-}
-[data-page="island"] .isl-venue__media { border-radius: var(--r-md); }
-[data-page="island"] .isl-venue__body p { max-width: 40ch; }
-[data-page="island"] .isl-venue__cta { align-self: start; }
-@media (min-width: 700px) {
-  [data-page="island"] .isl-venue { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--isl-gap); row-gap: 24px; align-items: start; }
-  [data-page="island"] .isl-venue__media { grid-row: span 2; }
-}
-@media (min-width: 1100px) {
-  [data-page="island"] .isl-venue { grid-template-columns: minmax(0, 3.4fr) minmax(0, 5fr) minmax(0, 3.6fr); }
-  [data-page="island"] .isl-venue__media { grid-row: auto; }
-  [data-page="island"] .isl-venue__body { padding-top: 6px; }
-  [data-page="island"] .isl-venue__facts { padding-top: 10px; }
-}
-[data-page="island"] .isl-menus { position: relative; display: grid; gap: 14px; padding-top: clamp(28px, 3.4vw, 48px); }
-[data-page="island"] .isl-menus__list { display: flex; flex-wrap: wrap; gap: 8px; }
-@media (min-width: 1100px) {
-  [data-page="island"] .isl-menus { grid-template-columns: minmax(0, 3.4fr) minmax(0, 5fr) minmax(0, 3.6fr); column-gap: var(--isl-gap); align-items: center; }
-  [data-page="island"] .isl-menus__list { grid-column: 2 / -1; }
-}
-
-/* 6. Facilities, HIRI -------------------------------------------------------- */
-[data-page="island"] .isl-fac { display: grid; gap: 48px; }
-[data-page="island"] .isl-fac__media { aspect-ratio: 4 / 3; }
-@media (min-width: 900px) {
-  [data-page="island"] .isl-fac { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(40px, 5vw, 96px); align-items: center; }
-  [data-page="island"] .isl-fac__media { aspect-ratio: 5 / 4; }
-}
-
-[data-page="island"] .isl-hiri {
-  display: grid; gap: 32px; margin-top: var(--isl-block);
-  padding: clamp(10px, 1.4vw, 20px) clamp(10px, 1.4vw, 20px) clamp(28px, 3vw, 40px);
-  border-radius: var(--r-xl); background-color: var(--shell);
-}
-[data-page="island"] .isl-hiri__photos { position: relative; padding-bottom: 16%; }
-[data-page="island"] .isl-hiri__shop { width: 86%; border-radius: calc(var(--r-xl) - clamp(10px, 1.4vw, 20px)); --reveal-r: calc(var(--r-xl) - clamp(10px, 1.4vw, 20px)); }
-[data-page="island"] .isl-hiri__ring {
-  position: absolute; right: 0; bottom: 0; width: 42%;
-  padding: clamp(6px, .8vw, 10px); border-radius: 50%; background-color: var(--shell);
-}
-[data-page="island"] .isl-hiri__body { padding-inline: clamp(14px, 2.4vw, 28px); }
-@media (min-width: 900px) {
-  [data-page="island"] .isl-hiri {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; column-gap: clamp(32px, 4vw, 72px);
-    padding: clamp(14px, 1.4vw, 20px); padding-right: clamp(32px, 4vw, 72px);
-  }
-  [data-page="island"] .isl-hiri__body { padding: 32px 0; }
-}
-
-/* 7. Celebrations (Reef band) -------------------------------------------------- */
-[data-page="island"] .isl-cel { margin-block: 0; }
-[data-page="island"] .isl-pkgs { display: grid; gap: clamp(64px, 7vw, 104px) var(--isl-gap); }
-[data-page="island"] .isl-pkg__body { margin-top: 24px; }
-[data-page="island"] .isl-pkg__cta { padding-top: 10px; }
-[data-page="island"] .isl-pkg__cta.cluster { --cluster: 10px; }
-[data-page="island"] .isl-pkg--wide { display: grid; gap: 28px; }
-[data-page="island"] .isl-pkg--wide .isl-pkg__body { margin-top: 0; }
-[data-page="island"] .isl-pkg__wide-media { aspect-ratio: 4 / 3; }
-@media (min-width: 700px) {
-  [data-page="island"] .isl-pkgs { grid-template-columns: 1fr 1fr; }
-  [data-page="island"] .isl-pkg--wide { grid-column: 1 / -1; }
-}
-@media (min-width: 1100px) {
-  [data-page="island"] .isl-pkg--wide { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: clamp(40px, 5vw, 96px); align-items: center; }
-}
-[data-page="island"] .isl-incl { display: grid; gap: 0 28px; }
-@media (min-width: 480px) { [data-page="island"] .isl-incl { grid-template-columns: 1fr 1fr; } }
-[data-page="island"] .isl-incl li { position: relative; padding: 11px 0 12px; font-size: var(--fs-small); line-height: 1.4; }
-[data-page="island"] :is(.isl-incl, .isl-awards__list) li::before {
-  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; border-radius: 1px; background: var(--line-c);
-}
-[data-page="island"] .isl-files { display: flex; flex-wrap: wrap; gap: 8px; }
-
-/* 8. Awards ----------------------------------------------------------------------- */
-[data-page="island"] .isl-awards { display: grid; gap: 8px; }
-[data-page="island"] .isl-awards__list { display: grid; gap: 0 32px; }
-[data-page="island"] .isl-awards__list li { position: relative; padding: 16px 0 18px; font-size: var(--fs-body); line-height: 1.4; }
-@media (min-width: 700px) { [data-page="island"] .isl-awards__list { grid-template-columns: 1fr 1fr; grid-template-rows: repeat(5, auto); grid-auto-flow: column; } }
-@media (min-width: 1100px) {
-  [data-page="island"] .isl-awards { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: var(--isl-gap); align-items: start; }
-  [data-page="island"] .isl-awards__head { margin-bottom: 0; }
-}
-
-/* 9. Gallery grid --------------------------------------------------------------- */
-[data-page="island"] .isl-section--gallery { padding-top: 0; }
-[data-page="island"] .isl-gallery__count { font-size: var(--fs-small); }
-[data-page="island"] .isl-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; grid-auto-flow: dense; }
-[data-page="island"] .isl-gallery__cell--big { grid-column: span 2; grid-row: span 2; }
-[data-page="island"] .isl-tile { display: block; aspect-ratio: 1; border-radius: var(--r-sm); --reveal-r: var(--r-sm); }
-[data-page="island"] .isl-tile > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-[data-page="island"] .isl-tile:focus-visible { border-radius: var(--r-sm); }
-@media (min-width: 700px) {
-  [data-page="island"] .isl-gallery { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-  [data-page="island"] .isl-tile, [data-page="island"] .isl-tile:focus-visible { border-radius: var(--r-md); --reveal-r: var(--r-md); }
-}
-@media (min-width: 1100px) { [data-page="island"] .isl-gallery { gap: 16px; } }
-html.motion [data-page="island"] .isl-tile.is-in > img { transition: transform 1.2s var(--ease); }
-html.motion [data-page="island"] .isl-tile.is-in:hover > img { transform: scale(1.04); }
-
-/* 10. Lightbox ---------------------------------------------------------------------
-   Shell on a deep Ink/Reef scrim. Opened with EV.dialog (inert, focus trap, Esc). */
-[data-page="island"] .isl-lb {
-  position: fixed; inset: 0; z-index: var(--z-lightbox); display: none;
-  --fg: var(--shell); --quiet: var(--shell-quiet); --focus: var(--shell); --line-c: rgba(251,248,243,.2); --control-line: rgba(251,248,243,.42);
-  color: var(--shell);
-}
-[data-page="island"] .isl-lb.is-mounted { display: block; }
-[data-page="island"] .isl-lb.is-closing { pointer-events: none; }
-[data-page="island"] .isl-lb:focus-visible { outline: none; }
-[data-page="island"] .isl-lb__scrim {
-  position: absolute; inset: 0; border-radius: 0;
-  background-color: color-mix(in oklab, var(--reef-deep) 72%, var(--ink));
-  opacity: 0; transition: opacity var(--dur-1) var(--ease);
-}
-[data-page="island"] .isl-lb.is-open .isl-lb__scrim { opacity: .985; }
-[data-page="island"] .isl-lb__inner {
-  position: relative; height: 100%;
-  display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 12px;
-  padding: max(10px, env(safe-area-inset-top)) var(--edge) max(14px, env(safe-area-inset-bottom));
-}
-[data-page="island"] .isl-lb__ui { opacity: 0; transition: opacity var(--dur-1) var(--ease); }
-[data-page="island"] .isl-lb.is-open .isl-lb__ui { opacity: 1; transition-delay: .2s; }
-[data-page="island"] .isl-lb__top { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; min-height: 54px; }
-[data-page="island"] .isl-lb__title { padding-left: 4px; }
-[data-page="island"] .isl-lb__count { font: 500 15px/1 var(--font-text); letter-spacing: .02em; }
-[data-page="island"] .isl-lb__close { justify-self: end; }
-[data-page="island"] .isl-lb__stage { position: relative; display: grid; place-items: center; min-height: 0; container-type: size; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
-[data-page="island"] .isl-lb__figure { margin: 0; display: contents; }
-[data-page="island"] .isl-lb__frame {
-  position: relative; overflow: hidden; isolation: isolate;
-  width: min(100cqw, calc(100cqh * var(--lb-ar, 1.3333)), 1200px);
-  aspect-ratio: var(--lb-ar, 1.3333);
-  border-radius: var(--r-lg);
-  background-color: color-mix(in oklab, var(--reef) 60%, var(--ink));
-  background-position: center; background-repeat: no-repeat; background-size: auto 100%;
-  transform-origin: 50% 50%;
-  transition: width var(--dur-1) var(--ease);
-}
-[data-page="island"] .isl-lb__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 0; -webkit-user-drag: none; }
-[data-page="island"] .isl-lb__bar {
-  display: grid; grid-template-columns: 56px minmax(0, 1fr) 56px; align-items: center; gap: 14px;
-  width: 100%; max-width: 980px; margin-inline: auto;
-}
-[data-page="island"] .isl-lb__caption {
-  display: grid; place-items: center; min-height: 3em;
-  font-size: var(--fs-small); line-height: 1.45; text-align: center; color: var(--shell-quiet);
-}
-[data-page="island"] .isl-lb__nav {
-  display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%;
-  background-color: var(--shell); color: var(--ink);
-  transition: background-color .3s var(--ease), transform .3s var(--ease);
-}
-[data-page="island"] .isl-lb__nav:hover { background-color: color-mix(in oklab, var(--shell), white 70%); }
-[data-page="island"] .isl-lb__nav:active { transform: scale(.96); }
-[data-page="island"] .isl-lb__nav:focus-visible { border-radius: 50%; }
-/* chevron from two rounded bars (no icon font, no glyph) */
-[data-page="island"] .isl-arrow { position: relative; display: block; width: 16px; height: 16px; }
-[data-page="island"] .isl-arrow::before,
-[data-page="island"] .isl-arrow::after {
-  content: ''; position: absolute; left: 4px; top: 50%; width: 10px; height: 2px; margin-top: -1px;
-  border-radius: 2px; background: currentColor; transform-origin: 1px 50%;
-}
-[data-page="island"] .isl-arrow::before { transform: rotate(-45deg); }
-[data-page="island"] .isl-arrow::after { transform: rotate(45deg); }
-[data-page="island"] .isl-arrow--next { transform: scaleX(-1); }
-@media (min-width: 1100px) {
-  [data-page="island"] .isl-lb__stage { margin-inline: 88px; }
-  [data-page="island"] .isl-lb__bar { grid-template-columns: minmax(0, 1fr); }
-  [data-page="island"] .isl-lb__nav { position: absolute; top: 50%; margin-top: -28px; }
-  [data-page="island"] .isl-lb__nav--prev { left: var(--edge); }
-  [data-page="island"] .isl-lb__nav--next { right: var(--edge); }
+/* 14. Small screens ----------------------------------------------------------------------- */
+@media (max-width: 699px) {
+  body[data-page="island"] .isl-chapter { row-gap: 36px; }
+  body[data-page="island"] .isl-spa__title { padding-bottom: 36px; }
 }

@@ -1,299 +1,287 @@
 /* ==========================================================================
-   Embudu Village (concept) · stay.css
-   stay.html only. Everything is scoped under body[data-page="stay"].
-   Builds on base.css tokens and components; no raw hex.
-   1 Page frame   2 Intro   3 Sub-nav   4 Room   5 Strip   6 Quote
-   7 Water Villa (Reef band, the window in the floor)   8 Side by side
-   9 Sticky pill steps aside   10 Motion states
+   Embudu Village (concept) · stay.css · v2
+   stay.html only. Every rule is scoped to body[data-page="stay"] and uses the
+   v2 tokens from base.css. Sections:
+     1 Page tokens   4 Room chapters     7 Gallery slider   10 Compare table
+     2 Hero          5 Lead image        8 Quote
+     3 Intro         6 Details, booking  9 Floor window
    ========================================================================== */
 
-/* 1. Page frame ------------------------------------------------------------- */
+/* 1. Page tokens ---------------------------------------------------------- */
 body[data-page="stay"] {
-  /* left edge of .container content, measured against the element's own box */
-  --stay-pad: max(var(--edge), (100% - var(--container)) / 2);
-  --stay-subnav-h: 50px;
-  --stay-subnav-top: calc(var(--header-h) + 4px);
-}
-body[data-page="stay"] [data-stay-section] {
-  scroll-margin-top: calc(var(--header-h) + var(--stay-subnav-h) + 18px);
+  /* left edge of the container, measured from a full-width parent */
+  --inset: max(var(--gutter), calc((100% - var(--container)) / 2));
+  --chapter-gap: clamp(56px, 7vw, 120px);
 }
 
-/* 2. Intro: a short centred line, lots of air ---------------------------------- */
-body[data-page="stay"] .stay-intro {
-  display: grid; justify-items: center; gap: 18px;
-  padding-top: calc(var(--header-h) + clamp(44px, 6.4vw, 112px));
-  padding-bottom: clamp(28px, 3.2vw, 48px);
-  text-align: center;
-}
-body[data-page="stay"] .stay-intro__title { max-inline-size: 15.5ch; }
-body[data-page="stay"] .stay-intro__lead { max-inline-size: 34ch; color: var(--ink-quiet); text-wrap: balance; }
-
-/* 3. Sticky pill sub-nav (Soneva-style) -------------------------------------------- */
-body[data-page="stay"] .stay-subnav {
-  position: sticky; top: var(--stay-subnav-top); z-index: 40;
-  display: flex; justify-content: center;
-  padding-inline: var(--edge);
-  margin-bottom: clamp(28px, 3.6vw, 52px);
-  pointer-events: none;
-  transition: transform var(--dur-1) var(--ease);
-}
-/* when the header slides away, the sub-nav takes its place near the top */
-body[data-page="stay"]:has(.site-header.is-hidden) .stay-subnav.is-stuck {
-  transform: translateY(calc(12px - var(--stay-subnav-top)));
-}
-body[data-page="stay"] .stay-subnav__track {
-  position: relative; pointer-events: auto;
-  max-width: 100%;
-  padding: 4px;
-  border: 1px solid var(--line); border-radius: var(--r-pill);
-  background-color: var(--shell);
-  transition: box-shadow .45s var(--ease), border-color .45s var(--ease);
-}
-body[data-page="stay"] .stay-subnav.is-stuck .stay-subnav__track { box-shadow: var(--shadow-soft); border-color: transparent; }
-body[data-page="stay"] .stay-subnav__list { position: relative; z-index: 1; display: flex; gap: 2px; }
-body[data-page="stay"] .stay-subnav__link {
-  position: relative;
-  display: inline-flex; align-items: center; justify-content: center;
-  min-height: 40px; padding: 0 14px;
-  border-radius: var(--r-pill);
-  font: 500 14px/1 var(--font-text); letter-spacing: .005em;
-  color: var(--ink-quiet); text-decoration: none; white-space: nowrap;
-  transition: color .4s var(--ease), background-color .4s var(--ease);
-}
-body[data-page="stay"] .stay-subnav__link::after { content: ''; position: absolute; inset: -2px 0; border-radius: inherit; } /* 44px target */
-body[data-page="stay"] .stay-subnav__link:hover { color: var(--ink); }
-body[data-page="stay"] .stay-subnav__link[aria-current] { color: var(--ink); }
-body[data-page="stay"] .stay-subnav__link:focus-visible { outline-offset: -2px; border-radius: var(--r-pill); }
-/* the Lagoon pill that slides to the current section (placed by stay.js) */
-body[data-page="stay"] .stay-subnav__mark {
-  position: absolute; z-index: 0; left: 0; top: 4px; bottom: 4px;
-  width: var(--mark-w, 0px);
-  transform: translateX(var(--mark-x, 0px));
-  border-radius: var(--r-pill);
-  background-color: var(--lagoon);
-  opacity: 0;
-  transition: transform var(--dur-1) var(--ease), width var(--dur-1) var(--ease), opacity .35s var(--ease);
-}
-body[data-page="stay"] .stay-subnav.has-current .stay-subnav__mark { opacity: 1; }
-body[data-page="stay"] .stay-subnav.is-placing .stay-subnav__mark { transition: opacity .35s var(--ease); }
-/* without JS the links still work; show no mark */
-.no-js body[data-page="stay"] .stay-subnav__mark { display: none; }
-@media (min-width: 480px) {
-  body[data-page="stay"] .stay-subnav__link { padding: 0 18px; font-size: 14.5px; }
-}
-@media (min-width: 700px) {
-  body[data-page="stay"] { --stay-subnav-h: 54px; }
-  body[data-page="stay"] .stay-subnav__link { min-height: 44px; padding: 0 22px; font-size: 15px; }
-  body[data-page="stay"] .stay-subnav__link::after { inset: 0; }
-}
-
-/* 4. Room ---------------------------------------------------------------------------- */
-body[data-page="stay"] .stay-room { position: relative; }
-body[data-page="stay"] .stay-room--sand { padding-bottom: clamp(72px, 9vw, 152px); }
-
-/* the large rounded hero photo */
-body[data-page="stay"] .stay-hero { aspect-ratio: 4 / 5; }
-body[data-page="stay"] .stay-hero > img {
-  position: absolute; inset: 0; width: 100%; height: 100%;
-  object-fit: cover; object-position: 40% 52%;
-}
-@media (min-width: 700px) {
-  body[data-page="stay"] .stay-hero { aspect-ratio: 3 / 2; }
-  body[data-page="stay"] .stay-hero > img { object-position: 44% 54%; }
-}
+/* 2. Hero ----------------------------------------------------------------- */
+/* Photo: the villas run across the left two-thirds; the deep ocean on the right is the clean area,
+   so on wide screens the title sits in a right-hand column over the open sea. */
+body[data-page="stay"] .stay-hero { min-height: max(560px, 86svh); }
+body[data-page="stay"] .stay-hero .page-hero__media img { object-position: 60% 50%; }
 @media (min-width: 1100px) {
-  body[data-page="stay"] .stay-hero { aspect-ratio: 2.15 / 1; }
+  body[data-page="stay"] .stay-hero .page-hero__media img { object-position: 50% 46%; }
 }
-
-/* name block + facts */
-body[data-page="stay"] .stay-room__body {
-  display: grid; gap: clamp(36px, 5vw, 56px);
-  margin-top: clamp(36px, 5vw, 80px);
+body[data-page="stay"] .stay-hero__content { align-items: end; }
+body[data-page="stay"] .stay-hero__text { display: grid; gap: clamp(14px, 1.6vw, 24px); justify-items: start; }
+body[data-page="stay"] .stay-hero__text .t-hero { max-width: 16ch; font-size: clamp(40px, calc(4.6vw + 14px), 100px); }
+body[data-page="stay"] .stay-hero__caption {
+  display: none;
+  align-items: center; gap: 14px;
+  font-size: var(--fs-micro); font-weight: 500; line-height: 1.5; letter-spacing: var(--track-micro); text-transform: uppercase;
+  color: rgba(255, 255, 255, .92); text-shadow: 0 1px 12px rgba(4, 24, 28, .55);
 }
-body[data-page="stay"] .stay-room__name { display: grid; gap: 14px; align-content: start; }
-body[data-page="stay"] .stay-room__name .t-display { max-inline-size: 12ch; }
-body[data-page="stay"] .stay-room__line { max-inline-size: 26ch; }
-body[data-page="stay"] .stay-room__info { display: grid; gap: clamp(28px, 3vw, 40px); align-content: start; }
-body[data-page="stay"] .stay-facts > div { grid-template-columns: minmax(92px, 30%) 1fr; }
-body[data-page="stay"] .stay-amenities { display: grid; gap: 12px; }
-body[data-page="stay"] .stay-amenities .chip { min-height: 34px; }
-
-/* rate + the room's own Sun pill */
-body[data-page="stay"] .stay-book {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px;
-  padding-top: 4px;
-}
-body[data-page="stay"] .stay-book__rate { font-size: var(--fs-small); color: var(--quiet); }
-
-/* mobile order: name (or window), facts, then the guest's words */
-body[data-page="stay"] .stay-room__body > .stay-quote { order: 3; }
-body[data-page="stay"] .stay-room__body > .stay-room__info { order: 2; }
-@media (min-width: 700px) {
-  body[data-page="stay"] .stay-room__body {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr;
-    column-gap: clamp(32px, 5vw, 64px);
+body[data-page="stay"] .stay-hero__rule { width: 28px; height: 1px; background: var(--gold); flex: none; }
+@media (min-width: 1100px) {
+  body[data-page="stay"] .stay-hero::after {
+    background:
+      linear-gradient(to top, rgba(6, 30, 34, .5) 0%, rgba(6, 30, 34, .16) 30%, rgba(6, 30, 34, 0) 55%),
+      linear-gradient(to left, rgba(4, 26, 44, .38) 0%, rgba(4, 26, 44, .12) 42%, rgba(4, 26, 44, 0) 60%);
   }
-  body[data-page="stay"] .stay-room__body > :first-child { grid-column: 1; grid-row: 1; }
-  body[data-page="stay"] .stay-room__body > .stay-quote { grid-column: 1; grid-row: 2; align-self: end; order: 0; }
-  body[data-page="stay"] .stay-room__body > .stay-room__info { grid-column: 2; grid-row: 1 / span 2; order: 0; }
+  body[data-page="stay"] .stay-hero__content { grid-template-columns: minmax(0, 1fr) auto; column-gap: 40px; }
+  body[data-page="stay"] .stay-hero__text { grid-column: 2; grid-row: 1; justify-self: end; }
+  body[data-page="stay"] .stay-hero__text .t-hero { width: max-content; max-width: 100%; }
+  body[data-page="stay"] .stay-hero__caption { display: inline-flex; grid-column: 1; grid-row: 1; align-self: end; padding-bottom: .7em; }
+}
+
+/* 3. Intro ---------------------------------------------------------------- */
+body[data-page="stay"] .stay-intro { padding-block: var(--section-y-sm) var(--section-y); background: var(--white); }
+body[data-page="stay"] .stay-intro__grid { display: grid; justify-items: center; text-align: center; }
+body[data-page="stay"] .stay-intro__mark { margin-bottom: clamp(24px, 3vw, 40px); }
+body[data-page="stay"] .stay-intro__lead {
+  max-width: 22ch;
+  font-size: clamp(28px, calc(2.4vw + 16px), 56px); font-weight: 200; line-height: 1.18; letter-spacing: -.02em;
+  color: var(--heading); text-wrap: balance;
+}
+body[data-page="stay"] .stay-intro__lead .accent { display: inline; }
+body[data-page="stay"] .stay-glance {
+  width: 100%; max-width: clamp(1180px, 66vw, 1440px); margin-top: clamp(56px, 7vw, 112px);
+  grid-template-columns: repeat(2, minmax(0, 1fr)); text-align: left;
+}
+body[data-page="stay"] .stay-glance > div { padding: 22px 0 22px 0; }
+body[data-page="stay"] .stay-glance > div:nth-child(odd) { padding-right: 16px; }
+body[data-page="stay"] .stay-glance > div:nth-child(even) { padding-left: 20px; border-left: 1px solid var(--line); }
+body[data-page="stay"] .stay-glance > div:nth-child(3) { border-bottom: 1px solid var(--line); }
+body[data-page="stay"] .stay-glance dd { font-size: clamp(32px, calc(2.6vw + 20px), 64px); white-space: nowrap; }
+@media (min-width: 900px) {
+  body[data-page="stay"] .stay-glance { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  body[data-page="stay"] .stay-glance > div,
+  body[data-page="stay"] .stay-glance > div:nth-child(odd),
+  body[data-page="stay"] .stay-glance > div:nth-child(even) { padding: 8px clamp(20px, 2.4vw, 40px) 0; border: 0; border-left: 1px solid var(--line); }
+  body[data-page="stay"] .stay-glance > div:first-child { padding-left: 0; border-left: 0; }
+  body[data-page="stay"] .stay-glance > div:last-child { border-bottom: 0; }
+  body[data-page="stay"] .stay-glance { border-top: 1px solid var(--line); border-radius: 2px; padding-top: 40px; }
+}
+
+/* 4. Room chapters --------------------------------------------------------- */
+body[data-page="stay"] .stay-room { position: relative; padding-block: var(--section-y); }
+/* anchor jumps (sub-nav, menu, #hash) land with the chapter title in view, not under the whole top padding */
+body[data-page="stay"] :is(#bungalow, #water-villa, #compare) { scroll-margin-top: calc(var(--anchor-offset) - var(--section-y) + 72px); }
+body[data-page="stay"] .stay-room--bungalow { background: var(--sand); }
+body[data-page="stay"] .stay-room--villa { background: var(--mist); }
+body[data-page="stay"] .stay-room__head { display: grid; gap: 28px; }
+body[data-page="stay"] .stay-kicker { display: flex; align-items: center; gap: 16px; margin-bottom: clamp(18px, 2vw, 30px); }
+body[data-page="stay"] .stay-kicker__num {
+  display: inline-flex; align-items: center; gap: 16px;
+  font-family: var(--font-accent); font-style: italic; font-size: 22px; font-weight: 400; line-height: 1; color: var(--teal-deep);
+}
+body[data-page="stay"] .stay-kicker__num::after { content: ''; width: 28px; height: 1px; background: var(--gold); }
+body[data-page="stay"] .stay-room__name {
+  font-size: clamp(42px, calc(4.4vw + 16px), 96px); line-height: 1.02; letter-spacing: -.028em;
+}
+body[data-page="stay"] .stay-room__intro { display: grid; gap: 14px; max-width: 26rem; }
+body[data-page="stay"] .stay-room__intro .t-lead { color: var(--ink); }
+@media (min-width: 1100px) {
+  body[data-page="stay"] .stay-room__head { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: end; }
+  body[data-page="stay"] .stay-room__title { grid-column: 1 / 9; }
+  body[data-page="stay"] .stay-room__intro { grid-column: 9 / 13; padding-bottom: 1.1em; }
+}
+
+/* 5. Lead image (bungalow): full-bleed on phones, bleeds right from the container edge above ------ */
+body[data-page="stay"] .stay-lead { margin: var(--chapter-gap) 0 0; }
+body[data-page="stay"] .stay-lead__link { position: relative; display: block; border-radius: var(--r); text-decoration: none; }
+body[data-page="stay"] .stay-lead__media { aspect-ratio: 4 / 5; border-radius: 0; }
+body[data-page="stay"] .stay-lead__media > img { object-position: 42% 52%; }
+body[data-page="stay"] .stay-lead__hint { position: absolute; right: 16px; bottom: 16px; opacity: .92; transition: opacity var(--dur-1) var(--ease); }
+body[data-page="stay"] .stay-lead__hint .icon-btn { background: rgba(6, 30, 34, .28); pointer-events: none; }
+body[data-page="stay"] .stay-lead__link:focus-visible { outline-offset: 4px; }
+@media (min-width: 700px) {
+  body[data-page="stay"] .stay-lead { margin-left: var(--inset); }
+  body[data-page="stay"] .stay-lead__media { aspect-ratio: 3 / 2; border-radius: var(--r); }
+  body[data-page="stay"] .stay-lead__hint { right: max(var(--gutter), 24px); bottom: 24px; opacity: 0; }
+  body[data-page="stay"] .stay-lead__link:hover .stay-lead__hint,
+  body[data-page="stay"] .stay-lead__link:focus-visible .stay-lead__hint { opacity: 1; }
 }
 @media (min-width: 1100px) {
-  body[data-page="stay"] .stay-room__body { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; }
-  body[data-page="stay"] .stay-room__body > :first-child, body[data-page="stay"] .stay-room__body > .stay-quote { grid-column: 1 / span 6; }
-  body[data-page="stay"] .stay-room__body > .stay-room__info { grid-column: 8 / -1; }
+  body[data-page="stay"] .stay-lead__media { aspect-ratio: 2 / 1; }
 }
 
-/* 5. Photo strip: scroll-snap, keyboard scrollable, bleeds to the edge ---------------- */
-body[data-page="stay"] .stay-strip { margin-top: clamp(56px, 7vw, 112px); }
-body[data-page="stay"] .stay-strip__bar {
-  display: flex; align-items: flex-end; justify-content: space-between; gap: 16px;
-  margin-bottom: 16px;
+/* 6. Details: copy, amenities, facts and booking --------------------------- */
+body[data-page="stay"] .stay-room__details { display: grid; gap: 48px; margin-top: var(--chapter-gap); }
+body[data-page="stay"] .stay-room__copy { display: grid; gap: .9em; align-content: start; max-width: 31rem; font-size: clamp(16px, calc(.3vw + 15px), 18.5px); line-height: 1.8; color: var(--text); }
+body[data-page="stay"] .stay-room__amenities { display: grid; gap: 22px; align-content: start; }
+body[data-page="stay"] .stay-room__amenities .list-dots { gap: 12px 32px; color: var(--ink); }
+body[data-page="stay"] .stay-room__facts .facts dd { color: var(--ink); }
+body[data-page="stay"] .stay-room__facts .facts > div { padding-block: 17px; }
+body[data-page="stay"] .stay-book {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 32px;
+  margin-top: clamp(28px, 3vw, 40px);
 }
-body[data-page="stay"] .stay-strip__controls { display: none; gap: 8px; }
-body[data-page="stay"] .stay-strip__btn {
-  display: inline-flex; align-items: center; justify-content: center;
-  width: 44px; height: 44px;
-  border: 1px solid var(--control-line); border-radius: 50%;
-  color: var(--fg); background-color: transparent;
-  transition: background-color .35s var(--ease), border-color .35s var(--ease), opacity .35s var(--ease);
+body[data-page="stay"] .stay-book__rate { display: grid; gap: 4px; }
+body[data-page="stay"] .stay-book__label { font-size: var(--fs-micro); font-weight: 500; line-height: 1.5; letter-spacing: var(--track-micro); text-transform: uppercase; color: var(--text); }
+body[data-page="stay"] .stay-book__value { font-family: var(--font-accent); font-style: italic; font-size: clamp(22px, calc(.8vw + 16px), 28px); line-height: 1.3; color: var(--heading); }
+@media (max-width: 699px) {
+  body[data-page="stay"] .stay-book__btn { width: 100%; }
 }
-body[data-page="stay"] .stay-strip__btn:hover { border-color: currentColor; background-color: color-mix(in srgb, currentColor 8%, transparent); }
-body[data-page="stay"] .stay-strip__btn:focus-visible { border-radius: 50%; }
-body[data-page="stay"] .stay-strip__btn[aria-disabled="true"] { opacity: .35; cursor: default; }
-body[data-page="stay"] .stay-strip__btn[aria-disabled="true"]:hover { border-color: var(--control-line); background-color: transparent; }
-@media (min-width: 700px) { body[data-page="stay"] .stay-strip__controls { display: flex; } }
-
-body[data-page="stay"] .stay-strip__scroller {
-  overflow-x: auto; overflow-y: hidden;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory;
-  scroll-padding-inline: var(--stay-pad);
-  scrollbar-width: none;
-  border-radius: var(--r-md);
+@media (min-width: 1100px) {
+  body[data-page="stay"] .stay-room__details { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); row-gap: clamp(48px, 5vw, 72px); }
+  body[data-page="stay"] .stay-room__copy { grid-column: 1 / 6; grid-row: 1; }
+  body[data-page="stay"] .stay-room__amenities { grid-column: 1 / 6; grid-row: 2; }
+  body[data-page="stay"] .stay-room__facts { grid-column: 7 / 13; grid-row: 1 / 3; }
 }
-body[data-page="stay"] .stay-strip__scroller::-webkit-scrollbar { display: none; }
-body[data-page="stay"] .stay-strip__scroller:focus-visible { outline-offset: -3px; }
-body[data-page="stay"] .stay-strip__list {
-  display: flex; gap: clamp(12px, 1.6vw, 24px);
-  width: max-content;
-  padding-inline: var(--stay-pad);
+@media (min-width: 700px) and (max-width: 1099px) {
+  body[data-page="stay"] .stay-room__details { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap); }
+  body[data-page="stay"] .stay-room__copy { grid-column: 1 / -1; }
+  body[data-page="stay"] .stay-room__facts { grid-column: 1 / -1; }
+  body[data-page="stay"] .stay-room__amenities { grid-column: 1 / -1; }
 }
-body[data-page="stay"] .stay-strip__item { flex: none; width: min(78vw, 420px); scroll-snap-align: start; }
-body[data-page="stay"] .stay-strip__item figure { display: grid; gap: 12px; }
-body[data-page="stay"] .stay-strip__media { aspect-ratio: 4 / 3; }
-body[data-page="stay"] .stay-strip__media > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-@media (min-width: 700px) {
-  body[data-page="stay"] .stay-strip__item { width: clamp(320px, 36vw, 560px); }
-  body[data-page="stay"] .stay-strip__media { aspect-ratio: 3 / 2; }
+@media (max-width: 1099px) {
+  /* phones and tablets: copy, then facts and booking, then the amenities */
+  body[data-page="stay"] .stay-room__copy { order: 1; }
+  body[data-page="stay"] .stay-room__facts { order: 2; }
+  body[data-page="stay"] .stay-room__amenities { order: 3; }
 }
 
-/* 6. Guest quote: small and calm, JOALI-like ----------------------------------------- */
-body[data-page="stay"] .stay-quote { display: grid; justify-items: start; gap: 16px; }
-body[data-page="stay"] .stay-quote blockquote { margin: 0; max-inline-size: 30ch; }
-body[data-page="stay"] .stay-quote p {
-  font-family: var(--font-display); font-weight: 400;
-  font-size: clamp(20px, 0.6vw + 15px, 24px); line-height: 1.36; letter-spacing: -0.01em;
-  text-wrap: pretty;
+/* 7. Gallery slider (EV.slider) ------------------------------------------- */
+body[data-page="stay"] .stay-gallery { margin-top: clamp(88px, 11vw, 176px); }
+body[data-page="stay"] .stay-gallery__head { margin-bottom: clamp(24px, 3vw, 40px); }
+body[data-page="stay"] .stay-slider { --slide-w: 84%; }
+@media (min-width: 700px) { body[data-page="stay"] .stay-slider { --slide-w: 60%; } }
+@media (min-width: 1100px) { body[data-page="stay"] .stay-slider { --slide-w: 46%; } }
+@media (min-width: 1920px) { body[data-page="stay"] .stay-slider { --slide-w: 42%; } }
+body[data-page="stay"] .stay-slide figure { display: grid; gap: 18px; }
+body[data-page="stay"] .stay-slide__link { display: block; border-radius: var(--r); text-decoration: none; color: inherit; }
+body[data-page="stay"] .stay-slide__link:focus-visible { outline-offset: 4px; }
+body[data-page="stay"] .stay-slide__media { aspect-ratio: 16 / 10; }
+/* keep the hover zoom smooth alongside the reveal's own scale transition */
+body[data-page="stay"] .stay-slide__media > img { transition: scale 1.8s var(--ease), transform 1.6s var(--ease); }
+body[data-page="stay"] .stay-slide__caption {
+  display: flex; align-items: baseline; gap: 14px;
+  font-size: var(--fs-micro); font-weight: 500; line-height: 1.5; letter-spacing: var(--track-micro); text-transform: uppercase; color: var(--ink);
 }
-body[data-page="stay"] .stay-quote figcaption { display: flex; align-items: center; gap: 12px; }
-body[data-page="stay"] .stay-quote figcaption::before {
-  content: ''; flex: none; width: 24px; height: 1px; border-radius: 1px; background: var(--driftwood);
-}
+body[data-page="stay"] .stay-slide__caption .num { font-family: var(--font-accent); font-style: italic; font-size: 15px; font-weight: 400; letter-spacing: 0; color: var(--teal-deep); }
+body[data-page="stay"] .stay-slider .slider__progress::after { background: var(--teal-deep); }
+body[data-page="stay"] .stay-slider.is-static .slider__bar { display: none; }
+/* room for the focus ring above and below the photos (the scrolling track clips overflow) */
+body[data-page="stay"] .stay-slider .slider__track { padding-block: 8px; margin-block: -8px; }
 
-/* 7. Water Villa: a Reef band, with the window in the floor as the hero ----------------- */
-body[data-page="stay"] .stay-room--reef {
-  --band-pad: clamp(20px, 5vw, 80px);
-  --stay-pad: max(var(--band-pad), (100% - var(--container)) / 2);
-  padding-inline: 0;
-  padding-block: clamp(64px, 9vw, 152px) clamp(56px, 7vw, 120px);
+/* 8. Quote ----------------------------------------------------------------- */
+body[data-page="stay"] .stay-quote {
+  display: grid; justify-items: center; gap: clamp(24px, 2.6vw, 36px);
+  max-width: calc(1040px + 2 * var(--gutter)); margin-top: clamp(96px, 12vw, 200px); text-align: center;
 }
-body[data-page="stay"] .stay-room--reef .container {
-  max-width: calc(var(--container) + 2 * var(--band-pad));
-  padding-inline: var(--band-pad);
+body[data-page="stay"] .stay-quote blockquote { margin: 0; }
+body[data-page="stay"] .stay-quote blockquote p {
+  font-family: var(--font-accent); font-style: italic; font-weight: 400;
+  font-size: clamp(26px, calc(2.1vw + 15px), 54px); line-height: 1.3; letter-spacing: -.01em;
+  color: var(--heading); text-wrap: balance;
 }
-body[data-page="stay"] .stay-room--reef .stay-room__body { margin-top: 0; }
-body[data-page="stay"] .stay-room--reef .stay-quote figcaption::before { background: var(--shell-quiet); opacity: .6; }
+body[data-page="stay"] .stay-quote__by {
+  display: inline-flex; align-items: center; gap: 16px;
+  font-size: var(--fs-label); font-weight: 500; line-height: 1.5; letter-spacing: var(--track-label); text-transform: uppercase; color: var(--teal-deep);
+}
+body[data-page="stay"] .stay-quote__by::before { content: ''; width: 28px; height: 1px; background: var(--gold); }
 
-body[data-page="stay"] .stay-window { display: grid; justify-items: center; gap: clamp(22px, 2.6vw, 34px); }
-/* a quiet rim, like the frame of a porthole; it stays put while the view opens inside it */
-body[data-page="stay"] .stay-window__rim {
-  width: min(100%, 640px);
-  padding: clamp(8px, 1vw, 14px);
-  border: 1px solid var(--line-c); border-radius: 50%;
+/* 9. Floor window (the Water Villa's image moment, on teal ink) ------------- */
+body[data-page="stay"] .stay-window { margin-top: var(--chapter-gap); padding-block: clamp(64px, 9vw, 168px); background: var(--teal-ink); }
+body[data-page="stay"] .stay-window__grid { display: grid; gap: clamp(40px, 5vw, 64px); align-items: center; }
+body[data-page="stay"] .stay-window__figure { position: relative; margin: 0; }
+body[data-page="stay"] .stay-window__link { display: block; border-radius: var(--r-arch); text-decoration: none; }
+body[data-page="stay"] .stay-window__link:focus-visible { outline-offset: 6px; }
+body[data-page="stay"] .stay-window__media { background: rgba(255, 255, 255, .06); }
+/* The glass panel sits at about x 32.7%, y 76.3% of the photo (16:10). In a cover crop of aspect A with
+   object-position x 30%, it lands at x = (.327 - (1 - A/1.6) * .3) / (A/1.6) of the frame, and y stays 76.3%.
+   4:5 -> 35.4%; 5:6 -> 35.2%. Keep --mx in step with the frame's aspect-ratio. */
+body[data-page="stay"] .stay-window__media { --mx: 35.4%; }
+body[data-page="stay"] .stay-window__media > img { object-position: 30% 50%; transform-origin: var(--mx) 76.3%; }
+body[data-page="stay"] .stay-window__mark {
+  position: absolute; left: 35.4%; top: 76.3%; z-index: 2;
+  width: 0; height: 0; pointer-events: none;
 }
-body[data-page="stay"] .stay-window__media { width: 100%; background-color: var(--reef-deep); }
-body[data-page="stay"] .stay-window__media > img {
-  object-position: 33% 76%;
-  transform-origin: 33% 76%;
-  transform: scale(1.3);
+body[data-page="stay"] .stay-window__ring {
+  position: absolute; left: -26px; top: -26px; width: 52px; height: 52px;
+  border: 1px solid rgba(255, 255, 255, .9); border-radius: 50%;
+  box-shadow: 0 0 0 1px rgba(6, 30, 34, .12), 0 2px 18px rgba(4, 24, 28, .3);
 }
-body[data-page="stay"] .stay-window__caption {
-  display: flex; align-items: baseline; gap: 10px;
-  max-inline-size: 30ch;
-  font-size: var(--fs-body); line-height: 1.45; color: var(--fg);
-  text-align: left;
+body[data-page="stay"] .stay-window__ring::after {
+  content: ''; position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px;
+  border-radius: 50%; background: var(--gold);
 }
-body[data-page="stay"] .stay-window__caption::before {
-  content: ''; flex: none; width: 8px; height: 8px; border-radius: 50%;
-  background: var(--lagoon); transform: translateY(-1px);
+body[data-page="stay"] .stay-window__label {
+  position: absolute; left: 42px; top: 34px; display: inline-flex; align-items: center; gap: 12px; white-space: nowrap;
+  font-size: var(--fs-micro); font-weight: 500; line-height: 1; letter-spacing: var(--track-micro); text-transform: uppercase;
+  color: #fff; text-shadow: 0 1px 10px rgba(4, 24, 28, .7);
 }
-body[data-page="stay"] .stay-room--reef .stay-room__info { gap: clamp(28px, 3vw, 40px); }
-body[data-page="stay"] .stay-room--reef .stay-room__name { margin-bottom: clamp(0px, 1vw, 12px); }
-
-@media (min-width: 700px) {
-  body[data-page="stay"] .stay-window { justify-items: start; }
-  body[data-page="stay"] .stay-room__body--villa > .stay-quote { align-self: start; margin-top: clamp(8px, 2vw, 32px); }
+body[data-page="stay"] .stay-window__label::before { content: ''; width: 22px; height: 1px; background: rgba(255, 255, 255, .85); }
+html.motion body[data-page="stay"] .stay-window__ring { animation: stay-ring 3.6s cubic-bezier(.3, .1, .3, 1) infinite; }
+html.motion body[data-page="stay"] .stay-window__ring::before {
+  content: ''; position: absolute; inset: -1px; border: 1px solid rgba(255, 255, 255, .7); border-radius: 50%;
+  animation: stay-ripple 3.6s cubic-bezier(.2, .6, .3, 1) infinite;
 }
-
-/* 8. Side by side ------------------------------------------------------------------------ */
-body[data-page="stay"] .stay-compare { padding-block: var(--space-section) 0; }
-body[data-page="stay"] .stay-compare__head { display: grid; justify-items: center; gap: 14px; text-align: center; margin-bottom: clamp(32px, 4.4vw, 64px); }
-body[data-page="stay"] .stay-compare__card {
-  max-width: 1040px; margin-inline: auto;
-  padding: clamp(8px, 2vw, 28px) clamp(16px, 3.2vw, 48px);
-  border-radius: var(--r-lg);
-  background-color: var(--shell);
-}
-body[data-page="stay"] .stay-table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; }
-body[data-page="stay"] .stay-table :is(th, td) {
-  position: relative;
-  padding: 14px 10px 14px 0;
-  text-align: left; vertical-align: baseline;
-  font-size: var(--fs-small); line-height: 1.45; font-weight: 400;
-  text-wrap: pretty;
-}
-body[data-page="stay"] .stay-table thead th {
-  padding-top: 18px; padding-bottom: 16px;
-  font-family: var(--font-display); font-size: clamp(18px, 1.1vw + 12px, 26px); line-height: 1.15; letter-spacing: -0.01em;
-  vertical-align: bottom;
-}
-body[data-page="stay"] .stay-table tbody th { font-size: var(--fs-label); font-weight: 500; letter-spacing: .01em; color: var(--ink-quiet); }
-body[data-page="stay"] .stay-table tbody :is(th, td)::before {
-  content: ''; position: absolute; left: 0; right: 0; top: 0; height: 1px; border-radius: 1px; background: var(--line);
-}
-body[data-page="stay"] .stay-table__corner { width: 28%; }
-@media (min-width: 700px) {
-  body[data-page="stay"] .stay-table :is(th, td) { padding: 18px 16px 18px 0; font-size: var(--fs-body); }
-  body[data-page="stay"] .stay-table tbody th { font-size: var(--fs-label); padding-top: 21px; }
-  body[data-page="stay"] .stay-table__corner { width: 26%; }
-}
-
-body[data-page="stay"] .stay-compare__foot {
-  max-width: 1040px; margin: clamp(36px, 4.4vw, 56px) auto 0;
-  display: grid; gap: 28px; justify-items: start;
+body[data-page="stay"] .stay-window__mark.is-paused .stay-window__ring,
+body[data-page="stay"] .stay-window__mark.is-paused .stay-window__ring::before { animation-play-state: paused; }
+@keyframes stay-ring { 0%, 100% { scale: 1; } 50% { scale: .9; } }
+@keyframes stay-ripple { 0% { scale: 1; opacity: .7; } 70%, 100% { scale: 2.1; opacity: 0; } }
+body[data-page="stay"] .stay-window__text { display: grid; gap: clamp(18px, 2vw, 28px); justify-items: start; max-width: 30rem; }
+body[data-page="stay"] .stay-window__text .t-h2 { font-size: clamp(36px, calc(3.4vw + 16px), 76px); line-height: 1.06; }
+@media (min-width: 700px) and (max-width: 899px) {
+  body[data-page="stay"] .stay-window__figure { width: min(100%, 560px); }
 }
 @media (min-width: 900px) {
-  body[data-page="stay"] .stay-compare__foot { grid-template-columns: 1fr auto; align-items: end; gap: 40px; padding-inline: clamp(16px, 3.2vw, 48px); }
+  body[data-page="stay"] .stay-window__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); }
+  body[data-page="stay"] .stay-window__figure { grid-column: 1 / 7; }
+  body[data-page="stay"] .stay-window__text { grid-column: 8 / 13; }
+}
+@media (min-width: 1100px) {
+  body[data-page="stay"] .stay-window__figure { grid-column: 1 / 8; }
+  body[data-page="stay"] .stay-window__media { aspect-ratio: 5 / 6; --mx: 35.2%; }
+  body[data-page="stay"] .stay-window__mark { left: 35.2%; }
+  body[data-page="stay"] .stay-window__text { grid-column: 9 / 13; }
 }
 
-/* 9. The sticky pill steps aside while a room's own Sun pill is on screen ------------------
-   (one Sun highlight per screen). stay.js toggles the class; main.js still owns the pill. */
-body[data-page="stay"].stay-pill-aside .book-pill {
-  transform: translate(-50%, calc(100% + 40px)); opacity: 0; visibility: hidden;
-  transition: transform var(--dur-1) var(--ease), opacity var(--dur-1) var(--ease), visibility 0s linear var(--dur-1);
+/* 10. Compare table ----------------------------------------------------------- */
+body[data-page="stay"] .stay-compare { padding-block: var(--section-y); background: var(--white); }
+body[data-page="stay"] .stay-compare__head { margin-bottom: clamp(48px, 6vw, 96px); }
+body[data-page="stay"] .stay-compare__table { max-width: 1180px; }
+body[data-page="stay"] .stay-table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; }
+body[data-page="stay"] .stay-table :is(th, td) {
+  padding: 18px 16px 18px 0; text-align: left; vertical-align: baseline;
+  border-bottom: 1px solid var(--line); border-radius: 2px;
+  font-size: clamp(15px, calc(.2vw + 14px), 17px); font-weight: 300; line-height: 1.55; color: var(--ink);
+}
+body[data-page="stay"] .stay-table thead :is(th, td) { padding-top: 0; padding-bottom: clamp(18px, 2vw, 28px); border-bottom-color: var(--line-strong); vertical-align: top; }
+body[data-page="stay"] .stay-table thead th { font-size: clamp(17px, calc(.9vw + 12px), 28px); font-weight: 200; line-height: 1.25; letter-spacing: -.01em; color: var(--heading); }
+body[data-page="stay"] .stay-table thead th a { display: grid; gap: 8px; color: inherit; text-decoration: none; border-radius: var(--r-btn); transition: color var(--dur-1) var(--ease); }
+body[data-page="stay"] .stay-table thead th a:hover { color: var(--ink); }
+body[data-page="stay"] .stay-table__num { font-family: var(--font-accent); font-style: italic; font-size: 15px; font-weight: 400; letter-spacing: 0; color: var(--teal-deep); }
+body[data-page="stay"] .stay-table tbody th {
+  width: 30%;
+  font-size: var(--fs-micro); font-weight: 500; letter-spacing: var(--track-micro); text-transform: uppercase; color: var(--text);
+}
+body[data-page="stay"] .stay-table .stay-table__corner { width: 30%; }
+body[data-page="stay"] .stay-table tfoot td { padding-top: 22px; border-bottom: 0; }
+@media (min-width: 900px) {
+  body[data-page="stay"] .stay-table tbody th, body[data-page="stay"] .stay-table .stay-table__corner { width: 26%; }
+  body[data-page="stay"] .stay-table :is(th, td) { padding: 22px 32px 22px 0; }
+  body[data-page="stay"] .stay-table thead :is(th, td) { padding-top: 0; }
+}
+body[data-page="stay"] .stay-compare__foot { display: grid; gap: 48px; margin-top: clamp(72px, 8vw, 128px); }
+body[data-page="stay"] .stay-compare__amenities { display: grid; gap: 22px; align-content: start; }
+body[data-page="stay"] .stay-compare__amenities .list-dots { color: var(--ink); }
+body[data-page="stay"] .stay-compare__map { display: grid; gap: 18px; justify-items: start; align-content: start; max-width: 30rem; }
+@media (min-width: 1100px) {
+  body[data-page="stay"] .stay-compare__foot { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); }
+  body[data-page="stay"] .stay-compare__amenities { grid-column: 1 / 7; }
+  body[data-page="stay"] .stay-compare__map { grid-column: 8 / 13; }
 }
 
-/* 10. Motion states (only under html.motion; reduced and no-JS see the final layout) ------- */
-html.motion body[data-page="stay"] .stay-window__media > img { will-change: transform; }
-/* room for the gentle drift, so the frame never shows an edge */
-html.motion body[data-page="stay"] .stay-hero.is-drifting > img { inset: -5% 0; height: 110%; }
